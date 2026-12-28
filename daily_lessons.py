@@ -258,7 +258,7 @@ def action_frame(scene,n,total,progress):
             center(d,"Listen",1443,50,BLUE,850)
         else:
             fraction=min(1,max(0,(elapsed-intro)/(duration-intro)))
-            remaining=max(1,math.ceil(duration-elapsed))
+            remaining=max(1,math.ceil(duration-elapsed-1e-7))
             d.ellipse((455,1400,625,1570),outline="#d2dcec",width=13)
             d.arc((455,1400,625,1570),-90,-90+360*fraction,fill=BLUE,width=13)
             d.text((540,1485),str(remaining),font=font(78),fill=NAVY,anchor="mm")
@@ -297,11 +297,13 @@ def frame(scene,n,total,progress):
         d.rounded_rectangle((125,1600,125+max(24,830*(n+progress)/total),1624),radius=12,fill=BLUE)
         center(d,f"{n+1} / {total}",1660,30,BLUE)
     return im
-def speech(text,tmp,index,mute=False):
+def speech(text,tmp,index,mute=False,action_voice=False):
     if mute: return bytes(SR*2)
     import edge_tts
     mp3=tmp/f"{index}.mp3"
-    edge_tts.Communicate(text,"en-US-AvaNeural",rate="+0%").save_sync(str(mp3))
+    voice="en-US-EmmaMultilingualNeural" if action_voice else "en-US-AvaNeural"
+    rate="-7%" if action_voice else "+0%"
+    edge_tts.Communicate(text,voice,rate=rate).save_sync(str(mp3))
     return subprocess.check_output(["ffmpeg","-v","error","-i",str(mp3),"-f","s16le","-ac","1","-ar",str(SR),"-"])
 STOCK_FILES={
     5592520:"hd_1920_1080_24fps",
@@ -373,28 +375,55 @@ def close_stock(proc):
         proc.stdout.close()
         proc.wait()
 
+def trim_voice(pcm):
+    # Trim only quiet leading/trailing samples, retaining a short natural breath.
+    from array import array
+    a=array("h");a.frombytes(pcm)
+    step=SR//100
+    active=[]
+    for i in range(0,len(a),step):
+        w=a[i:i+step]
+        if w and math.sqrt(sum(s*s for s in w)/len(w))>170:active.append(i)
+    if not active:return pcm
+    start=max(0,active[0]-int(.035*SR))
+    end=min(len(a),active[-1]+step+int(.075*SR))
+    return a[start:end].tobytes()
+
+def countdown_pcm():
+    # Three dry electronic ticks; no music or stock audio.
+    from array import array
+    beat=array("h",[0])*SR
+    for i in range(int(.105*SR)):
+        t=i/SR
+        envelope=min(1,t/.006)*math.exp(-t/.035)
+        beat[i]=round(6800*envelope*math.sin(2*math.pi*1050*t))
+    return beat.tobytes()*3
+
 def generate(kind,day,mute=False):
     scenes=lesson(kind,day);OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
         stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
         for i,scene in enumerate(scenes):
-            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute)
+            action="action" in scene
+            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action)
             pcm=spoken[scene["voice"]]
-            if "action" in scene:
-                # Keep all six rounds within a minute, without cutting off narration.
-                target=scene["min"]-.35
-                voice_seconds=len(pcm)/2/SR
-                if voice_seconds>target:
-                    ratio=voice_seconds/target+0.03
-                    if ratio>1.6: raise ValueError("Action narration is too long; shorten the prompt.")
-                    pcm=subprocess.check_output(["ffmpeg","-v","error","-f","s16le","-ar",str(SR),"-ac","1","-i","pipe:0","-af",f"atempo={ratio:.4f}","-f","s16le","-"],input=pcm)
-                duration=scene["min"]
-                if len(pcm)/2/SR>duration: raise ValueError("Action narration does not fit its slot.")
-                if not scene.get("answer"): scene["intro"]=min(duration-2.5,len(pcm)/2/SR)
+            if action:
+                pcm=trim_voice(pcm)
+                # Round speech up to a frame, then append exactly three seconds to questions.
+                speech_frames=math.ceil(len(pcm)/(2*SR)*FPS)
+                count=max(1,speech_frames)
+                pcm=pcm.ljust(count*(SR//FPS)*2,b"\0")
+                if not scene.get("answer"):
+                    scene["intro"]=count/FPS
+                    scene["intro_frames"]=count
+                    pcm+=countdown_pcm() if not mute else bytes(SR*2*3)
+                    count+=3*FPS
+                scene["duration"]=count/FPS
             else:
                 duration=max(scene["min"],len(pcm)/2/SR+.5)
-            count=math.ceil(duration*FPS);scene["duration"]=count/FPS
+                count=math.ceil(duration*FPS)
+                scene["duration"]=count/FPS
             audio.append(pcm.ljust(count*(SR//FPS)*2,b"\0"));frames.append(count)
         if sum(frames) > 59.5*FPS:
             raise ValueError("Lesson exceeds the 60-second maximum; shorten the script.")
@@ -410,7 +439,8 @@ def generate(kind,day,mute=False):
                     active_id=scene.get("stock_id")
                     if active_id: stock_proc=open_stock(stock[active_id])
                 for j in range(frames[i]):
-                    if j%6==0:
+                    intro_frame=scene.get("intro_frames",-1)
+                    if j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
                         base=frame(scene,i,len(scenes),j/frames[i])
                         if not stock_proc: rgb=base.tobytes()
                     if stock_proc:
