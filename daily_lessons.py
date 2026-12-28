@@ -419,6 +419,10 @@ def generate(kind,day,mute=False):
                     scene["intro_frames"]=count
                     pcm+=countdown_pcm() if not mute else bytes(SR*2*3)
                     count+=3*FPS
+                else:
+                    # Leave the complete answer visible for one second after narration.
+                    pcm+=bytes(SR*2)
+                    count+=FPS
                 scene["duration"]=count/FPS
             else:
                 duration=max(scene["min"],len(pcm)/2/SR+.5)
