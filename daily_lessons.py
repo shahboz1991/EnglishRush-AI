@@ -84,12 +84,27 @@ QUIZ=[
 ("Where ___ you born?",["was","were","are"],1,"Use were you born."),
 ("She is afraid ___ spiders.",["of","at","on"],0,"Use afraid of."),
 ("What is the plural of foot?",["foots","feet","footies"],1,"Feet is the irregular plural.")]
+PICTURE_VOCAB = [
+("Kitchen tools", [("🥄","Spoon","spuːn"),("🍴","Fork","fɔrk"),("🔪","Knife","naɪf"),("🍳","Frying pan","ˈfraɪɪŋ pæn"),("🥣","Bowl","boʊl"),("☕","Cup","kʌp"),("🧂","Salt shaker","sɔlt ˈʃeɪkər"),("🫖","Teapot","ˈtiːpɑt")]),
+("Fruit", [("🍎","Apple","ˈæpəl"),("🍌","Banana","bəˈnænə"),("🍇","Grapes","ɡreɪps"),("🍓","Strawberry","ˈstrɔˌbɛri"),("🍍","Pineapple","ˈpaɪnˌæpəl"),("🍑","Peach","piːtʃ"),("🍐","Pear","pɛr"),("🥭","Mango","ˈmæŋɡoʊ")]),
+("Ocean animals", [("🐙","Octopus","ˈɑktəpəs"),("🦀","Crab","kræb"),("🦈","Shark","ʃɑrk"),("🐬","Dolphin","ˈdɑlfɪn"),("🐋","Whale","weɪl"),("🦞","Lobster","ˈlɑbstər"),("🪼","Jellyfish","ˈdʒɛliˌfɪʃ"),("🦑","Squid","skwɪd")]),
+("Clothes", [("👕","T-shirt","ˈtiː ʃɜrt"),("👖","Jeans","dʒiːnz"),("🧥","Coat","koʊt"),("🧣","Scarf","skɑrf"),("🧤","Gloves","ɡlʌvz"),("🧦","Socks","sɑks"),("🩳","Shorts","ʃɔrts"),("👗","Dress","drɛs")]),
+("Transportation", [("🚲","Bicycle","ˈbaɪsɪkəl"),("🚆","Train","treɪn"),("🚌","Bus","bʌs"),("🚕","Taxi","ˈtæksi"),("🚁","Helicopter","ˈhɛlɪˌkɑptər"),("🚢","Ship","ʃɪp"),("✈️","Airplane","ˈɛrˌpleɪn"),("🛵","Scooter","ˈskuːtər")]),
+("Vegetables", [("🥕","Carrot","ˈkærət"),("🥦","Broccoli","ˈbrɑkəli"),("🧅","Onion","ˈʌnjən"),("🥔","Potato","pəˈteɪtoʊ"),("🥒","Cucumber","ˈkjuːˌkʌmbər"),("🧄","Garlic","ˈɡɑrlɪk"),("🌽","Corn","kɔrn"),("🍆","Eggplant","ˈɛɡˌplænt")]),
+("Musical instruments", [("🎸","Guitar","ɡɪˈtɑr"),("🎹","Piano","piˈænoʊ"),("🎻","Violin","ˌvaɪəˈlɪn"),("🎺","Trumpet","ˈtrʌmpət"),("🥁","Drum","drʌm"),("🎷","Saxophone","ˈsæksəˌfoʊn"),("🪗","Accordion","əˈkɔrdiən"),("🪕","Banjo","ˈbændʒoʊ")]),
+("Sports equipment", [("⚽","Soccer ball","ˈsɑkər bɔl"),("🏀","Basketball","ˈbæskətˌbɔl"),("🎾","Tennis ball","ˈtɛnɪs bɔl"),("🏓","Paddle","ˈpædəl"),("🥊","Boxing glove","ˈbɑksɪŋ ɡlʌv"),("🏸","Shuttlecock","ˈʃʌtəlˌkɑk"),("🛹","Skateboard","ˈskeɪtˌbɔrd"),("🎯","Dartboard","ˈdɑrtˌbɔrd")]),
+("School supplies", [("✏️","Pencil","ˈpɛnsəl"),("📏","Ruler","ˈruːlər"),("📓","Notebook","ˈnoʊtˌbʊk"),("✂️","Scissors","ˈsɪzərz"),("🎒","Backpack","ˈbækˌpæk"),("📎","Paper clip","ˈpeɪpər klɪp"),("🖍️","Crayon","ˈkreɪɑn"),("📐","Set square","sɛt skwɛr")]),
+("Insects", [("🐝","Bee","biː"),("🦋","Butterfly","ˈbʌtərˌflaɪ"),("🐜","Ant","ænt"),("🦗","Cricket","ˈkrɪkət"),("🦟","Mosquito","məˈskiːtoʊ"),("🪲","Beetle","ˈbiːtəl"),("🐞","Ladybug","ˈleɪdiˌbʌɡ"),("🪰","Fly","flaɪ")]),
+("Breakfast", [("🥚","Egg","ɛɡ"),("🍞","Bread","brɛd"),("🥐","Croissant","krəˈsɑnt"),("🥞","Pancakes","ˈpænˌkeɪks"),("🧇","Waffle","ˈwɑfəl"),("🥓","Bacon","ˈbeɪkən"),("🥛","Milk","mɪlk"),("🍯","Honey","ˈhʌni")]),
+("At the beach", [("🏖️","Beach umbrella","biːtʃ ʌmˈbrɛlə"),("🐚","Seashell","ˈsiːˌʃɛl"),("🪣","Bucket","ˈbʌkɪt"),("🩴","Flip-flops","ˈflɪpˌflɑps"),("🕶️","Sunglasses","ˈsʌnˌɡlæsɪz"),("🏄","Surfer","ˈsɜrfər"),("🛟","Life ring","laɪf rɪŋ"),("🦀","Crab","kræb")])
+]
+
 def lesson(kind,day):
     i=(day-START).days
     if i<0: raise ValueError("Date before launch")
     if kind=="vocab":
-        theme,words=VOCAB[i%len(VOCAB)]
-        return [{"tag":"5 WORDS / "+theme.upper(),"main":w,"sub":meaning,"foot":"Repeat out loud","voice":w+". "+meaning,"min":3.2} for w,meaning in words]
+        theme,words=PICTURE_VOCAB[i%len(PICTURE_VOCAB)]
+        return [{"picture":pic,"theme":theme,"main":word,"ipa":ipa,"word_list":words,"voice":word+". "+word+".","min":4.0} for pic,word,ipa in words]
     if kind=="grammar":
         wrong,correct,why=GRAMMAR[i%len(GRAMMAR)]
         return [{"tag":"CAN YOU FIX THIS?","main":wrong,"sub":"Find the mistake","foot":"Think before the answer","voice":"Can you fix this sentence? "+wrong,"min":5,"timer":True},{"tag":"HERE'S THE FIX","main":correct,"sub":why,"foot":"Save this lesson","voice":correct+" "+why,"min":5,"answer":True}]
@@ -115,7 +130,50 @@ def center(draw,text,y,size,color=NAVY,width=850,bold=True):
     line_height=round(f.size*1.24)
     for i,line in enumerate(lines):draw.text((540,y+i*line_height),line,font=f,fill=color,anchor="mt")
     return y+len(lines)*line_height
+from functools import lru_cache
+@lru_cache(maxsize=256)
+def picture_icon(symbol,size):
+    f=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",109)
+    canvas=Image.new("RGBA",(200,200))
+    d=ImageDraw.Draw(canvas)
+    d.text((100,100),symbol,font=f,embedded_color=True,anchor="mm")
+    bbox=canvas.getbbox()
+    if not bbox: raise ValueError("Missing pictogram: "+symbol)
+    canvas=canvas.crop(bbox)
+    canvas.thumbnail((size,size),Image.Resampling.LANCZOS)
+    scale=size/max(canvas.size)
+    return canvas.resize(tuple(max(1,round(v*scale)) for v in canvas.size),Image.Resampling.LANCZOS)
+
+def paste_icon(im,symbol,x,y,size):
+    icon=picture_icon(symbol,size)
+    im.paste(icon,(int(x-icon.width/2),int(y-icon.height/2)),icon)
+
+def picture_frame(scene,n,total,progress):
+    im=Image.new("RGB",(W,H),"#edf3fa");d=ImageDraw.Draw(im)
+    d.text((96,183),"EnglishRush",font=font(47),fill=NAVY)
+    d.text((984,200),"PICTURE VOCAB",font=font(24),fill=BLUE,anchor="rm")
+    center(d,scene["theme"],273,73,NAVY,900)
+    center(d,"Listen and repeat",375,35,BLUE,850,False)
+    # A compact illustrated topic board remains visible above the active flashcard.
+    for j,(pic,word,ipa) in enumerate(scene["word_list"]):
+        x=92+(j%4)*225;y=465+(j//4)*180
+        d.rounded_rectangle((x,y,x+207,y+160),radius=20,fill="#dbe8ff" if j==n else "#ffffff",outline=BLUE if j==n else "#d9e2ed",width=4 if j==n else 2)
+        paste_icon(im,pic,x+103,y+61,85)
+        f,lines=wrapped(d,word,24,195)
+        for k,line in enumerate(lines):d.text((x+103,y+110+k*26),line,font=f,fill=NAVY,anchor="mt")
+    # Original color palette and card arrangement, with large readable IPA.
+    d.rounded_rectangle((91,858,989,1514),radius=54,fill="#cfdaeb")
+    d.rounded_rectangle((81,843,999,1499),radius=54,fill="white")
+    paste_icon(im,scene["picture"],540,1077,335)
+    end=center(d,scene["main"],1281,79,NAVY,840)
+    center(d,"/"+scene["ipa"]+"/",min(1421,end+22),48,BLUE,820,False)
+    d.rounded_rectangle((110,1551,970,1575),radius=12,fill="#d5e0ee")
+    d.rounded_rectangle((110,1551,110+max(20,860*(n+progress)/total),1575),radius=12,fill=BLUE)
+    center(d,f"{n+1} of {total} words",1610,35,NAVY)
+    return im
+
 def frame(scene,n,total,progress):
+    if 'picture' in scene: return picture_frame(scene,n,total,progress)
     im=Image.new("RGB",(W,H),CREAM);d=ImageDraw.Draw(im)
     d.rounded_rectangle((90,170,275,265),radius=35,fill=BLUE)
     d.text((182,218),"ABC",font=font(42),anchor="mm",fill="white")
@@ -160,6 +218,8 @@ def generate(kind,day,mute=False):
             duration=max(scene["min"],len(pcm)/2/SR+.5)
             count=math.ceil(duration*FPS);scene["duration"]=count/FPS
             audio.append(pcm.ljust(count*(SR//FPS)*2,b"\0"));frames.append(count)
+        if sum(frames) > 59.5*FPS:
+            raise ValueError("Lesson exceeds the 60-second maximum; shorten the script.")
         with wave.open(str(tmp/"audio.wav"),"wb") as f:
             f.setparams((1,2,SR,0,"NONE","not compressed"));f.writeframes(b"".join(audio))
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:0","-i",str(tmp/"audio.wav"),"-c:v","libx264","-preset","fast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart","-shortest",str(OUT/"reel.mp4")]
@@ -172,7 +232,8 @@ def generate(kind,day,mute=False):
         finally:
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
-    title={"vocab":"Learn five useful English words","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
+    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
+    if kind=="vocab": title=title+": "+scenes[0]["theme"]
     (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute}),encoding="utf-8")
 if __name__=="__main__":
