@@ -158,7 +158,7 @@ def action_lesson(i):
     scenes=[]
     for round_num,(verb,obj,ipa,tool,subject,motion) in enumerate(actions,1):
         common={"action":motion,"theme":theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":round_num,"rounds":len(actions),"stock_id":STOCK_IDS[theme][round_num-1]}
-        scenes.append(dict(common,voice=("What am I doing? " if round_num==1 else "")+"I am blank "+obj+".",min=5.5))
+        scenes.append(dict(common,voice="What am I doing?",min=5.5))
         scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
     return scenes
 
@@ -251,10 +251,17 @@ def action_frame(scene,n,total,progress):
         center(d,scene["verb"].capitalize(),1390,87,GREEN,870)
         center(d,"/"+scene["ipa"]+"/",1500,46,NAVY,860,False)
     else:
-        remaining=max(1,math.ceil((1-progress)*scene.get("duration",5.5)))
-        d.ellipse((455,1400,625,1570),outline="#d2dcec",width=13)
-        d.arc((455,1400,625,1570),-90,-90+360*progress,fill=BLUE,width=13)
-        d.text((540,1485),str(remaining),font=font(78),fill=NAVY,anchor="mm")
+        duration=scene.get("duration",5.5)
+        intro=scene.get("intro",1.5)
+        elapsed=progress*duration
+        if elapsed<intro:
+            center(d,"Listen",1443,50,BLUE,850)
+        else:
+            fraction=min(1,max(0,(elapsed-intro)/(duration-intro)))
+            remaining=max(1,math.ceil(duration-elapsed))
+            d.ellipse((455,1400,625,1570),outline="#d2dcec",width=13)
+            d.arc((455,1400,625,1570),-90,-90+360*fraction,fill=BLUE,width=13)
+            d.text((540,1485),str(remaining),font=font(78),fill=NAVY,anchor="mm")
     center(d,f"{scene['round']} / {scene['rounds']}",1622,35,BLUE)
     return im
 
@@ -369,10 +376,11 @@ def close_stock(proc):
 def generate(kind,day,mute=False):
     scenes=lesson(kind,day);OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
-        tmp=Path(t); audio=[]; frames=[]
+        tmp=Path(t); audio=[]; frames=[]; spoken={}
         stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
         for i,scene in enumerate(scenes):
-            pcm=speech(scene["voice"],tmp,i,mute)
+            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute)
+            pcm=spoken[scene["voice"]]
             if "action" in scene:
                 # Keep all six rounds within a minute, without cutting off narration.
                 target=scene["min"]-.35
@@ -383,6 +391,7 @@ def generate(kind,day,mute=False):
                     pcm=subprocess.check_output(["ffmpeg","-v","error","-f","s16le","-ar",str(SR),"-ac","1","-i","pipe:0","-af",f"atempo={ratio:.4f}","-f","s16le","-"],input=pcm)
                 duration=scene["min"]
                 if len(pcm)/2/SR>duration: raise ValueError("Action narration does not fit its slot.")
+                if not scene.get("answer"): scene["intro"]=min(duration-2.5,len(pcm)/2/SR)
             else:
                 duration=max(scene["min"],len(pcm)/2/SR+.5)
             count=math.ceil(duration*FPS);scene["duration"]=count/FPS
