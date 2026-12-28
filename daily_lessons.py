@@ -99,6 +99,42 @@ PICTURE_VOCAB = [
 ("At the beach", [("🏖️","Beach umbrella","biːtʃ ʌmˈbrɛlə"),("🐚","Seashell","ˈsiːˌʃɛl"),("🪣","Bucket","ˈbʌkɪt"),("🩴","Flip-flops","ˈflɪpˌflɑps"),("🕶️","Sunglasses","ˈsʌnˌɡlæsɪz"),("🏄","Surfer","ˈsɜrfər"),("🛟","Life ring","laɪf rɪŋ"),("🦀","Crab","kræb")])
 ]
 
+# A distinct quiz format: one topic, three animated actions.
+ACTION_TOPICS=[
+("Household chores", [
+("sweeping","the floor","ˈswiːpɪŋ","🧹","🍂","sweep"),
+("washing","the dishes","ˈwɑʃɪŋ","🧽","🍽️","wash"),
+("making","the bed","ˈmeɪkɪŋ","🛏️","🛌","bed")]),
+("Cooking", [
+("cutting","a carrot","ˈkʌtɪŋ","🔪","🥕","chop"),
+("stirring","the soup","ˈstɜrɪŋ","🥄","🥣","stir"),
+("pouring","the tea","ˈpɔrɪŋ","🫖","☕","pour")]),
+("At school", [
+("writing","in my notebook","ˈraɪtɪŋ","✏️","📓","write"),
+("reading","a book","ˈriːdɪŋ","📖","👓","read"),
+("cutting","the paper","ˈkʌtɪŋ","✂️","📄","chop")]),
+("Morning routine", [
+("brushing","my teeth","ˈbrʌʃɪŋ","🪥","🦷","wash"),
+("combing","my hair","ˈkoʊmɪŋ","🪮","👩","wash"),
+("drinking","a glass of milk","ˈdrɪŋkɪŋ","🥛","🙂","drink")]),
+("At the gym", [
+("lifting","weights","ˈlɪftɪŋ","🏋️","💪","lift"),
+("running","on the track","ˈrʌnɪŋ","🏃","🏟️","run"),
+("cycling","around the track","ˈsaɪklɪŋ","🚴","🏟️","run")]),
+("In the garden", [
+("watering","the flowers","ˈwɔtərɪŋ","🪣","🌷","pour"),
+("planting","a seedling","ˈplæntɪŋ","🌱","🪴","plant"),
+("sweeping","the leaves","ˈswiːpɪŋ","🧹","🍁","sweep")])
+]
+def action_lesson(i):
+    theme,actions=ACTION_TOPICS[(i//2)%len(ACTION_TOPICS)]
+    scenes=[]
+    for round_num,(verb,obj,ipa,tool,subject,motion) in enumerate(actions,1):
+        common={"action":motion,"theme":theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":round_num,"rounds":len(actions)}
+        scenes.append(dict(common,voice="What am I doing? I am blank "+obj+".",min=6.5))
+        scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+". "+verb+".",min=4.5))
+    return scenes
+
 def lesson(kind,day):
     i=(day-START).days
     if i<0: raise ValueError("Date before launch")
@@ -111,7 +147,8 @@ def lesson(kind,day):
     if kind=="phrases":
         basic,natural=PHRASES[i%len(PHRASES)]
         return [{"tag":"SOUND MORE NATURAL","main":basic,"sub":"A simple way to say it","foot":"Listen and repeat","voice":basic,"min":4},{"tag":"TRY THIS TOO","main":natural,"sub":"Another useful expression","foot":"Repeat it out loud","voice":natural+". "+natural,"min":6,"answer":True}]
-    q,choices,idx,why=QUIZ[i%len(QUIZ)]
+    if kind=="quiz" and i%2==1: return action_lesson(i)
+    q,choices,idx,why=QUIZ[(i//2)%len(QUIZ)]
     return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+choices[idx]+". "+why,"min":5,"answer":True}]
 def font(size,bold=True): return ImageFont.truetype(FONT if bold else REG,size)
 def wrapped(draw,text,size,width,bold=True):
@@ -172,7 +209,69 @@ def picture_frame(scene,n,total,progress):
     center(d,f"{n+1} of {total} words",1610,35,NAVY)
     return im
 
+def action_frame(scene,n,total,progress):
+    im=Image.new("RGB",(W,H),"#f4f3eb");d=ImageDraw.Draw(im)
+    d.text((94,184),"EnglishRush",font=font(47),fill=NAVY)
+    center(d,"What am I doing?",280,70,NAVY,900)
+    center(d,scene["theme"],375,42,BLUE,900)
+    d.rounded_rectangle((95,470,985,1110),radius=48,fill="#e5ebf5")
+    d.rounded_rectangle((110,485,970,1095),radius=38,fill="#fdfdff")
+    d.rounded_rectangle((135,900,945,1060),radius=30,fill="#e6d9b9")
+    motion=scene["action"]
+    p=math.sin(progress*math.tau*3)
+    tool,subject=scene["tool"],scene["subject"]
+    # Original animated illustrations. Each action has a deliberate movement.
+    if motion=="sweep":
+        for j in range(4): paste_icon(im,subject,350+j*125+int(24*p),930,75)
+        paste_icon(im,tool,540+180*p,735,370)
+    elif motion=="bed":
+        paste_icon(im,tool,540,805,480)
+        # A pillow being placed on the bed.
+        px=540+120*p;py=650+70*(1+p)
+        d.rounded_rectangle((px-126,py-57,px+126,py+57),radius=36,fill="#fff8e7",outline="#a9bdd0",width=7)
+    elif motion=="read":
+        paste_icon(im,tool,540,795,435)
+        paste_icon(im,subject,540+50*p,620,160)
+    elif motion=="lift":
+        paste_icon(im,tool,540,785+100*p,435)
+    elif motion=="run":
+        paste_icon(im,subject,540,850,430)
+        paste_icon(im,tool,540+230*p,765-45*abs(p),300)
+    elif motion=="plant":
+        paste_icon(im,subject,540,870,420)
+        paste_icon(im,tool,540,640+110*(1+p)/2,255)
+    elif motion=="drink":
+        paste_icon(im,subject,540,705,375)
+        paste_icon(im,tool,650,855+85*p,230)
+    else:
+        paste_icon(im,subject,540,850,350)
+        if motion=="chop":
+            paste_icon(im,tool,570,650+105*p,300)
+        elif motion=="pour":
+            paste_icon(im,tool,350,655+24*p,280)
+            for j in range(6):
+                y=720+(j*34+progress*250)%180
+                d.ellipse((487+j*9,y,501+j*9,y+23),fill="#69b4df")
+        elif motion=="stir":
+            paste_icon(im,tool,540+130*p,650,330)
+        else:
+            paste_icon(im,tool,540+140*p,695,310)
+    d.rounded_rectangle((94,1150,986,1350),radius=33,fill="white")
+    line="I am "+(scene["verb"] if scene.get("answer") else "_____")+" "+scene["object"]+"."
+    center(d,line,1181,62,GREEN if scene.get("answer") else NAVY,840)
+    if scene.get("answer"):
+        center(d,scene["verb"].capitalize(),1390,87,GREEN,870)
+        center(d,"/"+scene["ipa"]+"/",1500,46,NAVY,860,False)
+    else:
+        remaining=max(1,math.ceil((1-progress)*scene.get("duration",6.5)))
+        d.ellipse((455,1400,625,1570),outline="#d2dcec",width=13)
+        d.arc((455,1400,625,1570),-90,-90+360*progress,fill=BLUE,width=13)
+        d.text((540,1485),str(remaining),font=font(78),fill=NAVY,anchor="mm")
+    center(d,f"{scene['round']} / {scene['rounds']}",1622,35,BLUE)
+    return im
+
 def frame(scene,n,total,progress):
+    if 'action' in scene: return action_frame(scene,n,total,progress)
     if 'picture' in scene: return picture_frame(scene,n,total,progress)
     im=Image.new("RGB",(W,H),CREAM);d=ImageDraw.Draw(im)
     d.rounded_rectangle((90,170,275,265),radius=35,fill=BLUE)
@@ -234,6 +333,7 @@ def generate(kind,day,mute=False):
             if proc.wait():raise RuntimeError("FFmpeg failed")
     title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
     if kind=="vocab": title=title+": "+scenes[0]["theme"]
+    if "action" in scenes[0]: title="What am I doing? "+scenes[0]["theme"]
     (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute}),encoding="utf-8")
 if __name__=="__main__":
