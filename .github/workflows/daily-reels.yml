@@ -90,6 +90,9 @@ jobs:
           print(f"Verified 1080x1920 H264/AAC, {length:.3f} seconds")
           manifest=json.loads(Path("output/manifest.json").read_text())
           assert manifest["category"]==os.environ["CATEGORY"] and manifest["publish_day"]==os.environ["RUN_DAY"] and manifest["test_only"] is False
+          if os.environ["CATEGORY"] in {"vocab", "phrases"}:
+              assert len(manifest.get("photo_sources", [])) == 6, "Photo lesson requires six distinct real photographs"
+              print("Validated six real-photo vocabulary questions")
           PY
       - uses: actions/upload-artifact@v4
         with:
