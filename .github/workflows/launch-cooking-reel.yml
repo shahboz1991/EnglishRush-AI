@@ -1,0 +1,290 @@
+name: EnglishRush - One-time Cooking Reel launch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/launch-cooking-reel.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: englishrush.daily-auto-publication
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    # This one-time job is restricted to the explicit launch commit.
+    if: ${{ github.event.head_commit.message == 'Launch first approved EnglishRush cooking action Reel' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CATEGORY: quiz
+      RUN_DAY: '2026-12-28'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify video dependencies
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          fi
+      - run: python -m pip install Pillow edge-tts
+      - name: Generate the approved cooking format
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import daily_lessons as d
+          original=d.lesson
+          def selected(kind,day):
+              if kind=="quiz":
+                  scenes=d.action_lesson(3)
+                  assert len(scenes)==12 and scenes[0]["theme"]=="Cooking"
+                  return scenes
+              return original(kind,day)
+          d.lesson=selected
+          d.generate("quiz",dt.date(2026,12,28))
+          PY
+      - name: Verify first real-footage reel
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          m=json.loads(Path("output/manifest.json").read_text())
+          assert m["category"]=="quiz" and m["publish_day"]=="2026-12-28" and m["test_only"] is False
+          assert len(m["stock_sources"])==6
+          assert "Cooking" in Path("output/caption.txt").read_text()
+          d=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","output/reel.mp4"]))
+          assert 10 <= float(d["format"]["duration"]) <= 60
+          v=[s for s in d["streams"] if s["codec_type"]=="video"]; a=[s for s in d["streams"] if s["codec_type"]=="audio"]
+          assert len(v)==len(a)==1 and (v[0]["width"],v[0]["height"],v[0]["codec_name"])==(1080,1920,"h264") and a[0]["codec_name"]=="aac"
+          print("Verified cooking clip",d["format"]["duration"],"seconds")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launch-cooking-reel-2026-12-28
+          path: |
+            output/reel.mp4
+            output/caption.txt
+            output/manifest.json
+          retention-days: 7
+      - name: Verify Instagram credentials without publishing
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          uid = os.environ.get("IG_ID","")
+          token = os.environ.get("IG_TOKEN","")
+          if not token or uid != "17841466725744526":
+              raise SystemExit("Missing or incorrect EnglishRush credentials")
+          try:
+              req=urllib.request.Request("https://graph.facebook.com/v27.0/"+uid+"?fields=id,username",headers={"Authorization":"Bearer "+token})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  account=json.load(response)
+          except (urllib.error.URLError, ValueError, OSError):
+              raise SystemExit("Could not verify Meta credentials; check token and permissions") from None
+          if str(account.get("id"))!=uid or account.get("username","").lower()!="englishrush.daily":
+              raise SystemExit("Wrong Instagram account; aborting")
+          print("Verified @englishrush.daily (read-only)",flush=True)
+          PY
+      - name: Publish Reel to Instagram
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, time, re, urllib.parse, urllib.request, urllib.error
+          from pathlib import Path
+          
+          token = os.environ.get("IG_TOKEN", "")
+          uid = os.environ.get("IG_ID", "")
+          if not token or uid != "17841466725744526":
+              raise SystemExit("Missing Instagram credentials")
+          base = "https://graph.facebook.com/v27.0/"
+          category = os.environ["CATEGORY"]
+          day = os.environ["RUN_DAY"]
+          manifest = json.loads(Path("output/manifest.json").read_text(encoding="utf-8"))
+          if manifest.get("category") != category or manifest.get("publish_day") != day:
+              raise SystemExit("Artifact manifest does not match publication slot")
+          marker = f"EnglishRush | {day} | {category}"
+          caption = marker + "\n" + Path("output/caption.txt").read_text(encoding="utf-8").strip()
+          if len(caption) > 2200:
+              raise SystemExit("Caption exceeds Instagram limit")
+          
+          diagnostics = []
+          def safe_text(value):
+              if not isinstance(value, str):
+                  return None
+              value = value.replace(token, "[redacted]")
+              value = re.sub(r"https?://\S+", "[redacted-url]", value, flags=re.I)
+              value = re.sub(r"[A-Za-z0-9_+/=.-]{24,}", "[redacted-value]", value)
+              return " ".join(value.split())[:400]
+
+          class MetaRequestError(SystemExit):
+              def __init__(self, details):
+                  self.details = details
+                  super().__init__("Meta HTTP " + str(details["http_status"]) +
+                                   ", stage " + details["stage"] +
+                                   ", retriable " + str(details["retriable"]))
+
+          def failed_request(stage, status, payload, started):
+              payload = payload if isinstance(payload, dict) else {}
+              err = payload.get("error")
+              err = err if isinstance(err, dict) else {}
+              debug = payload.get("debug_info", err.get("debug_info"))
+              debug = debug if isinstance(debug, dict) else {}
+              retry = debug.get("retriable")
+              details = {
+                  "stage": stage, "http_status": status,
+                  "elapsed_seconds": round(time.monotonic() - started, 2),
+                  "code": err.get("code") if type(err.get("code")) is int else None,
+                  "subcode": err.get("error_subcode") if type(err.get("error_subcode")) is int else None,
+                  "type": safe_text(debug.get("type")),
+                  "message": safe_text(debug.get("message") or err.get("message")),
+                  "retriable": retry if type(retry) is bool else None,
+              }
+              diagnostics.append(details)
+              Path("output/publication-diagnostics.json").write_text(json.dumps({
+                  "category": category, "day": day, "failures": diagnostics
+              }), encoding="utf-8")
+              print("Meta diagnostics:", json.dumps(details), flush=True)
+              return MetaRequestError(details)
+
+          def request(url, method="GET", data=None, headers=None, stage="read"):
+              req = urllib.request.Request(url, data=data, method=method, headers=headers or {"Authorization": "Bearer " + token})
+              started = time.monotonic()
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      result = json.load(r)
+                      if not isinstance(result, dict) or result.get("success") is False or result.get("error"):
+                          raise failed_request(stage, r.status, result, started)
+                      return result
+              except urllib.error.HTTPError as e:
+                  try:
+                      payload = json.loads(e.read(65536))
+                  except (ValueError, TypeError, OSError):
+                      payload = {}
+                  raise failed_request(stage, e.code, payload, started) from None
+              except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                  raise failed_request(stage, None, {}, started) from None
+
+          def get(path, **params):
+              return request(base + path + "?" + urllib.parse.urlencode(params))
+
+          def post(path, stage="graph_post", **params):
+              return request(base + path, "POST", urllib.parse.urlencode(params).encode(), {"Authorization": "Bearer " + token, "Content-Type": "application/x-www-form-urlencoded"}, stage=stage)
+
+          account = get(uid, fields="id,username")
+          if account.get("username", "").lower() != "englishrush.daily" or str(account.get("id")) != uid:
+              raise SystemExit("Wrong Instagram account; aborting")
+          print("Verified @englishrush.daily", flush=True)
+          print(f"Publication slot: {day} {category}", flush=True)
+          
+          # Protect against reposting the same daily slot after a retry.
+          recent = get(uid + "/media", fields="id,caption,permalink", limit=25)
+          for media in recent.get("data", []):
+              if (media.get("caption") or "").splitlines()[:1] == [marker]:
+                  print("Already published:", media.get("permalink") or media["id"], flush=True)
+                  Path("output/publication.json").write_text(json.dumps({"status":"already_published","category":category,"day":day,"id":str(media["id"]),"permalink":media.get("permalink")}),encoding="utf-8")
+                  raise SystemExit(0)
+          
+          video = Path("output/reel.mp4")
+          if not video.is_file() or video.stat().st_size == 0:
+              raise SystemExit("Daily Reel is missing")
+          
+          for attempt in range(2):
+              container = post(uid + "/media", stage="create_container", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true")
+              cid = str(container["id"])
+              upload = container.get("uri", "")
+              parsed = urllib.parse.urlparse(upload)
+              if parsed.scheme != "https" or parsed.hostname != "rupload.facebook.com":
+                  raise SystemExit("Unexpected Meta upload endpoint")
+              print("Media container created", flush=True)
+              try:
+                  request(upload, "POST", video.read_bytes(), {
+                      "Authorization": "OAuth " + token,
+                      "offset": "0",
+                      "file_size": str(video.stat().st_size),
+                      "Content-Type": "application/octet-stream"
+                  }, stage="binary_upload")
+                  break
+              except MetaRequestError as exc:
+                  d = exc.details
+                  # Only Meta's explicit retry signal permits one new container.
+                  # Never retry throttling, auth, permission or ambiguous publish.
+                  if (attempt == 0 and d["retriable"] is True
+                          and d["http_status"] in (200, 400, 408, 500, 502, 503, 504)
+                          and d["code"] not in (4, 10, 17, 32, 190, 200, 368, 613)):
+                      print("Meta explicitly permits upload retry; one fresh container after 30 seconds", flush=True)
+                      time.sleep(30)
+                      continue
+                  raise
+          print("Video uploaded to Meta; processing", flush=True)
+          for _ in range(60):
+              status = get(cid, fields="status_code").get("status_code")
+              print("Container status:", status, flush=True)
+              if status == "FINISHED":
+                  break
+              if status in ("ERROR", "EXPIRED", "PUBLISHED"):
+                  raise SystemExit(f"Unexpected container status: {status}")
+              time.sleep(5)
+          else:
+              raise SystemExit("Meta processing timed out")
+          # Do not automatically retry a publication POST.
+          print("Submitting publication POST", flush=True)
+          try:
+              published = post(uid + "/media_publish", stage="publish", creation_id=cid)
+              mid = str(published["id"])
+          except (MetaRequestError, KeyError):
+              # The response may have been lost after Meta published.
+              # Look for the exact slot marker, but NEVER send a second publish POST.
+              print("Publication outcome unknown; checking recent media read-only", flush=True)
+              time.sleep(10)
+              try:
+                  recent = get(uid + "/media", fields="id,caption,permalink", limit=25)
+                  match = next((m for m in recent.get("data", [])
+                                if (m.get("caption") or "").splitlines()[:1] == [marker]), None)
+              except MetaRequestError:
+                  match = None
+              if not match or not match.get("id"):
+                  raise SystemExit("Publication outcome unknown; do not retry POST")
+              mid = str(match["id"])
+          print("Published media ID:", mid, flush=True)
+          receipt = {"status":"published","category":category,"day":day,"id":mid}
+          Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as f:
+              f.write("## EnglishRush daily Reel published\n\nMedia ID: " + mid + "\n")
+          try:
+              link = get(mid, fields="permalink").get("permalink")
+              if link:
+                  receipt["permalink"] = link
+                  Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
+                  print("Published Reel:", link, flush=True)
+                  with summary.open("a", encoding="utf-8") as f:
+                      f.write("\n" + link + "\n")
+          except (SystemExit, KeyError):
+              print("Publication succeeded; permalink not available yet.")
+          PY
+      - name: Save publication receipt
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
+          path: output/publication.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save sanitized Meta diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
+          path: output/publication-diagnostics.json
+          if-no-files-found: ignore
+          retention-days: 30
