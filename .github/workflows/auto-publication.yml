@@ -2,10 +2,10 @@ name: EnglishRush - Auto Publication
 
 on:
   schedule:
-    - cron: '5 5 * * *'   # 10:05 Dushanbe - vocab
-    - cron: '5 9 * * *'   # 14:05 Dushanbe - grammar
-    - cron: '5 13 * * *'  # 18:05 Dushanbe - phrases
-    - cron: '5 17 * * *'  # 22:05 Dushanbe - quiz
+    - cron: '15 7 * * *'   # 12:15 Dushanbe - vocab
+    - cron: '15 14 * * *'  # 19:15 Dushanbe - grammar
+    - cron: '15 18 * * *'  # 23:15 Dushanbe - phrases
+    - cron: '15 22 * * *'  # 03:15 Dushanbe next local day - quiz
   workflow_dispatch:
     inputs:
       category:
@@ -23,7 +23,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency:
@@ -50,10 +50,10 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Dushanbe")
           now = dt.datetime.now(dt.timezone.utc)
-          slots = {"5 5 * * *": (5, "vocab"), "5 9 * * *": (9, "grammar"), "5 13 * * *": (13, "phrases"), "5 17 * * *": (17, "quiz")}
+          slots = {"15 7 * * *": (7, "vocab"), "15 14 * * *": (14, "grammar"), "15 18 * * *": (18, "phrases"), "15 22 * * *": (22, "quiz")}
           if os.environ["EVENT"] == "schedule":
               hour, category = slots[os.environ["CRON"]]
-              slot = now.replace(hour=hour, minute=0, second=0, microsecond=0)
+              slot = now.replace(hour=hour, minute=15, second=0, microsecond=0)
               if slot > now:
                   slot -= dt.timedelta(days=1)
               if now-slot > dt.timedelta(hours=3):
@@ -109,6 +109,25 @@ jobs:
               raise SystemExit("Missing video")
           print("Validated exact prepared Reel", flush=True)
           PY
+      - name: Normalize MP4 for Instagram
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,avg_frame_rate,sample_rate,channels,field_order,has_b_frames -of json output/reel.mp4
+          mv output/reel.mp4 output/original.mp4
+          ffmpeg -hide_banner -loglevel error -y -i output/original.mp4 -map 0:v:0 -map 0:a:0 -vf "fps=30,format=yuv420p,setsar=1" -c:v libx264 -preset fast -profile:v high -level:v 4.1 -crf 21 -maxrate 8M -bufsize 16M -g 60 -keyint_min 60 -sc_threshold 0 -bf 0 -flags +cgop -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart -use_editlist 0 output/reel.mp4
+          ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,avg_frame_rate,sample_rate,channels,field_order,has_b_frames -of json output/reel.mp4
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          b=Path("output/reel.mp4").read_bytes()
+          assert 0<=b.find(b"moov")<b.find(b"mdat") and b.find(b"elst")==-1
+          d=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","output/reel.mp4"]))
+          v=[x for x in d["streams"] if x["codec_type"]=="video"]; au=[x for x in d["streams"] if x["codec_type"]=="audio"]
+          assert len(v)==len(au)==1 and (v[0]["width"],v[0]["height"],v[0]["codec_name"],v[0]["pix_fmt"])==(1080,1920,"h264","yuv420p")
+          assert au[0]["codec_name"]=="aac" and au[0]["sample_rate"]=="48000" and 10<=float(d["format"]["duration"])<=60
+          PY
       - name: Verify Instagram credentials without publishing
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -130,6 +149,19 @@ jobs:
               raise SystemExit("Wrong Instagram account; aborting")
           print("Verified @englishrush.daily (read-only)",flush=True)
           PY
+      - name: Stage only the public-intended video for Meta URL upload
+        if: ${{ github.event_name == 'schedule' || inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
+          TAG="englishrush-upload-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "STAGING_TAG=$TAG" >> "$GITHUB_ENV"
+          gh release create "$TAG" output/reel.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Temporary EnglishRush media upload" --notes "Temporary public video for the Instagram publishing API; removed after processing." --prerelease
+          VIDEO_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/reel.mp4"
+          curl -fsSL --retry 2 --max-time 60 "$VIDEO_URL" -o /tmp/verify-englishrush.mp4
+          cmp output/reel.mp4 /tmp/verify-englishrush.mp4
+          echo "VIDEO_URL=$VIDEO_URL" >> "$GITHUB_ENV"
       - name: Publish Reel to Instagram
         if: ${{ github.event_name == 'schedule' || inputs.publish }}
         env:
@@ -236,34 +268,14 @@ jobs:
           if not video.is_file() or video.stat().st_size == 0:
               raise SystemExit("Daily Reel is missing")
           
-          for attempt in range(2):
-              container = post(uid + "/media", stage="create_container", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true")
-              cid = str(container["id"])
-              upload = container.get("uri", "")
-              parsed = urllib.parse.urlparse(upload)
-              if parsed.scheme != "https" or parsed.hostname != "rupload.facebook.com":
-                  raise SystemExit("Unexpected Meta upload endpoint")
-              print("Media container created", flush=True)
-              try:
-                  request(upload, "POST", video.read_bytes(), {
-                      "Authorization": "OAuth " + token,
-                      "offset": "0",
-                      "file_size": str(video.stat().st_size),
-                      "Content-Type": "application/octet-stream"
-                  }, stage="binary_upload")
-                  break
-              except MetaRequestError as exc:
-                  d = exc.details
-                  # Only Meta's explicit retry signal permits one new container.
-                  # Never retry throttling, auth, permission or ambiguous publish.
-                  if (attempt == 0 and d["retriable"] is True
-                          and d["http_status"] in (200, 400, 408, 500, 502, 503, 504)
-                          and d["code"] not in (4, 10, 17, 32, 190, 200, 368, 613)):
-                      print("Meta explicitly permits upload retry; one fresh container after 30 seconds", flush=True)
-                      time.sleep(30)
-                      continue
-                  raise
-          print("Video uploaded to Meta; processing", flush=True)
+          # One corrected upload through the documented video_url API.
+          url=os.environ["VIDEO_URL"]
+          expected="https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/releases/download/"+os.environ["STAGING_TAG"]+"/reel.mp4"
+          if url!=expected:
+              raise SystemExit("Unexpected public media URL")
+          container=post(uid+"/media",stage="create_url_container",media_type="REELS",video_url=url,caption=caption,share_to_feed="true")
+          cid=str(container["id"])
+          print("URL media container created; waiting for processing",flush=True)
           for _ in range(60):
               status = get(cid, fields="status_code").get("status_code")
               print("Container status:", status, flush=True)
@@ -310,6 +322,11 @@ jobs:
           except (SystemExit, KeyError):
               print("Publication succeeded; permalink not available yet.")
           PY
+      - name: Remove temporary public media hosting
+        if: ${{ always() && env.STAGING_TAG != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "$STAGING_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
       - name: Save publication receipt
         if: ${{ always() && (github.event_name == 'schedule' || inputs.publish) }}
         uses: actions/upload-artifact@v4
