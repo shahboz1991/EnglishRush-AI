@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_AUTO_PUBLISH == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_AUTO_PUBLISH != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
