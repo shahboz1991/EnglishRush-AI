@@ -470,10 +470,11 @@ def lesson(kind,day):
     i=(day-START).days
     if i<0: raise ValueError("Date before launch")
     if kind in {"vocab","phrases"}: return object_lesson(kind,i)
-    if kind=="grammar":
-        wrong,correct,why=GRAMMAR[i%len(GRAMMAR)]
+    if kind in {"grammar","grammar2"}:
+        wrong,correct,why=GRAMMAR[(i+(len(GRAMMAR)//2 if kind=="grammar2" else 0))%len(GRAMMAR)]
         return [{"tag":"CAN YOU FIX THIS?","main":wrong,"sub":"Find the mistake","foot":"Think before the answer","voice":"Can you fix this sentence? "+wrong,"min":5,"timer":True},{"tag":"HERE'S THE FIX","main":correct,"sub":why,"foot":"Save this lesson","voice":correct+" "+why,"min":5,"answer":True}]
-    if kind=="quiz" and i%2==1: return action_lesson(i)
+    if kind=="quiz2": i+=2
+    if kind in {"quiz","quiz2"} and i%2==1: return action_lesson(i)
     q,choices,idx,why=QUIZ[(i//2)%len(QUIZ)]
     return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+choices[idx]+". "+why,"min":5,"answer":True}]
 def font(size,bold=True): return ImageFont.truetype(FONT if bold else REG,size)
@@ -807,14 +808,14 @@ def generate(kind,day,mute=False):
             close_stock(stock_proc)
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
-    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
+    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English","grammar2":"Can you fix this English mistake?","quiz2":"Test your English"}[kind]
     if "object_photo" in scenes[0]: title="What is this called? Six words: "+scenes[0]["theme"]
     elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
     (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels.\n" if "object_photo" in scenes[0] else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s))}),encoding="utf-8")
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","quiz"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
+    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
     if a.preview:
         OUT.mkdir(exist_ok=True)

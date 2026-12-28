@@ -1,15 +1,15 @@
 name: EnglishRush - Daily Reel Generation
-# Prepare three same-day slots and the next day's 03:15 quiz at 08:10 Asia/Dushanbe (03:10 UTC).
+# Prepare five same-day slots and the next day's 02:00 quiz at 08:00 Asia/Dushanbe (03:00 UTC).
 # Generation is separate from publication and never uses Instagram credentials.
 on:
   schedule:
-    - cron: '10 3 * * *'  # 08:10 Asia/Dushanbe
+    - cron: '0 3 * * *'  # 08:00 Asia/Dushanbe
   workflow_dispatch:
     inputs:
       category:
         description: Lesson format
         type: choice
-        options: [all, vocab, grammar, phrases, quiz]
+        options: [all, vocab, grammar, phrases, grammar2, quiz2, quiz]
         default: all
       day:
         description: 'Exact publication date for manual runs (YYYY-MM-DD; blank = regular batch)'
@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        category: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["vocab","grammar","phrases","quiz"]') }}
+        category: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["vocab","grammar","phrases","grammar2","quiz2","quiz"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -50,15 +50,15 @@ jobs:
           now = dt.datetime.now(dt.timezone.utc)
           category = os.environ["BATCH_CATEGORY"]
           if os.environ["EVENT"] == "schedule":
-              scheduled = now.replace(hour=3, minute=10, second=0, microsecond=0)
+              scheduled = now.replace(hour=3, minute=0, second=0, microsecond=0)
               if scheduled > now:
                   scheduled -= dt.timedelta(days=1)
               batch_day = scheduled.astimezone(tz).date()
           else:
               batch_day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
-          if category not in {"vocab", "grammar", "phrases", "quiz"}:
+          if category not in {"vocab", "grammar", "phrases", "grammar2", "quiz2", "quiz"}:
               raise ValueError("Unsupported category")
-          # Morning batches prepare the next local day’s 03:15 quiz in advance; explicit manual dates target exact slots.
+          # Morning batches prepare the next local day’s 02:00 quiz in advance; explicit manual dates target exact slots.
           exact_manual = os.environ["EVENT"] == "workflow_dispatch" and bool(os.environ["INPUT_DAY"])
           day = batch_day + dt.timedelta(days=1) if category == "quiz" and not exact_manual else batch_day
           with open(os.environ["GITHUB_ENV"], "a") as f:

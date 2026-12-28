@@ -1,17 +1,22 @@
 name: EnglishRush - Auto Publication
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/englishrush-publication-request.json']
   schedule:
-    - cron: '15 7 * * *'   # 12:15 Dushanbe - vocab
-    - cron: '15 14 * * *'  # 19:15 Dushanbe - grammar
-    - cron: '15 18 * * *'  # 23:15 Dushanbe - phrases
-    - cron: '15 22 * * *'  # 03:15 Dushanbe next local day - quiz
+    - cron: '10 7 * * *'  # 12:10 Dushanbe - vocab
+    - cron: '10 10 * * *' # 15:10 Dushanbe - grammar
+    - cron: '10 13 * * *' # 18:10 Dushanbe - phrases
+    - cron: '10 16 * * *' # 21:10 Dushanbe - grammar2
+    - cron: '40 18 * * *' # 23:40 Dushanbe - quiz2
+    - cron: '0 21 * * *'  # 02:00 Dushanbe next local day - quiz
   workflow_dispatch:
     inputs:
       category:
         description: Publication category
         type: choice
-        options: [vocab, grammar, phrases, quiz]
+        options: [vocab, grammar, phrases, grammar2, quiz2, quiz]
         required: true
       day:
         description: 'Local publication date (YYYY-MM-DD; blank = today)'
@@ -32,7 +37,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_AUTO_PUBLISH != 'false' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.ENABLE_AUTO_PUBLISH != 'false' && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'EnglishRush fallback '))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -42,6 +47,7 @@ jobs:
           CRON: ${{ github.event.schedule }}
           INPUT_CATEGORY: ${{ inputs.category }}
           INPUT_DAY: ${{ inputs.day }}
+          REQUEST_MESSAGE: ${{ github.event.head_commit.message }}
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
@@ -50,19 +56,30 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Dushanbe")
           now = dt.datetime.now(dt.timezone.utc)
-          slots = {"15 7 * * *": (7, "vocab"), "15 14 * * *": (14, "grammar"), "15 18 * * *": (18, "phrases"), "15 22 * * *": (22, "quiz")}
+          slots = {"10 7 * * *": (7,10,"vocab"), "10 10 * * *": (10,10,"grammar"), "10 13 * * *": (13,10,"phrases"), "10 16 * * *": (16,10,"grammar2"), "40 18 * * *": (18,40,"quiz2"), "0 21 * * *": (21,0,"quiz")}
           if os.environ["EVENT"] == "schedule":
-              hour, category = slots[os.environ["CRON"]]
-              slot = now.replace(hour=hour, minute=15, second=0, microsecond=0)
+              hour, minute, category = slots[os.environ["CRON"]]
+              slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
               if slot > now:
                   slot -= dt.timedelta(days=1)
               if now-slot > dt.timedelta(hours=3):
                   raise SystemExit("Scheduled publication more than three hours late; refusing stale publication")
               day = slot.astimezone(tz).date()
+          elif os.environ["EVENT"] == "push":
+              match = re.fullmatch(r"EnglishRush fallback (\d{4}-\d{2}-\d{2}) (vocab|grammar|phrases|grammar2|quiz2|quiz)", os.environ["REQUEST_MESSAGE"].strip())
+              if not match:
+                  raise SystemExit("Invalid fallback request")
+              day = dt.date.fromisoformat(match.group(1))
+              category = match.group(2)
+              h, m = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}[category]
+              slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
+              elapsed = now.astimezone(tz)-slot
+              if elapsed < dt.timedelta(0) or elapsed > dt.timedelta(hours=3):
+                  raise SystemExit("Fallback request outside its three-hour publication window")
           else:
               category = os.environ["INPUT_CATEGORY"]
               day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
-          if category not in [x[1] for x in slots.values()]:
+          if category not in [x[2] for x in slots.values()]:
               raise SystemExit("Unknown category")
           name = f"reel-{day.isoformat()}-{category}"
           print(f"Publication slot: {day} {category}", flush=True)
@@ -150,7 +167,7 @@ jobs:
           print("Verified @englishrush.daily (read-only)",flush=True)
           PY
       - name: Stage only the public-intended video for Meta URL upload
-        if: ${{ github.event_name == 'schedule' || inputs.publish }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -163,7 +180,7 @@ jobs:
           cmp output/reel.mp4 /tmp/verify-englishrush.mp4
           echo "VIDEO_URL=$VIDEO_URL" >> "$GITHUB_ENV"
       - name: Publish Reel to Instagram
-        if: ${{ github.event_name == 'schedule' || inputs.publish }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish }}
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
@@ -328,7 +345,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release delete "$STAGING_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
       - name: Save publication receipt
-        if: ${{ always() && (github.event_name == 'schedule' || inputs.publish) }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
         uses: actions/upload-artifact@v4
         with:
           name: publication-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
@@ -336,7 +353,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Save sanitized Meta diagnostics
-        if: ${{ always() && (github.event_name == 'schedule' || inputs.publish) }}
+        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
         uses: actions/upload-artifact@v4
         with:
           name: diagnostics-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
