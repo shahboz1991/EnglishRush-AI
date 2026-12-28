@@ -162,18 +162,317 @@ def action_lesson(i):
         scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
     return scenes
 
+# Real photo quiz: curated Pexels photographs, no emoji or illustrations.
+OBJECT_TOPICS = [
+  [
+    "Kitchen tools",
+    [
+      [
+        "Whisk",
+        "wɪsk",
+        5514757
+      ],
+      [
+        "Spatula",
+        "ˈspætʃələ",
+        5514736
+      ],
+      [
+        "Rolling pin",
+        "ˈroʊlɪŋ pɪn",
+        13649341
+      ],
+      [
+        "Grater",
+        "ˈɡreɪtər",
+        6287524
+      ],
+      [
+        "Kettle",
+        "ˈkɛtəl",
+        10965752
+      ],
+      [
+        "Spoon",
+        "spuːn",
+        12021477
+      ]
+    ]
+  ],
+  [
+    "School supplies",
+    [
+      [
+        "Scissors",
+        "ˈsɪzərz",
+        755991
+      ],
+      [
+        "Paper clip",
+        "ˈpeɪpər klɪp",
+        5594294
+      ],
+      [
+        "Ruler",
+        "ˈruːlər",
+        13579580
+      ],
+      [
+        "Eraser",
+        "ɪˈreɪsər",
+        6193928
+      ],
+      [
+        "Pencil sharpener",
+        "ˈpɛnsəl ˈʃɑrpənər",
+        6837786
+      ],
+      [
+        "Pencil",
+        "ˈpɛnsəl",
+        7917565
+      ]
+    ]
+  ],
+  [
+    "Bathroom essentials",
+    [
+      [
+        "Comb",
+        "koʊm",
+        8468152
+      ],
+      [
+        "Razor",
+        "ˈreɪzər",
+        4429185
+      ],
+      [
+        "Toothbrush",
+        "ˈtuːθbrʌʃ",
+        13579612
+      ],
+      [
+        "Tweezers",
+        "ˈtwiːzərz",
+        5128109
+      ],
+      [
+        "Nail file",
+        "ˈneɪl faɪl",
+        5238086
+      ],
+      [
+        "Soap",
+        "soʊp",
+        7814796
+      ]
+    ]
+  ],
+  [
+    "Hand tools",
+    [
+      [
+        "Hammer",
+        "ˈhæmər",
+        8488057
+      ],
+      [
+        "Screwdriver",
+        "ˈskruːdraɪvər",
+        8478365
+      ],
+      [
+        "Pliers",
+        "ˈplaɪərz",
+        6318023
+      ],
+      [
+        "Pipe wrench",
+        "ˈpaɪp rɛntʃ",
+        35869441
+      ],
+      [
+        "Tape measure",
+        "ˈteɪp mɛʒər",
+        10894942
+      ],
+      [
+        "Padlock",
+        "ˈpædlɑk",
+        16564254
+      ]
+    ]
+  ],
+  [
+    "Travel essentials",
+    [
+      [
+        "Suitcases",
+        "ˈsuːtkeɪsɪz",
+        7368313
+      ],
+      [
+        "Backpack",
+        "ˈbækpæk",
+        13869858
+      ],
+      [
+        "Passport",
+        "ˈpæspɔrt",
+        32060712
+      ],
+      [
+        "Sunglasses",
+        "ˈsʌnɡlæsɪz",
+        27111647
+      ],
+      [
+        "Wallet",
+        "ˈwɑlət",
+        37326681
+      ],
+      [
+        "Keychain",
+        "ˈkiːtʃeɪn",
+        16329481
+      ]
+    ]
+  ],
+  [
+    "Fruit",
+    [
+      [
+        "Apple",
+        "ˈæpəl",
+        9822738
+      ],
+      [
+        "Bananas",
+        "bəˈnænəz",
+        30638162
+      ],
+      [
+        "Pineapple",
+        "ˈpaɪnæpəl",
+        4195510
+      ],
+      [
+        "Avocado",
+        "ˌævəˈkɑdoʊ",
+        18391343
+      ],
+      [
+        "Pears",
+        "pɛrz",
+        7214922
+      ],
+      [
+        "Strawberry",
+        "ˈstrɔbɛri",
+        19546183
+      ]
+    ]
+  ],
+  [
+    "Technology",
+    [
+      [
+        "Headphones",
+        "ˈhɛdfoʊnz",
+        3394666
+      ],
+      [
+        "Computer mouse",
+        "kəmˈpjuːtər maʊs",
+        5931186
+      ],
+      [
+        "Keyboard",
+        "ˈkiːbɔrd",
+        18114576
+      ],
+      [
+        "USB flash drive",
+        "ˌjuː ɛs ˈbiː flæʃ draɪv",
+        4792750
+      ],
+      [
+        "Remote control",
+        "rɪˈmoʊt kənˈtroʊl",
+        7772534
+      ],
+      [
+        "Smartwatch",
+        "ˈsmɑrtwɑtʃ",
+        31406908
+      ]
+    ]
+  ],
+  [
+    "In the garden",
+    [
+      [
+        "Watering can",
+        "ˈwɔtərɪŋ kæn",
+        6913493
+      ],
+      [
+        "Flowerpots",
+        "ˈflaʊərpɑts",
+        37397141
+      ],
+      [
+        "Trowel",
+        "ˈtraʊəl",
+        5218004
+      ],
+      [
+        "Rake",
+        "reɪk",
+        4894631
+      ],
+      [
+        "Gardening gloves",
+        "ˈɡɑrdənɪŋ ɡlʌvz",
+        9413772
+      ],
+      [
+        "Pruning shears",
+        "ˈpruːnɪŋ ʃɪrz",
+        4270181
+      ]
+    ]
+  ]
+]
+PHOTO_CROPS = {
+    13869858:(.18,.20,.82,.80), 37326681:(.12,.20,.88,.80),
+    16329481:(.18,.10,.82,.90), 5238086:(.36,0,1,1),
+    5128109:(.14,.10,.94,.88), 5594294:(.02,.15,.98,.98),
+    6193928:(0,.12,1,.88), 5931186:(.08,.15,.92,.91),
+}
+def object_lesson(kind,i):
+    index=(2*i+(kind=="phrases"))%len(OBJECT_TOPICS)
+    theme,items=OBJECT_TOPICS[index]
+    # Rotate order on subsequent cycles, preserving each theme.
+    offset=(2*i//len(OBJECT_TOPICS))%len(items)
+    items=items[offset:]+items[:offset]
+    scenes=[]
+    for number,(word,ipa,pid) in enumerate(items,1):
+        plural=word in {"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears"}
+        question="What are these called?" if plural else "What is this called?"
+        common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":number,"rounds":len(items)}
+        scenes.append(dict(common,voice=question,min=5.0))
+        scenes.append(dict(common,answer=True,voice=word+".",min=2.0))
+    return scenes
+
 def lesson(kind,day):
     i=(day-START).days
     if i<0: raise ValueError("Date before launch")
-    if kind=="vocab":
-        theme,words=PICTURE_VOCAB[i%len(PICTURE_VOCAB)]
-        return [{"picture":pic,"theme":theme,"main":word,"ipa":ipa,"word_list":words,"voice":word+". "+word+".","min":4.0} for pic,word,ipa in words]
+    if kind in {"vocab","phrases"}: return object_lesson(kind,i)
     if kind=="grammar":
         wrong,correct,why=GRAMMAR[i%len(GRAMMAR)]
         return [{"tag":"CAN YOU FIX THIS?","main":wrong,"sub":"Find the mistake","foot":"Think before the answer","voice":"Can you fix this sentence? "+wrong,"min":5,"timer":True},{"tag":"HERE'S THE FIX","main":correct,"sub":why,"foot":"Save this lesson","voice":correct+" "+why,"min":5,"answer":True}]
-    if kind=="phrases":
-        basic,natural=PHRASES[i%len(PHRASES)]
-        return [{"tag":"SOUND MORE NATURAL","main":basic,"sub":"A simple way to say it","foot":"Listen and repeat","voice":basic,"min":4},{"tag":"TRY THIS TOO","main":natural,"sub":"Another useful expression","foot":"Repeat it out loud","voice":natural+". "+natural,"min":6,"answer":True}]
     if kind=="quiz" and i%2==1: return action_lesson(i)
     q,choices,idx,why=QUIZ[(i//2)%len(QUIZ)]
     return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+choices[idx]+". "+why,"min":5,"answer":True}]
@@ -265,7 +564,57 @@ def action_frame(scene,n,total,progress):
     center(d,f"{scene['round']} / {scene['rounds']}",1622,35,BLUE)
     return im
 
+@lru_cache(maxsize=64)
+def photo_asset(pid):
+    import io, os, urllib.request
+    from PIL import ImageOps
+    cached=os.environ.get("ENGLISHRUSH_PHOTO_CACHE")
+    p=Path(cached)/f"{pid}.jpg" if cached else None
+    if p and p.is_file():
+        raw=p.read_bytes()
+    else:
+        url=f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1000"
+        req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+        with urllib.request.urlopen(req,timeout=45) as response:
+            raw=response.read(15*1024*1024)
+    with Image.open(io.BytesIO(raw)) as source:
+        im=ImageOps.exif_transpose(source).convert("RGB")
+    if min(im.size)<240:
+        raise ValueError("Photo too small")
+    if pid in PHOTO_CROPS:
+        x0,y0,x1,y1=PHOTO_CROPS[pid]
+        im=im.crop((int(x0*im.width),int(y0*im.height),int(x1*im.width),int(y1*im.height)))
+    return ImageOps.contain(im,(840,740),Image.Resampling.LANCZOS)
+
+def object_frame(scene,n,total,progress):
+    im=Image.new("RGB",(W,H),"#eaf3f6");d=ImageDraw.Draw(im)
+    d.rounded_rectangle((88,174,178,264),radius=25,fill=BLUE)
+    d.text((133,219),"ABC",font=font(30),fill="white",anchor="mm")
+    d.text((198,219),"EnglishRush",font=font(47),fill=NAVY,anchor="lm")
+    center(d,scene["question"],305,71,NAVY,900)
+    center(d,scene["theme"],415,40,BLUE,850,False)
+    d.rounded_rectangle((96,510,984,1280),radius=35,fill="white",outline="#d4e0e7",width=3)
+    photo=photo_asset(scene["object_photo"])
+    im.paste(photo,(540-photo.width//2,895-photo.height//2))
+    if scene.get("answer"):
+        center(d,scene["main"],1351,84,GREEN,870)
+        center(d,"/"+scene["ipa"]+"/",1496,49,NAVY,870,False)
+    else:
+        elapsed=progress*scene.get("duration",5.0)
+        intro=scene.get("intro",1.5)
+        if elapsed<intro:
+            center(d,"Listen",1420,47,BLUE,850)
+        else:
+            remaining=max(1,math.ceil(3-(elapsed-intro)-1e-7))
+            fraction=max(0,min(1,(elapsed-intro)/3))
+            d.ellipse((450,1350,630,1530),outline="#d2dce8",width=13)
+            d.arc((450,1350,630,1530),-90,-90+360*fraction,fill=BLUE,width=13)
+            d.text((540,1440),str(remaining),font=font(82),fill=NAVY,anchor="mm")
+    center(d,f"{scene['round']} / {scene['rounds']}",1610,35,BLUE)
+    return im
+
 def frame(scene,n,total,progress):
+    if 'object_photo' in scene: return object_frame(scene,n,total,progress)
     if 'action' in scene: return action_frame(scene,n,total,progress)
     if 'picture' in scene: return picture_frame(scene,n,total,progress)
     im=Image.new("RGB",(W,H),CREAM);d=ImageDraw.Draw(im)
@@ -404,8 +753,10 @@ def generate(kind,day,mute=False):
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
         stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
+        # Load all six images before rendering; unavailable photos fail rather than substituting drawings.
+        for pid in {s["object_photo"] for s in scenes if "object_photo" in s}: photo_asset(pid)
         for i,scene in enumerate(scenes):
-            action="action" in scene
+            action="action" in scene or "object_photo" in scene
             if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action)
             pcm=spoken[scene["voice"]]
             if action:
@@ -457,10 +808,11 @@ def generate(kind,day,mute=False):
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
     title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
-    if kind=="vocab": title=title+": "+scenes[0]["theme"]
+    if "object_photo" in scenes[0]: title="What is this called? Six words: "+scenes[0]["theme"]
+    elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
-    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
-    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s))}),encoding="utf-8")
+    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels.\n" if "object_photo" in scenes[0] else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","quiz"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
