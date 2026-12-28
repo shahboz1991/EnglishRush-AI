@@ -1,4 +1,4 @@
-name: EnglishRush - One-time Cooking Reel launch
+name: EnglishRush - Repair and publish Cooking Reel
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
       - '.github/workflows/launch-cooking-reel.yml'
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   launch:
     # This one-time job is restricted to the explicit launch commit.
-    if: ${{ github.event.head_commit.message == 'Launch first approved EnglishRush cooking action Reel' }}
+    if: ${{ github.event.head_commit.message == 'Repair approved EnglishRush cooking upload' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -25,29 +25,26 @@ jobs:
       RUN_DAY: '2026-12-28'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.12'
-      - name: Verify video dependencies
+          name: launch-cooking-reel-2026-12-28
+          run-id: 52300274424
+          github-token: ${{ github.token }}
+          path: output
+      - name: Normalize MP4 for Instagram
         run: |
-          if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; then
-            sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
           fi
-      - run: python -m pip install Pillow edge-tts
-      - name: Generate the approved cooking format
-        run: |
+          ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,avg_frame_rate,sample_rate,channels,field_order,has_b_frames -of json output/reel.mp4
+          mv output/reel.mp4 output/original.mp4
+          ffmpeg -hide_banner -loglevel error -y -i output/original.mp4 -map 0:v:0 -map 0:a:0 -vf "fps=30,format=yuv420p,setsar=1" -c:v libx264 -preset fast -profile:v high -level:v 4.1 -crf 21 -maxrate 8M -bufsize 16M -g 60 -keyint_min 60 -sc_threshold 0 -bf 0 -flags +cgop -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart -use_editlist 0 output/reel.mp4
+          ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,avg_frame_rate,sample_rate,channels,field_order,has_b_frames -of json output/reel.mp4
           python - <<'PY'
-          import datetime as dt
-          import daily_lessons as d
-          original=d.lesson
-          def selected(kind,day):
-              if kind=="quiz":
-                  scenes=d.action_lesson(3)
-                  assert len(scenes)==12 and scenes[0]["theme"]=="Cooking"
-                  return scenes
-              return original(kind,day)
-          d.lesson=selected
-          d.generate("quiz",dt.date(2026,12,28))
+          from pathlib import Path
+          b=Path("output/reel.mp4").read_bytes()
+          assert b.find(b"moov") < b.find(b"mdat") and b.find(b"moov")>=0
+          assert b.find(b"elst")==-1, "edit list found"
           PY
       - name: Verify first real-footage reel
         run: |
@@ -66,7 +63,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: launch-cooking-reel-2026-12-28
+          name: repaired-cooking-reel-2026-12-28
           path: |
             output/reel.mp4
             output/caption.txt
@@ -93,6 +90,18 @@ jobs:
               raise SystemExit("Wrong Instagram account; aborting")
           print("Verified @englishrush.daily (read-only)",flush=True)
           PY
+      - name: Stage only the public-intended video for Meta URL upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
+          TAG="englishrush-upload-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "STAGING_TAG=$TAG" >> "$GITHUB_ENV"
+          gh release create "$TAG" output/reel.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Temporary EnglishRush media upload" --notes "Temporary public video for the Instagram publishing API; removed after processing." --prerelease
+          VIDEO_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/reel.mp4"
+          curl -fsSL --retry 2 --max-time 60 "$VIDEO_URL" -o /tmp/verify-englishrush.mp4
+          cmp output/reel.mp4 /tmp/verify-englishrush.mp4
+          echo "VIDEO_URL=$VIDEO_URL" >> "$GITHUB_ENV"
       - name: Publish Reel to Instagram
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -198,34 +207,14 @@ jobs:
           if not video.is_file() or video.stat().st_size == 0:
               raise SystemExit("Daily Reel is missing")
           
-          for attempt in range(2):
-              container = post(uid + "/media", stage="create_container", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true")
-              cid = str(container["id"])
-              upload = container.get("uri", "")
-              parsed = urllib.parse.urlparse(upload)
-              if parsed.scheme != "https" or parsed.hostname != "rupload.facebook.com":
-                  raise SystemExit("Unexpected Meta upload endpoint")
-              print("Media container created", flush=True)
-              try:
-                  request(upload, "POST", video.read_bytes(), {
-                      "Authorization": "OAuth " + token,
-                      "offset": "0",
-                      "file_size": str(video.stat().st_size),
-                      "Content-Type": "application/octet-stream"
-                  }, stage="binary_upload")
-                  break
-              except MetaRequestError as exc:
-                  d = exc.details
-                  # Only Meta's explicit retry signal permits one new container.
-                  # Never retry throttling, auth, permission or ambiguous publish.
-                  if (attempt == 0 and d["retriable"] is True
-                          and d["http_status"] in (200, 400, 408, 500, 502, 503, 504)
-                          and d["code"] not in (4, 10, 17, 32, 190, 200, 368, 613)):
-                      print("Meta explicitly permits upload retry; one fresh container after 30 seconds", flush=True)
-                      time.sleep(30)
-                      continue
-                  raise
-          print("Video uploaded to Meta; processing", flush=True)
+          # One corrected upload through the documented video_url API.
+          url=os.environ["VIDEO_URL"]
+          expected="https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/releases/download/"+os.environ["STAGING_TAG"]+"/reel.mp4"
+          if url!=expected:
+              raise SystemExit("Unexpected public media URL")
+          container=post(uid+"/media",stage="create_url_container",media_type="REELS",video_url=url,caption=caption,share_to_feed="true")
+          cid=str(container["id"])
+          print("URL media container created; waiting for processing",flush=True)
           for _ in range(60):
               status = get(cid, fields="status_code").get("status_code")
               print("Container status:", status, flush=True)
@@ -272,6 +261,11 @@ jobs:
           except (SystemExit, KeyError):
               print("Publication succeeded; permalink not available yet.")
           PY
+      - name: Remove temporary public media hosting
+        if: ${{ always() && env.STAGING_TAG != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "$STAGING_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
       - name: Save publication receipt
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
