@@ -99,40 +99,58 @@ PICTURE_VOCAB = [
 ("At the beach", [("🏖️","Beach umbrella","biːtʃ ʌmˈbrɛlə"),("🐚","Seashell","ˈsiːˌʃɛl"),("🪣","Bucket","ˈbʌkɪt"),("🩴","Flip-flops","ˈflɪpˌflɑps"),("🕶️","Sunglasses","ˈsʌnˌɡlæsɪz"),("🏄","Surfer","ˈsɜrfər"),("🛟","Life ring","laɪf rɪŋ"),("🦀","Crab","kræb")])
 ]
 
-# A distinct quiz format: one topic, three animated actions.
+# A distinct quiz format: one topic, six animated actions.
 ACTION_TOPICS=[
 ("Household chores", [
 ("sweeping","the floor","ˈswiːpɪŋ","🧹","🍂","sweep"),
 ("washing","the dishes","ˈwɑʃɪŋ","🧽","🍽️","wash"),
-("making","the bed","ˈmeɪkɪŋ","🛏️","🛌","bed")]),
+("making","the bed","ˈmeɪkɪŋ","🛏️","🛌","bed"),
+("cleaning","the window","ˈkliːnɪŋ","🧽","🪟","wash"),
+("folding","a shirt","ˈfoʊldɪŋ","👕","👕","fold"),
+("emptying","the trash can","ˈɛmptiɪŋ","🗑️","📄","empty")]),
 ("Cooking", [
 ("cutting","a carrot","ˈkʌtɪŋ","🔪","🥕","chop"),
 ("stirring","the soup","ˈstɜrɪŋ","🥄","🥣","stir"),
-("pouring","the tea","ˈpɔrɪŋ","🫖","☕","pour")]),
+("pouring","the tea","ˈpɔrɪŋ","🫖","☕","pour"),
+("squeezing","a lemon","ˈskwiːzɪŋ","✋","🍋","squeeze"),
+("cracking","an egg","ˈkrækɪŋ","🥚","🥣","egg"),
+("adding","salt","ˈædɪŋ","🧂","🍲","salt")]),
 ("At school", [
 ("writing","in my notebook","ˈraɪtɪŋ","✏️","📓","write"),
 ("reading","a book","ˈriːdɪŋ","📖","👓","read"),
-("cutting","the paper","ˈkʌtɪŋ","✂️","📄","chop")]),
+("cutting","the paper","ˈkʌtɪŋ","✂️","📄","chop"),
+("painting","a picture","ˈpeɪntɪŋ","🖌️","🖼️","wash"),
+("measuring","a line","ˈmɛʒərɪŋ","📏","📄","write"),
+("highlighting","a word","ˈhaɪˌlaɪtɪŋ","🖍️","📄","highlight")]),
 ("Morning routine", [
 ("brushing","my teeth","ˈbrʌʃɪŋ","🪥","🦷","wash"),
 ("combing","my hair","ˈkoʊmɪŋ","🪮","👩","wash"),
-("drinking","a glass of milk","ˈdrɪŋkɪŋ","🥛","🙂","drink")]),
+("drinking","a glass of milk","ˈdrɪŋkɪŋ","🥛","🙂","drink"),
+("washing","my face","ˈwɑʃɪŋ","🧼","🙂","wash"),
+("putting on","my shoes","ˈpʊtɪŋ ɑn","👟","🦶","wear"),
+("eating","breakfast","ˈiːtɪŋ","🥄","🥣","eat")]),
 ("At the gym", [
 ("lifting","weights","ˈlɪftɪŋ","🏋️","💪","lift"),
 ("running","on the track","ˈrʌnɪŋ","🏃","🏟️","run"),
-("cycling","around the track","ˈsaɪklɪŋ","🚴","🏟️","run")]),
+("cycling","around the track","ˈsaɪklɪŋ","🚴","🏟️","run"),
+("stretching","my body","ˈstrɛtʃɪŋ","🧘","🧘","lift"),
+("throwing","a ball","ˈθroʊɪŋ","🤾","🏀","throw"),
+("kicking","a soccer ball","ˈkɪkɪŋ","🦵","⚽","kick")]),
 ("In the garden", [
 ("watering","the flowers","ˈwɔtərɪŋ","🪣","🌷","pour"),
 ("planting","a seedling","ˈplæntɪŋ","🌱","🪴","plant"),
-("sweeping","the leaves","ˈswiːpɪŋ","🧹","🍁","sweep")])
+("sweeping","the leaves","ˈswiːpɪŋ","🧹","🍁","sweep"),
+("picking","strawberries","ˈpɪkɪŋ","✋","🍓","pick"),
+("trimming","a bush","ˈtrɪmɪŋ","✂️","🌳","chop"),
+("carrying","a plant","ˈkæriɪŋ","🪴","✋","carry")])
 ]
 def action_lesson(i):
     theme,actions=ACTION_TOPICS[(i//2)%len(ACTION_TOPICS)]
     scenes=[]
     for round_num,(verb,obj,ipa,tool,subject,motion) in enumerate(actions,1):
         common={"action":motion,"theme":theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":round_num,"rounds":len(actions)}
-        scenes.append(dict(common,voice="What am I doing? I am blank "+obj+".",min=6.5))
-        scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+". "+verb+".",min=4.5))
+        scenes.append(dict(common,voice=("What am I doing? " if round_num==1 else "")+"I am blank "+obj+".",min=5.5))
+        scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
     return scenes
 
 def lesson(kind,day):
@@ -237,6 +255,42 @@ def action_frame(scene,n,total,progress):
     elif motion=="run":
         paste_icon(im,subject,540,850,430)
         paste_icon(im,tool,540+230*p,765-45*abs(p),300)
+    elif motion=="fold":
+        # Shirt shrinks into a folded bundle and opens again.
+        paste_icon(im,tool,540,800,int(270+100*(1+p)))
+    elif motion=="empty":
+        paste_icon(im,tool,550,850,370)
+        paste_icon(im,subject,480+100*p,650+130*p,160)
+    elif motion=="squeeze":
+        paste_icon(im,subject,540,825,int(280-35*p))
+        paste_icon(im,tool,390+45*p,720,240)
+        for j in range(3): d.ellipse((540+20*j,930+j*24,552+20*j,949+j*24),fill="#f1c84f")
+    elif motion in ("egg","salt"):
+        paste_icon(im,subject,540,895,350)
+        paste_icon(im,tool,540+35*p,650+65*p,225)
+        for j in range(4): d.ellipse((505+20*j,760+j*25,516+20*j,773+j*25),fill="#efc36b" if motion=="egg" else "#c6ced5")
+    elif motion=="highlight":
+        paste_icon(im,subject,540,825,365)
+        d.rounded_rectangle((425,805,645,835),radius=8,fill="#f6db5b")
+        paste_icon(im,tool,510+110*p,735,250)
+    elif motion=="wear":
+        paste_icon(im,subject,540,705,290)
+        paste_icon(im,tool,540,850-70*p,300)
+    elif motion=="eat":
+        paste_icon(im,subject,540,890,350)
+        paste_icon(im,tool,540+80*p,690-100*p,300)
+    elif motion=="throw":
+        paste_icon(im,tool,300,835,310)
+        paste_icon(im,subject,540+220*p,685-100*abs(p),170)
+    elif motion=="kick":
+        paste_icon(im,tool,380+65*p,780,320)
+        paste_icon(im,subject,585+105*p,930-35*abs(p),170)
+    elif motion=="pick":
+        paste_icon(im,subject,540,890-80*max(0,p),275)
+        paste_icon(im,tool,540,690-80*p,260)
+    elif motion=="carry":
+        paste_icon(im,subject,540+170*p,905,200)
+        paste_icon(im,tool,540+170*p,770,335)
     elif motion=="plant":
         paste_icon(im,subject,540,870,420)
         paste_icon(im,tool,540,640+110*(1+p)/2,255)
@@ -263,7 +317,7 @@ def action_frame(scene,n,total,progress):
         center(d,scene["verb"].capitalize(),1390,87,GREEN,870)
         center(d,"/"+scene["ipa"]+"/",1500,46,NAVY,860,False)
     else:
-        remaining=max(1,math.ceil((1-progress)*scene.get("duration",6.5)))
+        remaining=max(1,math.ceil((1-progress)*scene.get("duration",5.5)))
         d.ellipse((455,1400,625,1570),outline="#d2dcec",width=13)
         d.arc((455,1400,625,1570),-90,-90+360*progress,fill=BLUE,width=13)
         d.text((540,1485),str(remaining),font=font(78),fill=NAVY,anchor="mm")
@@ -314,7 +368,18 @@ def generate(kind,day,mute=False):
         tmp=Path(t); audio=[]; frames=[]
         for i,scene in enumerate(scenes):
             pcm=speech(scene["voice"],tmp,i,mute)
-            duration=max(scene["min"],len(pcm)/2/SR+.5)
+            if "action" in scene:
+                # Keep all six rounds within a minute, without cutting off narration.
+                target=scene["min"]-.35
+                voice_seconds=len(pcm)/2/SR
+                if voice_seconds>target:
+                    ratio=voice_seconds/target+0.03
+                    if ratio>1.6: raise ValueError("Action narration is too long; shorten the prompt.")
+                    pcm=subprocess.check_output(["ffmpeg","-v","error","-f","s16le","-ar",str(SR),"-ac","1","-i","pipe:0","-af",f"atempo={ratio:.4f}","-f","s16le","-"],input=pcm)
+                duration=scene["min"]
+                if len(pcm)/2/SR>duration: raise ValueError("Action narration does not fit its slot.")
+            else:
+                duration=max(scene["min"],len(pcm)/2/SR+.5)
             count=math.ceil(duration*FPS);scene["duration"]=count/FPS
             audio.append(pcm.ljust(count*(SR//FPS)*2,b"\0"));frames.append(count)
         if sum(frames) > 59.5*FPS:
@@ -333,7 +398,7 @@ def generate(kind,day,mute=False):
             if proc.wait():raise RuntimeError("FFmpeg failed")
     title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
     if kind=="vocab": title=title+": "+scenes[0]["theme"]
-    if "action" in scenes[0]: title="What am I doing? "+scenes[0]["theme"]
+    if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
     (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute}),encoding="utf-8")
 if __name__=="__main__":
