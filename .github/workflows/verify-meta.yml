@@ -1,0 +1,36 @@
+name: EnglishRush - Verify Meta Connection
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-meta.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact account (read-only)
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          uid=os.environ.get("IG_ID","")
+          token=os.environ.get("IG_TOKEN","")
+          if not token or uid!="17841466725744526":
+              raise SystemExit("Missing or incorrect EnglishRush credentials")
+          try:
+              req=urllib.request.Request("https://graph.facebook.com/v27.0/"+uid+"?fields=id,username",headers={"Authorization":"Bearer "+token})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  account=json.load(r)
+          except urllib.error.HTTPError as e:
+              raise SystemExit("Meta verification HTTP "+str(e.code)+"; check token and permissions") from None
+          except (urllib.error.URLError,ValueError,OSError):
+              raise SystemExit("Meta connection failed") from None
+          if str(account.get("id"))!=uid or account.get("username","").lower()!="englishrush.daily":
+              raise SystemExit("Wrong account; abort")
+          print("Verified @englishrush.daily (read-only; no content posted)",flush=True)
+          PY
