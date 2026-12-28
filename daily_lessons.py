@@ -1,0 +1,184 @@
+"""Original EnglishRush lessons; no publishing or credentials."""
+import argparse, datetime as dt, json, math, subprocess, tempfile, wave
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from PIL import Image, ImageDraw, ImageFont
+W,H,FPS,SR=1080,1920,30,48000
+OUT=Path("output")
+FONT="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+REG="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+START=dt.date(2026,12,28)
+NAVY="#17254c"; BLUE="#2458c6"; RED="#d34c52"; CREAM="#f9f6ed"; GREEN="#14734f"
+VOCAB=[
+("At the airport",[("Boarding pass","Your ticket to board a flight"),("Gate","Where you board a plane"),("Luggage","Bags you travel with"),("Delay","When something starts late"),("Arrival","When you reach a place")]),
+("Everyday cooking",[("Chop","Cut into small pieces"),("Stir","Mix with a spoon"),("Boil","Heat a liquid until it bubbles"),("Peel","Remove the skin"),("Simmer","Cook gently in hot liquid")]),
+("At a cafe",[("Menu","A list of food and drinks"),("Bill","The amount you must pay"),("Takeaway","Food to eat somewhere else"),("Refill","Fill a cup again"),("Tip","Extra money for service")]),
+("Feelings",[("Relieved","Happy that a worry is over"),("Curious","Wanting to know more"),("Proud","Pleased with an achievement"),("Anxious","Worried about something"),("Grateful","Thankful for something")]),
+("Work and study",[("Deadline","The latest time to finish"),("Task","A piece of work"),("Draft","An unfinished version"),("Feedback","Comments that help you improve"),("Schedule","A plan of times and activities")]),
+("Weather",[("Breeze","A gentle wind"),("Drizzle","Very light rain"),("Forecast","A prediction of the weather"),("Humid","Warm air with lots of moisture"),("Frost","A thin layer of ice")]),
+("Shopping",[("Receipt","Proof that you paid"),("Refund","Money returned to you"),("Bargain","Something sold at a good price"),("Size","How big or small something is"),("Checkout","Where you pay for items")]),
+("Travel",[("Journey","A trip from one place to another"),("Route","The way you travel"),("Fare","The price of a journey"),("Platform","Where you wait for a train"),("Destination","The place you are going")]),
+("At home",[("Shelf","A flat surface for storing things"),("Curtain","Fabric covering a window"),("Drawer","A box that slides out"),("Blanket","A warm cover for a bed"),("Kettle","A container for boiling water")]),
+("Technology",[("Upload","Send a file to the internet"),("Download","Get a file from the internet"),("Password","A secret word or code"),("Update","A newer version"),("Backup","An extra copy of a file")]),
+("Movement",[("Stroll","Walk slowly for pleasure"),("Rush","Move or act quickly"),("Climb","Go up something"),("Stretch","Extend your body or muscles"),("Pause","Stop briefly")]),
+("Personality",[("Patient","Able to wait calmly"),("Honest","Telling the truth"),("Generous","Willing to give or share"),("Reliable","Someone you can trust"),("Polite","Showing good manners")]),
+("Nature",[("Stream","A small river"),("Valley","Low land between hills"),("Meadow","A field of grass and flowers"),("Cliff","A steep rock face"),("Shore","Land along the edge of water")]),
+("Daily routine",[("Commute","Travel regularly to work"),("Errand","A short trip to do a task"),("Chore","A regular household task"),("Nap","A short sleep"),("Unwind","Relax after being busy")])]
+GRAMMAR=[
+("She go to school.","She goes to school.","Use goes after she, he or it."),
+("I am agree.","I agree.","Agree is already a verb."),
+("He don't like coffee.","He doesn't like coffee.","Use doesn't with he, she and it."),
+("I have 25 years.","I am 25 years old.","Use be to talk about age."),
+("They was at home.","They were at home.","Use were with they."),
+("Can you explain me this?","Can you explain this to me?","Explain something to someone."),
+("I did a mistake.","I made a mistake.","Use make with mistake."),
+("She is more taller.","She is taller.","Do not use more with taller."),
+("I'm good in English.","I'm good at English.","Use good at for a skill."),
+("We discussed about it.","We discussed it.","Discuss does not need about."),
+("He has many money.","He has a lot of money.","Money is uncountable."),
+("I look forward to meet you.","I look forward to meeting you.","Use an ing form after look forward to."),
+("Yesterday I go there.","Yesterday I went there.","Use went for the simple past."),
+("It depends of you.","It depends on you.","Use depend on."),
+("There is two books.","There are two books.","Use there are with plural nouns."),
+("She lives here since 2020.","She has lived here since 2020.","Use the present perfect with since."),
+("I need an information.","I need some information.","Information is uncountable."),
+("Please listen me.","Please listen to me.","Use listen to."),
+("He can to swim.","He can swim.","Use the base verb after can."),
+("We arrived to the airport.","We arrived at the airport.","Use arrive at for a specific place."),
+("I have seen him yesterday.","I saw him yesterday.","Use simple past for a finished past time."),
+("She suggested to go.","She suggested going.","Use an ing form after suggest."),
+("I am boring in class.","I am bored in class.","Bored describes how you feel."),
+("I need to do a decision.","I need to make a decision.","Use make a decision."),
+("I enjoy to read.","I enjoy reading.","Use an ing form after enjoy."),
+("He gave me an advice.","He gave me some advice.","Advice is uncountable."),
+("The news are good.","The news is good.","News is treated as singular."),
+("I didn't went.","I didn't go.","Use the base verb after didn't.")]
+PHRASES=[
+("I'm very tired.","I'm exhausted."),("I'm very hungry.","I'm starving."),("I'm very happy.","I'm thrilled."),("It's very cold.","It's freezing."),("It's very hot.","It's boiling."),("I'm very surprised.","I'm astonished."),("I'm very busy.","I'm swamped."),("I don't understand.","I'm not following."),("I don't know.","I have no idea."),("Wait a moment.","Give me a second."),("I need help.","Could you give me a hand?"),("I agree.","I couldn't agree more."),("Let's start.","Let's get started."),("That's very easy.","That's a piece of cake."),("I'm afraid.","I'm frightened."),("I'm very nervous.","I'm on edge."),("That's very funny.","That's hilarious."),("That's very important.","That's crucial."),("I will think about it.","I'll give it some thought."),("I made a mistake.","I got it wrong."),("I'm listening.","I'm all ears."),("It's not a problem.","No worries."),("I'm very excited.","I can't wait."),("I need to leave.","I've got to go."),("It's very expensive.","It costs a fortune."),("I'm surprised.","I didn't see that coming."),("Let's meet later.","Let's catch up later."),("I understand now.","Now I get it.")]
+QUIZ=[
+("I ___ coffee every morning.",["drink","drinks","drank"],0,"Every morning describes a habit."),
+("She ___ watching TV now.",["is","are","am"],0,"Use is with she."),
+("We went ___ the cinema.",["to","at","on"],0,"Use go to a place."),
+("There are ___ apples.",["much","many","a"],1,"Use many for plural countable nouns."),
+("I have lived here ___ 2020.",["for","since","at"],1,"Since introduces a starting point."),
+("Which word means very cold?",["freezing","boiling","warm"],0,"Freezing means extremely cold."),
+("He is taller ___ me.",["than","then","that"],0,"Use than for comparisons."),
+("She ___ a letter yesterday.",["write","writes","wrote"],2,"Wrote is the past of write."),
+("Can you ___ me the time?",["say","tell","speak"],1,"Tell someone something."),
+("I need ___ umbrella.",["a","an","some"],1,"Use an before a vowel sound."),
+("Please turn ___ the light.",["on","in","at"],0,"Turn on means switch on."),
+("They ___ from Canada.",["is","are","am"],1,"They takes are."),
+("What is the opposite of cheap?",["small","expensive","easy"],1,"Expensive means high in price."),
+("She has two ___.",["childs","child","children"],2,"Children is the plural of child."),
+("I'm interested ___ music.",["on","in","at"],1,"Use interested in."),
+("I ___ never been there.",["has","have","am"],1,"Use have with I."),
+("What is the past of buy?",["buyed","bought","brought"],1,"Bought is the past of buy."),
+("He arrived ___ noon.",["in","on","at"],2,"Use at for exact times."),
+("I would like ___ water.",["some","many","a"],0,"Water is uncountable."),
+("Which word means very tired?",["exhausted","excited","relieved"],0,"Exhausted means very tired."),
+("She speaks English ___.",["good","well","bestly"],1,"Well describes how she speaks."),
+("I am waiting ___ the bus.",["for","to","of"],0,"Use wait for."),
+("This is the ___ book here.",["better","good","best"],2,"Use best for the superlative."),
+("We ___ dinner right now.",["have","are having","had"],1,"Right now uses present continuous."),
+("Which is a polite request?",["Give it!","Could you help?","Help now!"],1,"Could you is polite."),
+("Where ___ you born?",["was","were","are"],1,"Use were you born."),
+("She is afraid ___ spiders.",["of","at","on"],0,"Use afraid of."),
+("What is the plural of foot?",["foots","feet","footies"],1,"Feet is the irregular plural.")]
+def lesson(kind,day):
+    i=(day-START).days
+    if i<0: raise ValueError("Date before launch")
+    if kind=="vocab":
+        theme,words=VOCAB[i%len(VOCAB)]
+        return [{"tag":"5 WORDS / "+theme.upper(),"main":w,"sub":meaning,"foot":"Repeat out loud","voice":w+". "+meaning,"min":3.2} for w,meaning in words]
+    if kind=="grammar":
+        wrong,correct,why=GRAMMAR[i%len(GRAMMAR)]
+        return [{"tag":"CAN YOU FIX THIS?","main":wrong,"sub":"Find the mistake","foot":"Think before the answer","voice":"Can you fix this sentence? "+wrong,"min":5,"timer":True},{"tag":"HERE'S THE FIX","main":correct,"sub":why,"foot":"Save this lesson","voice":correct+" "+why,"min":5,"answer":True}]
+    if kind=="phrases":
+        basic,natural=PHRASES[i%len(PHRASES)]
+        return [{"tag":"SOUND MORE NATURAL","main":basic,"sub":"A simple way to say it","foot":"Listen and repeat","voice":basic,"min":4},{"tag":"TRY THIS TOO","main":natural,"sub":"Another useful expression","foot":"Repeat it out loud","voice":natural+". "+natural,"min":6,"answer":True}]
+    q,choices,idx,why=QUIZ[i%len(QUIZ)]
+    return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+choices[idx]+". "+why,"min":5,"answer":True}]
+def font(size,bold=True): return ImageFont.truetype(FONT if bold else REG,size)
+def wrapped(draw,text,size,width,bold=True):
+    while size>28:
+        f=font(size,bold); lines=[]; current=""
+        for word in text.split():
+            trial=(current+" "+word).strip()
+            if current and draw.textlength(trial,font=f)>width: lines.append(current);current=word
+            else: current=trial
+        if current:lines.append(current)
+        if len(lines)<=4 and all(draw.textlength(x,font=f)<=width for x in lines):return f,lines
+        size-=3
+    return font(size,bold),[text]
+def center(draw,text,y,size,color=NAVY,width=850,bold=True):
+    f,lines=wrapped(draw,text,size,width,bold)
+    line_height=round(f.size*1.24)
+    for i,line in enumerate(lines):draw.text((540,y+i*line_height),line,font=f,fill=color,anchor="mt")
+    return y+len(lines)*line_height
+def frame(scene,n,total,progress):
+    im=Image.new("RGB",(W,H),CREAM);d=ImageDraw.Draw(im)
+    d.rounded_rectangle((90,170,275,265),radius=35,fill=BLUE)
+    d.text((182,218),"ABC",font=font(42),anchor="mm",fill="white")
+    d.text((300,219),"EnglishRush",font=font(53),anchor="lm",fill=NAVY)
+    d.rounded_rectangle((90,310,990,425),radius=30,fill=BLUE)
+    center(d,scene["tag"],345,40,"white",800)
+    d.rounded_rectangle((86,495,994,1375),radius=42,fill="white",outline="#e4e5ea",width=4)
+    end=center(d,scene["main"],570,82,GREEN if scene.get("answer") else NAVY,810)
+    if "choices" in scene:
+        for j,choice in enumerate(scene["choices"]):
+            y=max(850,end+35)+j*132
+            selected=j==scene.get("selected")
+            d.rounded_rectangle((145,y,935,y+108),radius=22,fill="#e2f4e8" if selected else "#ecf1ff",outline=GREEN if selected else None,width=4)
+            d.text((185,y+54),chr(65+j),font=font(44),fill=GREEN if selected else BLUE,anchor="lm")
+            f,lines=wrapped(d,choice,48,630)
+            d.text((570,y+54),choice,font=f,fill=NAVY,anchor="mm")
+    else:
+        center(d,scene.get("sub",""),max(900,end+70),47,NAVY,790,False)
+    center(d,scene["foot"],1450,43,BLUE,800)
+    if scene.get("timer"):
+        remaining=max(1,math.ceil((1-progress)*scene.get("duration",6)))
+        d.ellipse((473,1570,607,1704),outline=BLUE,width=11)
+        d.arc((473,1570,607,1704),-90,-90+360*progress,fill=RED,width=11)
+        d.text((540,1637),str(remaining),font=font(66),fill=BLUE,anchor="mm")
+    else:
+        d.rounded_rectangle((125,1600,955,1624),radius=12,fill="#dbe3f7")
+        d.rounded_rectangle((125,1600,125+max(24,830*(n+progress)/total),1624),radius=12,fill=BLUE)
+        center(d,f"{n+1} / {total}",1660,30,BLUE)
+    return im
+def speech(text,tmp,index,mute=False):
+    if mute: return bytes(SR*2)
+    import edge_tts
+    mp3=tmp/f"{index}.mp3"
+    edge_tts.Communicate(text,"en-US-AvaNeural",rate="+0%").save_sync(str(mp3))
+    return subprocess.check_output(["ffmpeg","-v","error","-i",str(mp3),"-f","s16le","-ac","1","-ar",str(SR),"-"])
+def generate(kind,day,mute=False):
+    scenes=lesson(kind,day);OUT.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as t:
+        tmp=Path(t); audio=[]; frames=[]
+        for i,scene in enumerate(scenes):
+            pcm=speech(scene["voice"],tmp,i,mute)
+            duration=max(scene["min"],len(pcm)/2/SR+.5)
+            count=math.ceil(duration*FPS);scene["duration"]=count/FPS
+            audio.append(pcm.ljust(count*(SR//FPS)*2,b"\0"));frames.append(count)
+        with wave.open(str(tmp/"audio.wav"),"wb") as f:
+            f.setparams((1,2,SR,0,"NONE","not compressed"));f.writeframes(b"".join(audio))
+        cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:0","-i",str(tmp/"audio.wav"),"-c:v","libx264","-preset","fast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart","-shortest",str(OUT/"reel.mp4")]
+        proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+        try:
+            for i,scene in enumerate(scenes):
+                for j in range(frames[i]):
+                    if j%6==0: rgb=frame(scene,i,len(scenes),j/frames[i]).tobytes()
+                    proc.stdin.write(rgb)
+        finally:
+            proc.stdin.close()
+            if proc.wait():raise RuntimeError("FFmpeg failed")
+    title={"vocab":"Learn five useful English words","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
+    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute}),encoding="utf-8")
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","quiz"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
+    a=ap.parse_args();day=dt.date.fromisoformat(a.day)
+    if a.preview:
+        OUT.mkdir(exist_ok=True)
+        for i,s in enumerate(lesson(a.category,day)):frame(s,i,len(lesson(a.category,day)),0.3).resize((540,960)).save(OUT/f"{a.category}-{i}.png")
+    else:generate(a.category,day,a.mute_test)
