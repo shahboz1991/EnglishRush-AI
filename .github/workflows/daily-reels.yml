@@ -1,5 +1,5 @@
 name: EnglishRush - Daily Reel Generation
-# Prepare the full day's videos at 08:10 Asia/Dushanbe (03:10 UTC).
+# Prepare three same-day slots and the next day's 03:15 quiz at 08:10 Asia/Dushanbe (03:10 UTC).
 # Generation is separate from publication and never uses Instagram credentials.
 on:
   schedule:
@@ -12,7 +12,7 @@ on:
         options: [all, vocab, grammar, phrases, quiz]
         default: all
       day:
-        description: 'Batch date (YYYY-MM-DD; defaults to Dushanbe today)'
+        description: 'Exact publication date for manual runs (YYYY-MM-DD; blank = regular batch)'
         type: string
         required: false
   push:
@@ -58,7 +58,9 @@ jobs:
               batch_day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
           if category not in {"vocab", "grammar", "phrases", "quiz"}:
               raise ValueError("Unsupported category")
-          day = batch_day
+          # Morning batches prepare the next local day’s 03:15 quiz in advance; explicit manual dates target exact slots.
+          exact_manual = os.environ["EVENT"] == "workflow_dispatch" and bool(os.environ["INPUT_DAY"])
+          day = batch_day + dt.timedelta(days=1) if category == "quiz" and not exact_manual else batch_day
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"CATEGORY={category}\nBATCH_DAY={batch_day.isoformat()}\nRUN_DAY={day.isoformat()}\n")
           print(category, "batch", batch_day, "planned slot", day)
