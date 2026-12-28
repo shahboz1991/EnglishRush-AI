@@ -106,8 +106,8 @@ ACTION_TOPICS=[
 ("washing","the dishes","ˈwɑʃɪŋ","🧽","🍽️","wash"),
 ("making","the bed","ˈmeɪkɪŋ","🛏️","🛌","bed"),
 ("cleaning","the window","ˈkliːnɪŋ","🧽","🪟","wash"),
-("folding","a shirt","ˈfoʊldɪŋ","👕","👕","fold"),
-("emptying","the trash can","ˈɛmptiɪŋ","🗑️","📄","empty")]),
+("folding","the clothes","ˈfoʊldɪŋ","👕","👕","fold"),
+("vacuuming","the floor","ˈvækjuəmɪŋ","🗑️","📄","empty")]),
 ("Cooking", [
 ("cutting","a carrot","ˈkʌtɪŋ","🔪","🥕","chop"),
 ("stirring","the soup","ˈstɜrɪŋ","🥄","🥣","stir"),
@@ -125,30 +125,39 @@ ACTION_TOPICS=[
 ("Morning routine", [
 ("brushing","my teeth","ˈbrʌʃɪŋ","🪥","🦷","wash"),
 ("combing","my hair","ˈkoʊmɪŋ","🪮","👩","wash"),
-("drinking","a glass of milk","ˈdrɪŋkɪŋ","🥛","🙂","drink"),
+("drinking","almond milk","ˈdrɪŋkɪŋ","🥛","🙂","drink"),
 ("washing","my face","ˈwɑʃɪŋ","🧼","🙂","wash"),
-("putting on","my shoes","ˈpʊtɪŋ ɑn","👟","🦶","wear"),
+("tying","my shoes","ˈtaɪɪŋ","👟","🦶","wear"),
 ("eating","breakfast","ˈiːtɪŋ","🥄","🥣","eat")]),
 ("At the gym", [
 ("lifting","weights","ˈlɪftɪŋ","🏋️","💪","lift"),
 ("running","on the track","ˈrʌnɪŋ","🏃","🏟️","run"),
-("cycling","around the track","ˈsaɪklɪŋ","🚴","🏟️","run"),
+("cycling","outside","ˈsaɪklɪŋ","🚴","🏟️","run"),
 ("stretching","my body","ˈstrɛtʃɪŋ","🧘","🧘","lift"),
 ("throwing","a ball","ˈθroʊɪŋ","🤾","🏀","throw"),
 ("kicking","a soccer ball","ˈkɪkɪŋ","🦵","⚽","kick")]),
 ("In the garden", [
 ("watering","the flowers","ˈwɔtərɪŋ","🪣","🌷","pour"),
-("planting","a seedling","ˈplæntɪŋ","🌱","🪴","plant"),
-("sweeping","the leaves","ˈswiːpɪŋ","🧹","🍁","sweep"),
+("planting","a flower","ˈplæntɪŋ","🌱","🪴","plant"),
+("sweeping","the patio","ˈswiːpɪŋ","🧹","🍁","sweep"),
 ("picking","strawberries","ˈpɪkɪŋ","✋","🍓","pick"),
 ("trimming","a bush","ˈtrɪmɪŋ","✂️","🌳","chop"),
 ("carrying","a plant","ˈkæriɪŋ","🪴","✋","carry")])
 ]
+# Curated Pexels stock clips, one per verb; original clip audio is never used.
+STOCK_IDS={
+"Household chores":[5592520,8550690,9472817,7640956,7308230,7351719],
+"Cooking":[8803781,5644950,8507800,7673957,9332705,10431976],
+"At school":[8500515,7301070,4965979,6957408,5815531,7710590],
+"Morning routine":[8160064,6666667,6804280,12322696,8995265,9787018],
+"At the gym":[5319101,8533913,5789986,4367439,8979089,9502511],
+"In the garden":[7782517,7421675,8125970,7456892,5469862,9465791],
+}
 def action_lesson(i):
     theme,actions=ACTION_TOPICS[(i//2)%len(ACTION_TOPICS)]
     scenes=[]
     for round_num,(verb,obj,ipa,tool,subject,motion) in enumerate(actions,1):
-        common={"action":motion,"theme":theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":round_num,"rounds":len(actions)}
+        common={"action":motion,"theme":theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":round_num,"rounds":len(actions),"stock_id":STOCK_IDS[theme][round_num-1]}
         scenes.append(dict(common,voice=("What am I doing? " if round_num==1 else "")+"I am blank "+obj+".",min=5.5))
         scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
     return scenes
@@ -234,82 +243,7 @@ def action_frame(scene,n,total,progress):
     center(d,scene["theme"],375,42,BLUE,900)
     d.rounded_rectangle((95,470,985,1110),radius=48,fill="#e5ebf5")
     d.rounded_rectangle((110,485,970,1095),radius=38,fill="#fdfdff")
-    d.rounded_rectangle((135,900,945,1060),radius=30,fill="#e6d9b9")
-    motion=scene["action"]
-    p=math.sin(progress*math.tau*3)
-    tool,subject=scene["tool"],scene["subject"]
-    # Original animated illustrations. Each action has a deliberate movement.
-    if motion=="sweep":
-        for j in range(4): paste_icon(im,subject,350+j*125+int(24*p),930,75)
-        paste_icon(im,tool,540+180*p,735,370)
-    elif motion=="bed":
-        paste_icon(im,tool,540,805,480)
-        # A pillow being placed on the bed.
-        px=540+120*p;py=650+70*(1+p)
-        d.rounded_rectangle((px-126,py-57,px+126,py+57),radius=36,fill="#fff8e7",outline="#a9bdd0",width=7)
-    elif motion=="read":
-        paste_icon(im,tool,540,795,435)
-        paste_icon(im,subject,540+50*p,620,160)
-    elif motion=="lift":
-        paste_icon(im,tool,540,785+100*p,435)
-    elif motion=="run":
-        paste_icon(im,subject,540,850,430)
-        paste_icon(im,tool,540+230*p,765-45*abs(p),300)
-    elif motion=="fold":
-        # Shirt shrinks into a folded bundle and opens again.
-        paste_icon(im,tool,540,800,int(270+100*(1+p)))
-    elif motion=="empty":
-        paste_icon(im,tool,550,850,370)
-        paste_icon(im,subject,480+100*p,650+130*p,160)
-    elif motion=="squeeze":
-        paste_icon(im,subject,540,825,int(280-35*p))
-        paste_icon(im,tool,390+45*p,720,240)
-        for j in range(3): d.ellipse((540+20*j,930+j*24,552+20*j,949+j*24),fill="#f1c84f")
-    elif motion in ("egg","salt"):
-        paste_icon(im,subject,540,895,350)
-        paste_icon(im,tool,540+35*p,650+65*p,225)
-        for j in range(4): d.ellipse((505+20*j,760+j*25,516+20*j,773+j*25),fill="#efc36b" if motion=="egg" else "#c6ced5")
-    elif motion=="highlight":
-        paste_icon(im,subject,540,825,365)
-        d.rounded_rectangle((425,805,645,835),radius=8,fill="#f6db5b")
-        paste_icon(im,tool,510+110*p,735,250)
-    elif motion=="wear":
-        paste_icon(im,subject,540,705,290)
-        paste_icon(im,tool,540,850-70*p,300)
-    elif motion=="eat":
-        paste_icon(im,subject,540,890,350)
-        paste_icon(im,tool,540+80*p,690-100*p,300)
-    elif motion=="throw":
-        paste_icon(im,tool,300,835,310)
-        paste_icon(im,subject,540+220*p,685-100*abs(p),170)
-    elif motion=="kick":
-        paste_icon(im,tool,380+65*p,780,320)
-        paste_icon(im,subject,585+105*p,930-35*abs(p),170)
-    elif motion=="pick":
-        paste_icon(im,subject,540,890-80*max(0,p),275)
-        paste_icon(im,tool,540,690-80*p,260)
-    elif motion=="carry":
-        paste_icon(im,subject,540+170*p,905,200)
-        paste_icon(im,tool,540+170*p,770,335)
-    elif motion=="plant":
-        paste_icon(im,subject,540,870,420)
-        paste_icon(im,tool,540,640+110*(1+p)/2,255)
-    elif motion=="drink":
-        paste_icon(im,subject,540,705,375)
-        paste_icon(im,tool,650,855+85*p,230)
-    else:
-        paste_icon(im,subject,540,850,350)
-        if motion=="chop":
-            paste_icon(im,tool,570,650+105*p,300)
-        elif motion=="pour":
-            paste_icon(im,tool,350,655+24*p,280)
-            for j in range(6):
-                y=720+(j*34+progress*250)%180
-                d.ellipse((487+j*9,y,501+j*9,y+23),fill="#69b4df")
-        elif motion=="stir":
-            paste_icon(im,tool,540+130*p,650,330)
-        else:
-            paste_icon(im,tool,540+140*p,695,310)
+    # Frame area stays empty until the actual stock footage is composited.
     d.rounded_rectangle((94,1150,986,1350),radius=33,fill="white")
     line="I am "+(scene["verb"] if scene.get("answer") else "_____")+" "+scene["object"]+"."
     center(d,line,1181,62,GREEN if scene.get("answer") else NAVY,840)
@@ -362,10 +296,81 @@ def speech(text,tmp,index,mute=False):
     mp3=tmp/f"{index}.mp3"
     edge_tts.Communicate(text,"en-US-AvaNeural",rate="+0%").save_sync(str(mp3))
     return subprocess.check_output(["ffmpeg","-v","error","-i",str(mp3),"-f","s16le","-ac","1","-ar",str(SR),"-"])
+STOCK_FILES={
+    5592520:"hd_1920_1080_24fps",
+    8550690:"uhd_3840_2160_30fps",
+    9472817:"uhd_2160_3840_24fps",
+    7640956:"uhd_4096_2160_25fps",
+    7308230:"hd_1920_1080_24fps",
+    7351719:"hd_1920_1080_24fps",
+    8803781:"uhd_2160_3840_24fps",
+    5644950:"hd_1080_1920_25fps",
+    8507800:"hd_1920_1080_25fps",
+    7673957:"uhd_2160_4096_24fps",
+    9332705:"uhd_2160_3840_25fps",
+    10431976:"hd_1080_1920_30fps",
+    8500515:"hd_1920_1080_30fps",
+    7301070:"uhd_3840_2160_25fps",
+    4965979:"uhd_4096_2160_25fps",
+    6957408:"uhd_4096_2160_25fps",
+    5815531:"hd_1920_1080_25fps",
+    7710590:"uhd_4096_2160_25fps",
+    8160064:"uhd_4096_2160_25fps",
+    6666667:"uhd_2160_3744_30fps",
+    6804280:"uhd_2160_4096_25fps",
+    12322696:"hd_1080_1920_30fps",
+    8995265:"uhd_2160_3840_25fps",
+    9787018:"uhd_2160_3840_25fps",
+    5319101:"uhd_3840_2160_25fps",
+    8533913:"uhd_3840_2160_25fps",
+    5789986:"hd_1920_1080_30fps",
+    4367439:"hd_1920_1080_30fps",
+    8979089:"hd_1920_1080_30fps",
+    9502511:"uhd_4096_2160_24fps",
+    7782517:"hd_1920_1080_30fps",
+    7421675:"hd_1920_1080_25fps",
+    8125970:"uhd_2560_1440_30fps",
+    7456892:"uhd_3840_2160_30fps",
+    5469862:"uhd_2160_3840_30fps",
+    9465791:"uhd_3840_2160_25fps",
+}
+def stock_path(stock_id,tmp):
+    import os, urllib.request
+    cached=os.environ.get("ENGLISHRUSH_STOCK_DIR")
+    if cached:
+        p=Path(cached)/f"{stock_id}.mp4"
+        if p.is_file() and p.stat().st_size>10000: return p
+    p=tmp/f"stock-{stock_id}.mp4"
+    if p.exists(): return p
+    request=urllib.request.Request(f"https://videos.pexels.com/video-files/{stock_id}/{stock_id}-{STOCK_FILES[stock_id]}.mp4",headers={"User-Agent":"Mozilla/5.0"})
+    with urllib.request.urlopen(request,timeout=60) as response, p.open("wb") as output:
+        import shutil
+        shutil.copyfileobj(response,output)
+    # Do not silently replace an unavailable video with icons.
+    subprocess.check_call(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=codec_name","-of","csv=p=0",str(p)],stdout=subprocess.DEVNULL)
+    return p
+
+STOCK_W,STOCK_H=860,600
+def open_stock(path):
+    filt=(f"fps={FPS},split[fg][bg];[bg]scale={STOCK_W}:{STOCK_H}:force_original_aspect_ratio=increase,"
+          f"crop={STOCK_W}:{STOCK_H},gblur=sigma=20[bg2];[fg]scale={STOCK_W}:{STOCK_H}:force_original_aspect_ratio=decrease[fg2];"
+          f"[bg2][fg2]overlay=(W-w)/2:(H-h)/2,format=rgb24")
+    return subprocess.Popen(["ffmpeg","-v","error","-threads","2","-stream_loop","-1","-i",str(path),"-an","-filter_complex_threads","1","-filter_complex",filt,"-f","rawvideo","-pix_fmt","rgb24","pipe:1"],stdout=subprocess.PIPE)
+def read_stock(proc):
+    raw=proc.stdout.read(STOCK_W*STOCK_H*3)
+    if len(raw)!=STOCK_W*STOCK_H*3: raise RuntimeError("Stock footage ended unexpectedly")
+    return Image.frombytes("RGB",(STOCK_W,STOCK_H),raw)
+def close_stock(proc):
+    if proc:
+        proc.terminate()
+        proc.stdout.close()
+        proc.wait()
+
 def generate(kind,day,mute=False):
     scenes=lesson(kind,day);OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]
+        stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
         for i,scene in enumerate(scenes):
             pcm=speech(scene["voice"],tmp,i,mute)
             if "action" in scene:
@@ -388,19 +393,31 @@ def generate(kind,day,mute=False):
             f.setparams((1,2,SR,0,"NONE","not compressed"));f.writeframes(b"".join(audio))
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:0","-i",str(tmp/"audio.wav"),"-c:v","libx264","-preset","fast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart","-shortest",str(OUT/"reel.mp4")]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+        stock_proc=None; active_id=None
         try:
             for i,scene in enumerate(scenes):
+                if scene.get("stock_id")!=active_id:
+                    close_stock(stock_proc);stock_proc=None
+                    active_id=scene.get("stock_id")
+                    if active_id: stock_proc=open_stock(stock[active_id])
                 for j in range(frames[i]):
-                    if j%6==0: rgb=frame(scene,i,len(scenes),j/frames[i]).tobytes()
+                    if j%6==0:
+                        base=frame(scene,i,len(scenes),j/frames[i])
+                        if not stock_proc: rgb=base.tobytes()
+                    if stock_proc:
+                        # Keep video playing through the answer reveal.
+                        base.paste(read_stock(stock_proc),(110,490))
+                        rgb=base.tobytes()
                     proc.stdin.write(rgb)
         finally:
+            close_stock(stock_proc)
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
     title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English"}[kind]
     if kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
-    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
-    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute}),encoding="utf-8")
+    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","quiz"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
