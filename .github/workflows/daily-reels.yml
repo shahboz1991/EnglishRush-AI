@@ -1,0 +1,100 @@
+name: EnglishRush - Daily Reel Generation
+# Prepare the full day's videos at 08:10 Asia/Dushanbe (03:10 UTC).
+# Generation is separate from publication and never uses Instagram credentials.
+on:
+  schedule:
+    - cron: '10 3 * * *'  # 08:10 Asia/Dushanbe
+  workflow_dispatch:
+    inputs:
+      category:
+        description: Lesson format
+        type: choice
+        options: [all, vocab, grammar, phrases, quiz]
+        default: all
+      day:
+        description: 'Batch date (YYYY-MM-DD; defaults to Dushanbe today)'
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-reels.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    strategy:
+      fail-fast: false
+      matrix:
+        category: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["vocab","grammar","phrases","quiz"]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select content for this morning batch
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_DAY: ${{ inputs.day }}
+          BATCH_CATEGORY: ${{ matrix.category }}
+        run: |
+          python - <<'PY'
+          import os
+          import datetime as dt
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo("Asia/Dushanbe")
+          now = dt.datetime.now(dt.timezone.utc)
+          category = os.environ["BATCH_CATEGORY"]
+          if os.environ["EVENT"] == "schedule":
+              scheduled = now.replace(hour=3, minute=10, second=0, microsecond=0)
+              if scheduled > now:
+                  scheduled -= dt.timedelta(days=1)
+              batch_day = scheduled.astimezone(tz).date()
+          else:
+              batch_day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
+          if category not in {"vocab", "grammar", "phrases", "quiz"}:
+              raise ValueError("Unsupported category")
+          day = batch_day
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"CATEGORY={category}\nBATCH_DAY={batch_day.isoformat()}\nRUN_DAY={day.isoformat()}\n")
+          print(category, "batch", batch_day, "planned slot", day)
+          PY
+      - name: Check video tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          fi
+      - run: python -m pip install Pillow edge-tts
+      - name: Generate scheduled English Reel
+        run: python daily_lessons.py --category "$CATEGORY" --day "$RUN_DAY"
+      - name: Validate video and audio
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          data = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", "output/reel.mp4"]))
+          videos = [s for s in data["streams"] if s["codec_type"] == "video"]
+          audios = [s for s in data["streams"] if s["codec_type"] == "audio"]
+          assert len(videos)==1 and len(audios)==1
+          v=videos[0]
+          assert (v["width"],v["height"],v["codec_name"])==(1080,1920,"h264")
+          assert audios[0]["codec_name"]=="aac"
+          length=float(data["format"]["duration"])
+          assert length >= 10
+          print(f"Verified 1080x1920 H264/AAC, {length:.3f} seconds")
+          manifest=json.loads(Path("output/manifest.json").read_text())
+          assert manifest["category"]==os.environ["CATEGORY"] and manifest["publish_day"]==os.environ["RUN_DAY"] and manifest["test_only"] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
+          path: |
+            output/reel.mp4
+            output/caption.txt
+            output/manifest.json
+          if-no-files-found: error
+          retention-days: 7
