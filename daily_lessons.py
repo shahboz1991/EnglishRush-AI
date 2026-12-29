@@ -692,8 +692,9 @@ def speech(text,tmp,index,mute=False,action_voice=False):
     if mute: return bytes(SR*2)
     import edge_tts
     mp3=tmp/f"{index}.mp3"
-    voice="en-US-EmmaMultilingualNeural" if action_voice else "en-US-AvaNeural"
-    rate="-7%" if action_voice else "+0%"
+    # Owner-selected Ava voice, using the auditioned pace for all lessons.
+    voice="en-US-AvaNeural"
+    rate="-5%"
     edge_tts.Communicate(text,voice,rate=rate).save_sync(str(mp3))
     return subprocess.check_output(["ffmpeg","-v","error","-i",str(mp3),"-f","s16le","-ac","1","-ar",str(SR),"-"])
 STOCK_FILES={
