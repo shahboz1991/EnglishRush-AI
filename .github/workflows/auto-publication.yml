@@ -131,6 +131,8 @@ jobs:
           m = json.loads(Path("output/manifest.json").read_text(encoding="utf-8"))
           if m.get("test_only") is not False or m["category"] != os.environ["CATEGORY"] or m["publish_day"] != os.environ["RUN_DAY"]:
               raise SystemExit("Artifact mismatch")
+          if os.environ["CATEGORY"] in {"grammar", "grammar2"} and len(set(m.get("photo_sources", []))) != 6:
+              raise SystemExit("Former grammar slot now requires six real-photo naming questions")
           if not Path("output/caption.txt").read_text(encoding="utf-8").strip():
               raise SystemExit("Empty caption")
           if not Path("output/reel.mp4").is_file() or not Path("output/reel.mp4").stat().st_size:
