@@ -452,7 +452,7 @@ PHOTO_CROPS = {
     6193928:(0,.12,1,.88), 5931186:(.08,.15,.92,.91),
 }
 def object_lesson(kind,i):
-    index=(2*i+(kind=="phrases"))%len(OBJECT_TOPICS)
+    index=(2*i+{"vocab":0,"phrases":1,"grammar":3,"grammar2":4}[kind])%len(OBJECT_TOPICS)
     theme,items=OBJECT_TOPICS[index]
     # Rotate order on subsequent cycles, preserving each theme.
     offset=(2*i//len(OBJECT_TOPICS))%len(items)
@@ -480,10 +480,7 @@ def lesson(kind,day):
     i=(day-START).days
     if i<0: raise ValueError("Date before launch")
     if kind=="wordlist": return wordlist_lesson(i)
-    if kind in {"vocab","phrases"}: return object_lesson(kind,i)
-    if kind in {"grammar","grammar2"}:
-        wrong,correct,why=GRAMMAR[(i+(len(GRAMMAR)//2 if kind=="grammar2" else 0))%len(GRAMMAR)]
-        return [{"tag":"CAN YOU FIX THIS?","main":wrong,"sub":"Find the mistake","foot":"Think before the answer","voice":"Can you fix this sentence? "+wrong,"min":5,"timer":True},{"tag":"HERE'S THE FIX","main":correct,"sub":why,"foot":"Save this lesson","voice":correct+" "+why,"min":5,"answer":True}]
+    if kind in {"vocab","phrases","grammar","grammar2"}: return object_lesson(kind,i)
     if kind=="quiz2": i+=2
     if kind in {"quiz","quiz2"} and i%2==1: return action_lesson(i)
     q,choices,idx,why=QUIZ[(i//2)%len(QUIZ)]
