@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        category: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]') }}
+        category: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush replacement generation ') && '["grammar2"]' || github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -90,7 +90,7 @@ jobs:
           print(f"Verified 1080x1920 H264/AAC, {length:.3f} seconds")
           manifest=json.loads(Path("output/manifest.json").read_text())
           assert manifest["category"]==os.environ["CATEGORY"] and manifest["publish_day"]==os.environ["RUN_DAY"] and manifest["test_only"] is False
-          if os.environ["CATEGORY"] in {"vocab", "phrases", "wordlist"}:
+          if os.environ["CATEGORY"] in {"vocab", "phrases", "grammar", "grammar2", "wordlist"}:
               assert len(manifest.get("photo_sources", [])) == 6, "Photo lesson requires six distinct real photographs"
               print("Validated six real-photo vocabulary questions")
           PY
