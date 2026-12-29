@@ -600,13 +600,15 @@ def photo_asset(pid):
 
 @lru_cache(maxsize=64)
 def object_card(pid):
-    # Preserve original Pexels framing, animate the whole card as one layer.
-    card=Image.new("RGBA",(770,770))
-    d=ImageDraw.Draw(card)
-    d.rounded_rectangle((0,0,769,769),radius=35,fill="white",outline="#d4e0e7",width=3)
+    # Full-bleed square photograph: no border, white mat or blank side strips.
     from PIL import ImageOps
-    photo=ImageOps.contain(photo_asset(pid),(740,740),Image.Resampling.LANCZOS)
-    card.paste(photo,((770-photo.width)//2,(770-photo.height)//2))
+    source=photo_asset(pid)
+    photo=ImageOps.fit(source,(770,770),Image.Resampling.LANCZOS,
+                       centering=(.5,.93 if pid==7368313 else .58 if source.height>source.width else .5))
+    card=photo.convert("RGBA")
+    mask=Image.new("L",card.size,0)
+    ImageDraw.Draw(mask).rounded_rectangle((0,0,769,769),radius=32,fill=255)
+    card.putalpha(mask)
     return card
 
 def ease_out(t):
