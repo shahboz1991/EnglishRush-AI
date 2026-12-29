@@ -12,6 +12,13 @@ on:
     - cron: '10 16 * * *' # 21:10 Dushanbe - grammar2
     - cron: '40 18 * * *' # 23:40 Dushanbe - quiz2
     - cron: '0 21 * * *'  # 02:00 Dushanbe next local day - quiz
+    - cron: '20 7 * * *' # +10 min guarded backup: 12:10 Dushanbe - vocab
+    - cron: '20 10 * * *' # +10 min guarded backup: 15:10 Dushanbe - grammar
+    - cron: '20 13 * * *' # +10 min guarded backup: 18:10 Dushanbe - phrases
+    - cron: '50 14 * * *' # +10 min guarded backup: 19:40 Dushanbe - wordlist
+    - cron: '20 16 * * *' # +10 min guarded backup: 21:10 Dushanbe - grammar2
+    - cron: '50 18 * * *' # +10 min guarded backup: 23:40 Dushanbe - quiz2
+    - cron: '10 21 * * *' # +10 min guarded backup: 02:00 Dushanbe next local day - quiz
   workflow_dispatch:
     inputs:
       category:
@@ -58,8 +65,10 @@ jobs:
           tz = ZoneInfo("Asia/Dushanbe")
           now = dt.datetime.now(dt.timezone.utc)
           slots = {"10 7 * * *": (7,10,"vocab"), "10 10 * * *": (10,10,"grammar"), "10 13 * * *": (13,10,"phrases"), "40 14 * * *": (14,40,"wordlist"), "10 16 * * *": (16,10,"grammar2"), "40 18 * * *": (18,40,"quiz2"), "0 21 * * *": (21,0,"quiz")}
+          backup_crons = {"20 7 * * *":"10 7 * * *","20 10 * * *":"10 10 * * *","20 13 * * *":"10 13 * * *","50 14 * * *":"40 14 * * *","20 16 * * *":"10 16 * * *","50 18 * * *":"40 18 * * *","10 21 * * *":"0 21 * * *"}
+          is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons
           if os.environ["EVENT"] == "schedule":
-              hour, minute, category = slots[os.environ["CRON"]]
+              hour, minute, category = slots[backup_crons.get(os.environ["CRON"], os.environ["CRON"])]
               slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
               if slot > now:
                   slot -= dt.timedelta(days=1)
@@ -84,6 +93,7 @@ jobs:
               raise SystemExit("Unknown category")
           name = f"reel-{day.isoformat()}-{category}"
           print(f"Publication slot: {day} {category}", flush=True)
+          print("Publication trigger:", "fallback" if is_backup else "primary", flush=True)
           base = os.environ["GITHUB_API_URL"] + "/repos/" + os.environ["GITHUB_REPOSITORY"]
           headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
           def get(path):
@@ -105,7 +115,7 @@ jobs:
           rid = max(candidates)[1]
           print(f"Using {name} from generation run {rid}", flush=True)
           with open(os.environ["GITHUB_ENV"],"a") as f:
-              f.write(f"CATEGORY={category}\nRUN_DAY={day.isoformat()}\nARTIFACT_NAME={name}\nGENERATION_RUN={rid}\n")
+              f.write(f"CATEGORY={category}\nRUN_DAY={day.isoformat()}\nARTIFACT_NAME={name}\nGENERATION_RUN={rid}\nIS_BACKUP={int(is_backup)}\n")
           PY
       - uses: actions/download-artifact@v4
         with:
@@ -185,6 +195,8 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLICATION_EVENT: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import os, json, time, re, urllib.parse, urllib.request, urllib.error
@@ -282,6 +294,56 @@ jobs:
                   Path("output/publication.json").write_text(json.dumps({"status":"already_published","category":category,"day":day,"id":str(media["id"]),"permalink":media.get("permalink")}),encoding="utf-8")
                   raise SystemExit(0)
           
+          # Serialize with the workflow's concurrency group and inspect earlier attempts
+          # before any new container/POST. A missing Instagram marker does not prove
+          # that an earlier ambiguous media_publish POST failed.
+          if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push"):
+              import datetime as dt, subprocess
+              from zoneinfo import ZoneInfo
+              times = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"wordlist":(19,40),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}
+              h,m = times[category]
+              slot = dt.datetime.combine(dt.date.fromisoformat(day),dt.time(h,m),tzinfo=ZoneInfo("Asia/Dushanbe"))
+              since = (slot.astimezone(dt.timezone.utc)-dt.timedelta(minutes=5)).isoformat(timespec="seconds").replace("+00:00","Z")
+              repo = os.environ["GITHUB_REPOSITORY"]
+              def gh_api(path):
+                  try:
+                      return subprocess.check_output(["gh","api",path],timeout=45,stderr=subprocess.DEVNULL).decode("utf-8",errors="replace")
+                  except (subprocess.SubprocessError,OSError):
+                      raise SystemExit("Cannot verify prior publication attempts; refusing unsafe retry") from None
+              query = urllib.parse.urlencode({"created":">="+since,"per_page":100})
+              previous = json.loads(gh_api(f"repos/{repo}/actions/workflows/auto-publication.yml/runs?{query}"))
+              if previous.get("total_count",0)>100:
+                  raise SystemExit("Too many prior runs to verify safely")
+              for run in previous.get("workflow_runs",[]):
+                  if str(run["id"]) == os.environ["GITHUB_RUN_ID"]:
+                      continue
+                  if run.get("status") in ("queued","pending","waiting","requested"):
+                      continue  # No POST can have been sent by a not-yet-started concurrent job.
+                  if run.get("status") != "completed":
+                      raise SystemExit("Another publication run active; refusing concurrent retry")
+                  jobs = json.loads(gh_api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100")).get("jobs",[])
+                  for job in jobs:
+                      if job.get("conclusion")=="skipped":
+                          continue
+                      raw=gh_api(f"repos/{repo}/actions/jobs/{job['id']}/logs")
+                      # Match only timestamped runtime messages, not echoed shell/Python.
+                      runtime=[line.split("Z ",1)[1].strip() for line in raw.splitlines()
+                               if re.match(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z ",line) and "Z " in line and "\x1b" not in line]
+                      if f"Publication slot: {day} {category}" not in runtime:
+                          continue
+                      if any(x.startswith(("Submitting publication POST","Published media ID:","Published Reel:","Already published:")) for x in runtime):
+                          raise SystemExit("Prior publication POST or confirmation exists; refusing duplicate or ambiguous retry")
+                      if run.get("event")=="push" or "Publication trigger: fallback" in runtime:
+                          raise SystemExit("One fallback has already been attempted for this slot")
+                      for line in runtime:
+                          if line.startswith("Meta diagnostics: "):
+                              details=json.loads(line[len("Meta diagnostics: "):])
+                              status,code=details.get("http_status"),details.get("code")
+                              if (status in (401,403,429) or code in (4,10,17,32,190,200,368,613)
+                                  or details.get("retriable") is False):
+                                  raise SystemExit("Meta rejected retry or permissions; refusing another attempt")
+              print("Prior publication attempts checked; no unsafe retry found",flush=True)
+
           video = Path("output/reel.mp4")
           if not video.is_file() or video.stat().st_size == 0:
               raise SystemExit("Daily Reel is missing")
