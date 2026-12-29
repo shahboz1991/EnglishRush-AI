@@ -1,0 +1,50 @@
+name: EnglishRush - Comment Replies
+
+on:
+  schedule:
+    - cron: '22,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Reply to eligible comments (false = read-only check)'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/comment-replies.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: englishrush-comment-replies
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    if: ${{ vars.ENABLE_COMMENT_REPLIES != 'false' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read and safely reply to comments
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          MANUAL_PUBLISH: ${{ inputs.publish }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          MODE=check
+          if [ "$EVENT" = schedule ] || { [ "$EVENT" = workflow_dispatch ] && [ "$MANUAL_PUBLISH" = true ]; }; then
+            MODE=auto
+          elif [ "$EVENT" = push ] && [ "$COMMIT_MESSAGE" = "Enable EnglishRush comment replies with bounded live test" ]; then
+            MODE=test
+          fi
+          export MODE
+          python englishrush_comments.py
