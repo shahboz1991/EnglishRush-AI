@@ -598,21 +598,65 @@ def photo_asset(pid):
         im=im.crop((int(x0*im.width),int(y0*im.height),int(x1*im.width),int(y1*im.height)))
     return ImageOps.contain(im,(840,740),Image.Resampling.LANCZOS)
 
+@lru_cache(maxsize=64)
+def object_card(pid):
+    # Preserve original Pexels framing, animate the whole card as one layer.
+    card=Image.new("RGBA",(770,770))
+    d=ImageDraw.Draw(card)
+    d.rounded_rectangle((0,0,769,769),radius=35,fill="white",outline="#d4e0e7",width=3)
+    from PIL import ImageOps
+    photo=ImageOps.contain(photo_asset(pid),(740,740),Image.Resampling.LANCZOS)
+    card.paste(photo,((770-photo.width)//2,(770-photo.height)//2))
+    return card
+
+def ease_out(t):
+    return 1-(1-max(0,min(1,t)))**3
+
+def pop_motion(t):
+    # Overshoot for a brief, natural pop, then settle.
+    t=max(0,min(1,t))
+    if t<.65: return .76+.29*ease_out(t/.65)
+    return 1+.05*(1-ease_out((t-.65)/.35))
+
+def paste_animated(im,layer,x,y,scale=1.0,alpha=1.0):
+    if alpha<=0: return
+    if abs(scale-1)>1e-5:
+        layer=layer.resize(tuple(max(1,round(v*scale)) for v in layer.size),Image.Resampling.BICUBIC)
+    mask=layer.getchannel("A")
+    if alpha<1: mask=mask.point(lambda v:round(v*alpha))
+    im.paste(layer,(round(x-layer.width/2),round(y-layer.height/2)),mask)
+
 def object_frame(scene,n,total,progress):
     im=Image.new("RGB",(W,H),"#eaf3f6");d=ImageDraw.Draw(im)
     d.rounded_rectangle((88,174,178,264),radius=25,fill=BLUE)
     d.text((133,219),"ABC",font=font(30),fill="white",anchor="mm")
     d.text((198,219),"EnglishRush",font=font(47),fill=NAVY,anchor="lm")
-    center(d,scene["question"],305,71,NAVY,900)
+    size=70
+    while d.textlength(scene["question"],font=font(size))>900: size-=2
+    center(d,scene["question"],305,size,NAVY,900)
     center(d,scene["theme"],415,40,BLUE,850,False)
-    d.rounded_rectangle((96,510,984,1280),radius=35,fill="white",outline="#d4e0e7",width=3)
-    photo=photo_asset(scene["object_photo"])
-    im.paste(photo,(540-photo.width//2,895-photo.height//2))
-    if scene.get("answer"):
-        center(d,scene["main"],1351,84,GREEN,870)
-        center(d,"/"+scene["ipa"]+"/",1496,49,NAVY,870,False)
+    duration=scene.get("duration",2.0 if scene.get("answer") else 5.0)
+    elapsed=progress*duration
+    answer=scene.get("answer",False)
+    exit_t=max(0,min(1,(elapsed-(duration-.24))/.24)) if answer else 0
+    if answer:
+        scale=1-.14*ease_out(exit_t)
+        alpha=1-ease_out(exit_t)
     else:
-        elapsed=progress*scene.get("duration",5.0)
+        scale=pop_motion(elapsed/.36)
+        alpha=ease_out(elapsed/.16)
+    paste_animated(im,object_card(scene["object_photo"]),540,895,scale,alpha)
+    if answer:
+        # The photo stays in place through the answer reveal; only then does
+        # the answer pop in, and both disappear together before the next word.
+        words=Image.new("RGBA",(1000,240));wd=ImageDraw.Draw(words)
+        f,lines=wrapped(wd,scene["main"],84,870)
+        for j,line in enumerate(lines):
+            wd.text((500,10+j*round(f.size*1.24)),line,font=f,fill=GREEN,anchor="mt")
+        f,lines=wrapped(wd,"/"+scene["ipa"]+"/",49,870,False)
+        wd.text((500,160),lines[0],font=f,fill=NAVY,anchor="mt")
+        paste_animated(im,words,540,1450,pop_motion(elapsed/.25)*(1-.10*exit_t),alpha*ease_out(elapsed/.12))
+    else:
         intro=scene.get("intro",1.5)
         if elapsed<intro:
             center(d,"Listen",1420,47,BLUE,850)
@@ -844,7 +888,9 @@ def generate(kind,day,mute=False):
                     if active_id: stock_proc=open_stock(stock[active_id])
                 for j in range(frames[i]):
                     intro_frame=scene.get("intro_frames",-1)
-                    if j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
+                    photo_motion="object_photo" in scene and (j<math.ceil(.36*FPS) or (scene.get("answer") and j>=frames[i]-math.ceil(.24*FPS)-1))
+                    photo_timer="object_photo" in scene and not scene.get("answer") and j%3==0
+                    if photo_motion or photo_timer or j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
                         base=frame(scene,i,len(scenes),j/frames[i])
                         if not stock_proc: rgb=base.tobytes()
                     if stock_proc:
