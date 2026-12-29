@@ -8,6 +8,7 @@ on:
     - cron: '10 7 * * *'  # 12:10 Dushanbe - vocab
     - cron: '10 10 * * *' # 15:10 Dushanbe - grammar
     - cron: '10 13 * * *' # 18:10 Dushanbe - phrases
+    - cron: '40 14 * * *' # 19:40 Dushanbe - wordlist
     - cron: '10 16 * * *' # 21:10 Dushanbe - grammar2
     - cron: '40 18 * * *' # 23:40 Dushanbe - quiz2
     - cron: '0 21 * * *'  # 02:00 Dushanbe next local day - quiz
@@ -16,7 +17,7 @@ on:
       category:
         description: Publication category
         type: choice
-        options: [vocab, grammar, phrases, grammar2, quiz2, quiz]
+        options: [vocab, grammar, phrases, grammar2, quiz2, quiz, wordlist]
         required: true
       day:
         description: 'Local publication date (YYYY-MM-DD; blank = today)'
@@ -56,7 +57,7 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Dushanbe")
           now = dt.datetime.now(dt.timezone.utc)
-          slots = {"10 7 * * *": (7,10,"vocab"), "10 10 * * *": (10,10,"grammar"), "10 13 * * *": (13,10,"phrases"), "10 16 * * *": (16,10,"grammar2"), "40 18 * * *": (18,40,"quiz2"), "0 21 * * *": (21,0,"quiz")}
+          slots = {"10 7 * * *": (7,10,"vocab"), "10 10 * * *": (10,10,"grammar"), "10 13 * * *": (13,10,"phrases"), "40 14 * * *": (14,40,"wordlist"), "10 16 * * *": (16,10,"grammar2"), "40 18 * * *": (18,40,"quiz2"), "0 21 * * *": (21,0,"quiz")}
           if os.environ["EVENT"] == "schedule":
               hour, minute, category = slots[os.environ["CRON"]]
               slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
@@ -66,12 +67,12 @@ jobs:
                   raise SystemExit("Scheduled publication more than three hours late; refusing stale publication")
               day = slot.astimezone(tz).date()
           elif os.environ["EVENT"] == "push":
-              match = re.fullmatch(r"EnglishRush fallback (\d{4}-\d{2}-\d{2}) (vocab|grammar|phrases|grammar2|quiz2|quiz)", os.environ["REQUEST_MESSAGE"].strip())
+              match = re.fullmatch(r"EnglishRush fallback (\d{4}-\d{2}-\d{2}) (vocab|grammar|phrases|grammar2|quiz2|quiz|wordlist)", os.environ["REQUEST_MESSAGE"].strip())
               if not match:
                   raise SystemExit("Invalid fallback request")
               day = dt.date.fromisoformat(match.group(1))
               category = match.group(2)
-              h, m = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}[category]
+              h, m = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"wordlist":(19,40),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}[category]
               slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
               elapsed = now.astimezone(tz)-slot
               if elapsed < dt.timedelta(0) or elapsed > dt.timedelta(hours=3):

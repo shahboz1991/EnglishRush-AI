@@ -466,9 +466,20 @@ def object_lesson(kind,i):
         scenes.append(dict(common,answer=True,voice=word+".",min=2.0))
     return scenes
 
+def wordlist_lesson(i):
+    # Third distinct photo topic of the day; every word has its own reveal.
+    index=(2*i+2)%len(OBJECT_TOPICS)
+    theme,items=OBJECT_TOPICS[index]
+    offset=(2*i//len(OBJECT_TOPICS))%len(items)
+    items=items[offset:]+items[:offset]
+    assert len(items)==6 and len({item[2] for item in items})==6
+    return [{"wordlist":items,"theme":theme,"reveal":j+1,"voice":word+".","min":2.0}
+            for j,(word,ipa,pid) in enumerate(items)]
+
 def lesson(kind,day):
     i=(day-START).days
     if i<0: raise ValueError("Date before launch")
+    if kind=="wordlist": return wordlist_lesson(i)
     if kind in {"vocab","phrases"}: return object_lesson(kind,i)
     if kind in {"grammar","grammar2"}:
         wrong,correct,why=GRAMMAR[(i+(len(GRAMMAR)//2 if kind=="grammar2" else 0))%len(GRAMMAR)]
@@ -614,7 +625,37 @@ def object_frame(scene,n,total,progress):
     center(d,f"{scene['round']} / {scene['rounds']}",1610,35,BLUE)
     return im
 
+@lru_cache(maxsize=64)
+def wordlist_thumb(pid):
+    from PIL import ImageOps
+    return ImageOps.contain(photo_asset(pid),(214,174),Image.Resampling.LANCZOS)
+
+def wordlist_frame(scene):
+    im=Image.new("RGB",(W,H),"#f2f7fa");d=ImageDraw.Draw(im)
+    d.rounded_rectangle((88,170,178,260),radius=25,fill=BLUE)
+    d.text((133,215),"ABC",font=font(30),fill="white",anchor="mm")
+    d.text((198,215),"EnglishRush",font=font(47),fill=NAVY,anchor="lm")
+    center(d,"6 WORDS TO LEARN",295,58,NAVY,900)
+    center(d,scene["theme"],372,38,BLUE,850,False)
+    for j,(word,ipa,pid) in enumerate(scene["wordlist"]):
+        y=452+j*192
+        active=j+1==scene["reveal"]
+        revealed=j<scene["reveal"]
+        d.rounded_rectangle((88,y,925,y+182),radius=22,fill="white",outline=BLUE if active else "#dce5ec",width=4 if active else 2)
+        thumb=wordlist_thumb(pid)
+        im.paste(thumb,(220-thumb.width//2,y+91-thumb.height//2))
+        if revealed:
+            size=56
+            while d.textlength(word,font=font(size))>480 and size>28: size-=2
+            f=font(size)
+            d.text((370,y+91),word,font=f,fill=BLUE if active else NAVY,anchor="lm")
+        else:
+            d.rounded_rectangle((370,y+88,790,y+95),radius=3,fill="#e0e7ef")
+    center(d,"Listen and repeat",1638,40,BLUE)
+    return im
+
 def frame(scene,n,total,progress):
+    if "wordlist" in scene: return wordlist_frame(scene)
     if 'object_photo' in scene: return object_frame(scene,n,total,progress)
     if 'action' in scene: return action_frame(scene,n,total,progress)
     if 'picture' in scene: return picture_frame(scene,n,total,progress)
@@ -756,11 +797,17 @@ def generate(kind,day,mute=False):
         stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
         # Load all six images before rendering; unavailable photos fail rather than substituting drawings.
         for pid in {s["object_photo"] for s in scenes if "object_photo" in s}: photo_asset(pid)
+        if kind=="wordlist":
+            for _,_,pid in scenes[0]["wordlist"]: photo_asset(pid)
         for i,scene in enumerate(scenes):
             action="action" in scene or "object_photo" in scene
-            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action)
+            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action or kind=="wordlist")
             pcm=spoken[scene["voice"]]
-            if action:
+            if kind=="wordlist":
+                pcm=trim_voice(pcm)
+                count=math.ceil(max(2.0,len(pcm)/2/SR+1.0)*FPS)
+                scene["duration"]=count/FPS
+            elif action:
                 pcm=trim_voice(pcm)
                 # Round speech up to a frame, then append exactly three seconds to questions.
                 speech_frames=math.ceil(len(pcm)/(2*SR)*FPS)
@@ -808,14 +855,15 @@ def generate(kind,day,mute=False):
             close_stock(stock_proc)
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
-    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English","grammar2":"Can you fix this English mistake?","quiz2":"Test your English"}[kind]
+    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English","grammar2":"Can you fix this English mistake?","quiz2":"Test your English","wordlist":"Six useful English words"}[kind]
+    if kind=="wordlist": title="Six useful English words: "+scenes[0]["theme"]
     if "object_photo" in scenes[0]: title="What is this called? Six words: "+scenes[0]["theme"]
     elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
-    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels.\n" if "object_photo" in scenes[0] else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
-    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s))}),encoding="utf-8")
+    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels.\n" if "object_photo" in scenes[0] or kind=="wordlist" else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":([f"https://www.pexels.com/photo/{pid}/" for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
+    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
     if a.preview:
         OUT.mkdir(exist_ok=True)
