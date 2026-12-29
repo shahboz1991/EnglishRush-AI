@@ -672,9 +672,25 @@ def object_frame(scene,n,total,progress):
     return im
 
 @lru_cache(maxsize=64)
+def wordlist_card(pid):
+    source=photo_asset(pid)
+    # Preserve the whole subject in unusually narrow/wide photographs.
+    # The unobtrusive fill matches the photo background, not a decorative frame.
+    if pid==16329481 or (source.width/source.height<.64 and pid!=7368313) or source.width/source.height>1.68:
+        from PIL import ImageOps
+        photo=ImageOps.contain(source,(770,770),Image.Resampling.LANCZOS)
+        bg=source.getpixel((0,0))
+        card=Image.new("RGBA",(770,770),(*bg,255))
+        card.paste(photo,((770-photo.width)//2,(770-photo.height)//2))
+        mask=Image.new("L",card.size)
+        ImageDraw.Draw(mask).rounded_rectangle((0,0,769,769),radius=32,fill=255)
+        card.putalpha(mask)
+        return card
+    return object_card(pid)
+
+@lru_cache(maxsize=64)
 def wordlist_thumb(pid):
-    from PIL import ImageOps
-    return ImageOps.contain(photo_asset(pid),(214,174),Image.Resampling.LANCZOS)
+    return wordlist_card(pid).resize((172,172),Image.Resampling.LANCZOS)
 
 def wordlist_frame(scene,progress=0.0):
     im=Image.new("RGB",(W,H),"#f2f7fa");d=ImageDraw.Draw(im)
@@ -696,12 +712,12 @@ def wordlist_frame(scene,progress=0.0):
         d.rounded_rectangle((88,y,925,y+182),radius=22,fill="white",outline=BLUE if active else "#dce5ec",width=4 if active else 2)
         thumb=wordlist_thumb(pid)
         if active:
-            # Zoom during pronunciation, settle back before the next word.
-            rise=ease_out(speaking/.16)
-            fall=1-ease_out((speaking-voiced)/.25)
-            active_photo=(thumb.convert("RGBA"),220,y+91,1+.32*rise*fall)
+            # Fly from the row to center at 80% of screen width and back.
+            rise=ease_out(speaking/.18)
+            fall=1-ease_out((speaking-voiced)/.30)
+            active_photo=(pid,word,y+91,rise*fall)
         else:
-            im.paste(thumb,(220-thumb.width//2,y+91-thumb.height//2))
+            im.paste(thumb,(220-thumb.width//2,y+91-thumb.height//2),thumb)
         if revealed:
             size=56
             while d.textlength(word,font=font(size))>480 and size>28: size-=2
@@ -710,7 +726,24 @@ def wordlist_frame(scene,progress=0.0):
         else:
             d.rounded_rectangle((370,y+88,790,y+95),radius=3,fill="#e0e7ef")
     if active_photo:
-        paste_animated(im,*active_photo)
+        pid,word,row_y,z=active_photo
+        # The surrounding list softens during the close-up, preserving the header.
+        if z>0:
+            area=(0,440,W,1608)
+            underneath=im.crop(area)
+            veil=Image.new("RGB",underneath.size,"#f2f7fa")
+            im.paste(Image.blend(underneath,veil,z),area[:2])
+        cx=220+(540-220)*z
+        cy=row_y+(920-row_y)*z
+        size=172+(W*.80-172)*z
+        paste_animated(im,wordlist_card(pid),cx,cy,size/770)
+        if z>.70:
+            # A large word remains readable just below the photo at peak zoom.
+            word_layer=Image.new("RGBA",(900,118));wd=ImageDraw.Draw(word_layer)
+            wd.rounded_rectangle((0,0,899,117),radius=26,fill="#f2f7fa")
+            f,lines=wrapped(wd,word,78,850)
+            wd.text((450,59),word,font=f,fill=NAVY,anchor="mm")
+            paste_animated(im,word_layer,540,min(1530,cy+size/2+77),1,ease_out((z-.70)/.30))
     center(d,"Listen and repeat",1638,40,BLUE)
     return im
 
