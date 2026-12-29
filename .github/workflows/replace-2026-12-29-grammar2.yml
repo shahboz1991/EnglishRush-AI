@@ -1,0 +1,347 @@
+name: EnglishRush - Owner-confirmed one-time replacement
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/replace-2026-12-29-grammar2.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: englishrush.daily-auto-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ vars.ENABLE_AUTO_PUBLISH != 'false' && github.event.head_commit.message == 'EnglishRush owner-confirmed replacement 2026-12-29 grammar2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Select exact replacement artifact
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python - <<'PY'
+          import os, datetime as dt
+          from zoneinfo import ZoneInfo
+          now=dt.datetime.now(ZoneInfo("Asia/Dushanbe"))
+          slot=dt.datetime(2026,12,29,21,10,tzinfo=ZoneInfo("Asia/Dushanbe"))
+          if not dt.timedelta(0)<=now-slot<=dt.timedelta(hours=3):
+              raise SystemExit("Replacement outside original slot's three-hour window")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("CATEGORY=grammar2\nRUN_DAY=2026-12-29\nARTIFACT_NAME=reel-2026-12-29-grammar2\nGENERATION_RUN=52584416114\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: output
+          run-id: ${{ env.GENERATION_RUN }}
+          github-token: ${{ github.token }}
+      - name: Validate prepared Reel
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          m = json.loads(Path("output/manifest.json").read_text(encoding="utf-8"))
+          if m.get("test_only") is not False or m["category"] != os.environ["CATEGORY"] or m["publish_day"] != os.environ["RUN_DAY"]:
+              raise SystemExit("Artifact mismatch")
+          if os.environ["CATEGORY"] in {"grammar", "grammar2"} and len(set(m.get("photo_sources", []))) != 6:
+              raise SystemExit("Former grammar slot now requires six real-photo naming questions")
+          if not Path("output/caption.txt").read_text(encoding="utf-8").strip():
+              raise SystemExit("Empty caption")
+          if not Path("output/reel.mp4").is_file() or not Path("output/reel.mp4").stat().st_size:
+              raise SystemExit("Missing video")
+          if not Path("output/caption.txt").read_text(encoding="utf-8").startswith("What is this called? Six words: Technology"):
+              raise SystemExit("Replacement caption mismatch")
+          print("Validated exact prepared Reel", flush=True)
+          PY
+      - name: Normalize MP4 for Instagram
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,avg_frame_rate,sample_rate,channels,field_order,has_b_frames -of json output/reel.mp4
+          mv output/reel.mp4 output/original.mp4
+          ffmpeg -hide_banner -loglevel error -y -i output/original.mp4 -map 0:v:0 -map 0:a:0 -vf "fps=30,format=yuv420p,setsar=1" -c:v libx264 -preset fast -profile:v high -level:v 4.1 -crf 21 -maxrate 8M -bufsize 16M -g 60 -keyint_min 60 -sc_threshold 0 -bf 0 -flags +cgop -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart -use_editlist 0 output/reel.mp4
+          ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,avg_frame_rate,sample_rate,channels,field_order,has_b_frames -of json output/reel.mp4
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          b=Path("output/reel.mp4").read_bytes()
+          assert 0<=b.find(b"moov")<b.find(b"mdat") and b.find(b"elst")==-1
+          d=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","output/reel.mp4"]))
+          v=[x for x in d["streams"] if x["codec_type"]=="video"]; au=[x for x in d["streams"] if x["codec_type"]=="audio"]
+          assert len(v)==len(au)==1 and (v[0]["width"],v[0]["height"],v[0]["codec_name"],v[0]["pix_fmt"])==(1080,1920,"h264","yuv420p")
+          assert au[0]["codec_name"]=="aac" and au[0]["sample_rate"]=="48000" and 10<=float(d["format"]["duration"])<=60
+          PY
+      - name: Verify Instagram credentials without publishing
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          uid = os.environ.get("IG_ID","")
+          token = os.environ.get("IG_TOKEN","")
+          if not token or uid != "17841466725744526":
+              raise SystemExit("Missing or incorrect EnglishRush credentials")
+          try:
+              req=urllib.request.Request("https://graph.facebook.com/v27.0/"+uid+"?fields=id,username",headers={"Authorization":"Bearer "+token})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  account=json.load(response)
+          except (urllib.error.URLError, ValueError, OSError):
+              raise SystemExit("Could not verify Meta credentials; check token and permissions") from None
+          if str(account.get("id"))!=uid or account.get("username","").lower()!="englishrush.daily":
+              raise SystemExit("Wrong Instagram account; aborting")
+          print("Verified @englishrush.daily (read-only)",flush=True)
+          PY
+      - name: Stage only the public-intended video for Meta URL upload
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
+          TAG="englishrush-upload-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "STAGING_TAG=$TAG" >> "$GITHUB_ENV"
+          gh release create "$TAG" output/reel.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Temporary EnglishRush media upload" --notes "Temporary public video for the Instagram publishing API; removed after processing." --prerelease
+          VIDEO_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/reel.mp4"
+          curl -fsSL --retry 2 --max-time 60 "$VIDEO_URL" -o /tmp/verify-englishrush.mp4
+          cmp output/reel.mp4 /tmp/verify-englishrush.mp4
+          echo "VIDEO_URL=$VIDEO_URL" >> "$GITHUB_ENV"
+      - name: Publish Reel to Instagram
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish }}
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLICATION_EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import os, json, time, re, urllib.parse, urllib.request, urllib.error
+          from pathlib import Path
+          
+          token = os.environ.get("IG_TOKEN", "")
+          uid = os.environ.get("IG_ID", "")
+          if not token or uid != "17841466725744526":
+              raise SystemExit("Missing Instagram credentials")
+          base = "https://graph.facebook.com/v27.0/"
+          category = os.environ["CATEGORY"]
+          day = os.environ["RUN_DAY"]
+          manifest = json.loads(Path("output/manifest.json").read_text(encoding="utf-8"))
+          if manifest.get("category") != category or manifest.get("publish_day") != day:
+              raise SystemExit("Artifact manifest does not match publication slot")
+          marker = f"EnglishRush | {day} | {category}"
+          caption = marker + "\n" + Path("output/caption.txt").read_text(encoding="utf-8").strip()
+          if len(caption) > 2200:
+              raise SystemExit("Caption exceeds Instagram limit")
+          
+          diagnostics = []
+          def safe_text(value):
+              if not isinstance(value, str):
+                  return None
+              value = value.replace(token, "[redacted]")
+              value = re.sub(r"https?://\S+", "[redacted-url]", value, flags=re.I)
+              value = re.sub(r"[A-Za-z0-9_+/=.-]{24,}", "[redacted-value]", value)
+              return " ".join(value.split())[:400]
+
+          class MetaRequestError(SystemExit):
+              def __init__(self, details):
+                  self.details = details
+                  super().__init__("Meta HTTP " + str(details["http_status"]) +
+                                   ", stage " + details["stage"] +
+                                   ", retriable " + str(details["retriable"]))
+
+          def failed_request(stage, status, payload, started):
+              payload = payload if isinstance(payload, dict) else {}
+              err = payload.get("error")
+              err = err if isinstance(err, dict) else {}
+              debug = payload.get("debug_info", err.get("debug_info"))
+              debug = debug if isinstance(debug, dict) else {}
+              retry = debug.get("retriable")
+              details = {
+                  "stage": stage, "http_status": status,
+                  "elapsed_seconds": round(time.monotonic() - started, 2),
+                  "code": err.get("code") if type(err.get("code")) is int else None,
+                  "subcode": err.get("error_subcode") if type(err.get("error_subcode")) is int else None,
+                  "type": safe_text(debug.get("type")),
+                  "message": safe_text(debug.get("message") or err.get("message")),
+                  "retriable": retry if type(retry) is bool else None,
+              }
+              diagnostics.append(details)
+              Path("output/publication-diagnostics.json").write_text(json.dumps({
+                  "category": category, "day": day, "failures": diagnostics
+              }), encoding="utf-8")
+              print("Meta diagnostics:", json.dumps(details), flush=True)
+              return MetaRequestError(details)
+
+          def request(url, method="GET", data=None, headers=None, stage="read"):
+              req = urllib.request.Request(url, data=data, method=method, headers=headers or {"Authorization": "Bearer " + token})
+              started = time.monotonic()
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      result = json.load(r)
+                      if not isinstance(result, dict) or result.get("success") is False or result.get("error"):
+                          raise failed_request(stage, r.status, result, started)
+                      return result
+              except urllib.error.HTTPError as e:
+                  try:
+                      payload = json.loads(e.read(65536))
+                  except (ValueError, TypeError, OSError):
+                      payload = {}
+                  raise failed_request(stage, e.code, payload, started) from None
+              except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                  raise failed_request(stage, None, {}, started) from None
+
+          def get(path, **params):
+              return request(base + path + "?" + urllib.parse.urlencode(params))
+
+          def post(path, stage="graph_post", **params):
+              return request(base + path, "POST", urllib.parse.urlencode(params).encode(), {"Authorization": "Bearer " + token, "Content-Type": "application/x-www-form-urlencoded"}, stage=stage)
+
+          account = get(uid, fields="id,username")
+          if account.get("username", "").lower() != "englishrush.daily" or str(account.get("id")) != uid:
+              raise SystemExit("Wrong Instagram account; aborting")
+          print("Verified @englishrush.daily", flush=True)
+          print(f"Publication slot: {day} {category}", flush=True)
+          
+          # Protect against reposting the same daily slot after a retry.
+          recent = get(uid + "/media", fields="id,caption,permalink", limit=25)
+          for media in recent.get("data", []):
+              if str(media.get("id")) == "18115569374461482" or (media.get("caption") or "").splitlines()[:1] == [marker]:
+                  raise SystemExit("Original or replacement Reel still visible in Meta; no upload")
+          
+          # Serialize with the workflow's concurrency group and inspect earlier attempts
+          # before any new container/POST. A missing Instagram marker does not prove
+          # that an earlier ambiguous media_publish POST failed.
+          if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push"):
+              import datetime as dt, subprocess
+              from zoneinfo import ZoneInfo
+              times = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"wordlist":(19,40),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}
+              h,m = times[category]
+              slot = dt.datetime.combine(dt.date.fromisoformat(day),dt.time(h,m),tzinfo=ZoneInfo("Asia/Dushanbe"))
+              since = (slot.astimezone(dt.timezone.utc)-dt.timedelta(minutes=5)).isoformat(timespec="seconds").replace("+00:00","Z")
+              repo = os.environ["GITHUB_REPOSITORY"]
+              def gh_api(path):
+                  try:
+                      return subprocess.check_output(["gh","api",path],timeout=45,stderr=subprocess.DEVNULL).decode("utf-8",errors="replace")
+                  except (subprocess.SubprocessError,OSError):
+                      raise SystemExit("Cannot verify prior publication attempts; refusing unsafe retry") from None
+              query = urllib.parse.urlencode({"created":">="+since,"per_page":100})
+              previous = json.loads(gh_api(f"repos/{repo}/actions/workflows/auto-publication.yml/runs?{query}"))
+              if previous.get("total_count",0)>100:
+                  raise SystemExit("Too many prior runs to verify safely")
+              for run in previous.get("workflow_runs",[]):
+                  if str(run["id"]) == os.environ["GITHUB_RUN_ID"]:
+                      continue
+                  if run.get("status") in ("queued","pending","waiting","requested"):
+                      continue  # No POST can have been sent by a not-yet-started concurrent job.
+                  if run.get("status") != "completed":
+                      raise SystemExit("Another publication run active; refusing concurrent retry")
+                  jobs = json.loads(gh_api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100")).get("jobs",[])
+                  for job in jobs:
+                      if job.get("conclusion")=="skipped":
+                          continue
+                      raw=gh_api(f"repos/{repo}/actions/jobs/{job['id']}/logs")
+                      # Match only timestamped runtime messages, not echoed shell/Python.
+                      runtime=[line.split("Z ",1)[1].strip() for line in raw.splitlines()
+                               if re.match(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z ",line) and "Z " in line and "\x1b" not in line]
+                      if f"Publication slot: {day} {category}" not in runtime:
+                          continue
+                      # The owner confirmed removing the exact successfully published old Reel.
+                      if run["id"] == 52568944218 and "Published media ID: 18115569374461482" in runtime and "Published Reel: https://www.instagram.com/reel/DhijuFbB4gj/" in runtime:
+                          continue
+                      if run["id"] == 52569598927 and "Already published: https://www.instagram.com/reel/DhijuFbB4gj/" in runtime and "Submitting publication POST" not in runtime:
+                          continue
+                      if any(x.startswith(("Submitting publication POST","Published media ID:","Published Reel:","Already published:")) for x in runtime):
+                          raise SystemExit("Prior publication POST or confirmation exists; refusing duplicate or ambiguous retry")
+                      if run.get("event")=="push" or "Publication trigger: fallback" in runtime:
+                          raise SystemExit("One fallback has already been attempted for this slot")
+                      for line in runtime:
+                          if line.startswith("Meta diagnostics: "):
+                              details=json.loads(line[len("Meta diagnostics: "):])
+                              status,code=details.get("http_status"),details.get("code")
+                              if (status in (401,403,429) or code in (4,10,17,32,190,200,368,613)
+                                  or details.get("retriable") is False):
+                                  raise SystemExit("Meta rejected retry or permissions; refusing another attempt")
+              print("Prior publication attempts checked; no unsafe retry found",flush=True)
+
+          video = Path("output/reel.mp4")
+          if not video.is_file() or video.stat().st_size == 0:
+              raise SystemExit("Daily Reel is missing")
+          
+          # One corrected upload through the documented video_url API.
+          url=os.environ["VIDEO_URL"]
+          expected="https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/releases/download/"+os.environ["STAGING_TAG"]+"/reel.mp4"
+          if url!=expected:
+              raise SystemExit("Unexpected public media URL")
+          container=post(uid+"/media",stage="create_url_container",media_type="REELS",video_url=url,caption=caption,share_to_feed="true")
+          cid=str(container["id"])
+          print("URL media container created; waiting for processing",flush=True)
+          for _ in range(60):
+              status = get(cid, fields="status_code").get("status_code")
+              print("Container status:", status, flush=True)
+              if status == "FINISHED":
+                  break
+              if status in ("ERROR", "EXPIRED", "PUBLISHED"):
+                  raise SystemExit(f"Unexpected container status: {status}")
+              time.sleep(5)
+          else:
+              raise SystemExit("Meta processing timed out")
+          # Do not automatically retry a publication POST.
+          print("Submitting publication POST", flush=True)
+          try:
+              published = post(uid + "/media_publish", stage="publish", creation_id=cid)
+              mid = str(published["id"])
+          except (MetaRequestError, KeyError):
+              # The response may have been lost after Meta published.
+              # Look for the exact slot marker, but NEVER send a second publish POST.
+              print("Publication outcome unknown; checking recent media read-only", flush=True)
+              time.sleep(10)
+              try:
+                  recent = get(uid + "/media", fields="id,caption,permalink", limit=25)
+                  match = next((m for m in recent.get("data", [])
+                                if (m.get("caption") or "").splitlines()[:1] == [marker]), None)
+              except MetaRequestError:
+                  match = None
+              if not match or not match.get("id"):
+                  raise SystemExit("Publication outcome unknown; do not retry POST")
+              mid = str(match["id"])
+          print("Published media ID:", mid, flush=True)
+          receipt = {"status":"published","category":category,"day":day,"id":mid}
+          Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as f:
+              f.write("## EnglishRush daily Reel published\n\nMedia ID: " + mid + "\n")
+          try:
+              link = get(mid, fields="permalink").get("permalink")
+              if link:
+                  receipt["permalink"] = link
+                  Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
+                  print("Published Reel:", link, flush=True)
+                  with summary.open("a", encoding="utf-8") as f:
+                      f.write("\n" + link + "\n")
+          except (SystemExit, KeyError):
+              print("Publication succeeded; permalink not available yet.")
+          PY
+      - name: Remove temporary public media hosting
+        if: ${{ always() && env.STAGING_TAG != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "$STAGING_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+      - name: Save publication receipt
+        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
+          path: output/publication.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save sanitized Meta diagnostics
+        if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
+          path: output/publication-diagnostics.json
+          if-no-files-found: ignore
+          retention-days: 30
