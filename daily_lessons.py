@@ -676,20 +676,32 @@ def wordlist_thumb(pid):
     from PIL import ImageOps
     return ImageOps.contain(photo_asset(pid),(214,174),Image.Resampling.LANCZOS)
 
-def wordlist_frame(scene):
+def wordlist_frame(scene,progress=0.0):
     im=Image.new("RGB",(W,H),"#f2f7fa");d=ImageDraw.Draw(im)
     d.rounded_rectangle((88,170,178,260),radius=25,fill=BLUE)
     d.text((133,215),"ABC",font=font(30),fill="white",anchor="mm")
     d.text((198,215),"EnglishRush",font=font(47),fill=NAVY,anchor="lm")
     center(d,"6 WORDS TO LEARN",295,58,NAVY,900)
     center(d,scene["theme"],372,38,BLUE,850,False)
+    elapsed=progress*scene.get("duration",scene.get("min",2.0))
+    start=scene.get("voice_start",.8 if scene["reveal"]==1 else 0)
+    voiced=scene.get("voice_duration",.65)
+    speaking=max(0,elapsed-start)
+    show_current=elapsed>=start
+    active_photo=None
     for j,(word,ipa,pid) in enumerate(scene["wordlist"]):
         y=452+j*192
-        active=j+1==scene["reveal"]
-        revealed=j<scene["reveal"]
+        active=j+1==scene["reveal"] and show_current
+        revealed=j+1<scene["reveal"] or active
         d.rounded_rectangle((88,y,925,y+182),radius=22,fill="white",outline=BLUE if active else "#dce5ec",width=4 if active else 2)
         thumb=wordlist_thumb(pid)
-        im.paste(thumb,(220-thumb.width//2,y+91-thumb.height//2))
+        if active:
+            # Zoom during pronunciation, settle back before the next word.
+            rise=ease_out(speaking/.16)
+            fall=1-ease_out((speaking-voiced)/.25)
+            active_photo=(thumb.convert("RGBA"),220,y+91,1+.32*rise*fall)
+        else:
+            im.paste(thumb,(220-thumb.width//2,y+91-thumb.height//2))
         if revealed:
             size=56
             while d.textlength(word,font=font(size))>480 and size>28: size-=2
@@ -697,11 +709,13 @@ def wordlist_frame(scene):
             d.text((370,y+91),word,font=f,fill=BLUE if active else NAVY,anchor="lm")
         else:
             d.rounded_rectangle((370,y+88,790,y+95),radius=3,fill="#e0e7ef")
+    if active_photo:
+        paste_animated(im,*active_photo)
     center(d,"Listen and repeat",1638,40,BLUE)
     return im
 
 def frame(scene,n,total,progress):
-    if "wordlist" in scene: return wordlist_frame(scene)
+    if "wordlist" in scene: return wordlist_frame(scene,progress)
     if 'object_photo' in scene: return object_frame(scene,n,total,progress)
     if 'action' in scene: return action_frame(scene,n,total,progress)
     if 'picture' in scene: return picture_frame(scene,n,total,progress)
@@ -852,7 +866,11 @@ def generate(kind,day,mute=False):
             pcm=spoken[scene["voice"]]
             if kind=="wordlist":
                 pcm=trim_voice(pcm)
-                count=math.ceil(max(2.0,len(pcm)/2/SR+1.0)*FPS)
+                scene["voice_duration"]=len(pcm)/2/SR
+                lead_frames=math.ceil(.8*FPS) if i==0 else 0
+                scene["voice_start"]=lead_frames/FPS
+                pcm=bytes(lead_frames*(SR//FPS)*2)+pcm
+                count=lead_frames+math.ceil(max(2.0,scene["voice_duration"]+1.0)*FPS)
                 scene["duration"]=count/FPS
             elif action:
                 pcm=trim_voice(pcm)
@@ -892,7 +910,8 @@ def generate(kind,day,mute=False):
                     intro_frame=scene.get("intro_frames",-1)
                     photo_motion="object_photo" in scene and (j<math.ceil(.36*FPS) or (scene.get("answer") and j>=frames[i]-math.ceil(.24*FPS)-1))
                     photo_timer="object_photo" in scene and not scene.get("answer") and j%3==0
-                    if photo_motion or photo_timer or j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
+                    wordlist_motion="wordlist" in scene and scene.get("voice_start",0)<=j/FPS<=scene.get("voice_start",0)+scene.get("voice_duration",0)+.3
+                    if wordlist_motion or photo_motion or photo_timer or j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
                         base=frame(scene,i,len(scenes),j/frames[i])
                         if not stock_proc: rgb=base.tobytes()
                     if stock_proc:
