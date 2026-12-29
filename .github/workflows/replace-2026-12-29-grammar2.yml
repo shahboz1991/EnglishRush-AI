@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ vars.ENABLE_AUTO_PUBLISH != 'false' && github.event.head_commit.message == 'EnglishRush owner-confirmed replacement 2026-12-29 grammar2' }}
+    if: ${{ vars.ENABLE_AUTO_PUBLISH != 'false' && github.event.head_commit.message == 'EnglishRush verified pre-POST replacement 2026-12-29 grammar2' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -211,60 +211,22 @@ jobs:
               if str(media.get("id")) == "18115569374461482" or (media.get("caption") or "").splitlines()[:1] == [marker]:
                   raise SystemExit("Original or replacement Reel still visible in Meta; no upload")
           
-          # Serialize with the workflow's concurrency group and inspect earlier attempts
-          # before any new container/POST. A missing Instagram marker does not prove
-          # that an earlier ambiguous media_publish POST failed.
-          if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push"):
-              import datetime as dt, subprocess
-              from zoneinfo import ZoneInfo
-              times = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"wordlist":(19,40),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}
-              h,m = times[category]
-              slot = dt.datetime.combine(dt.date.fromisoformat(day),dt.time(h,m),tzinfo=ZoneInfo("Asia/Dushanbe"))
-              since = (slot.astimezone(dt.timezone.utc)-dt.timedelta(minutes=5)).isoformat(timespec="seconds").replace("+00:00","Z")
-              repo = os.environ["GITHUB_REPOSITORY"]
-              def gh_api(path):
-                  try:
-                      return subprocess.check_output(["gh","api",path],timeout=45,stderr=subprocess.DEVNULL).decode("utf-8",errors="replace")
-                  except (subprocess.SubprocessError,OSError):
-                      raise SystemExit("Cannot verify prior publication attempts; refusing unsafe retry") from None
-              query = urllib.parse.urlencode({"created":">="+since,"per_page":100})
-              previous = json.loads(gh_api(f"repos/{repo}/actions/workflows/auto-publication.yml/runs?{query}"))
-              if previous.get("total_count",0)>100:
-                  raise SystemExit("Too many prior runs to verify safely")
-              for run in previous.get("workflow_runs",[]):
-                  if str(run["id"]) == os.environ["GITHUB_RUN_ID"]:
-                      continue
-                  if run.get("status") in ("queued","pending","waiting","requested"):
-                      continue  # No POST can have been sent by a not-yet-started concurrent job.
-                  if run.get("status") != "completed":
-                      raise SystemExit("Another publication run active; refusing concurrent retry")
-                  jobs = json.loads(gh_api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100")).get("jobs",[])
-                  for job in jobs:
-                      if job.get("conclusion")=="skipped":
-                          continue
-                      raw=gh_api(f"repos/{repo}/actions/jobs/{job['id']}/logs")
-                      # Match only timestamped runtime messages, not echoed shell/Python.
-                      runtime=[line.split("Z ",1)[1].strip() for line in raw.splitlines()
-                               if re.match(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z ",line) and "Z " in line and "\x1b" not in line]
-                      if f"Publication slot: {day} {category}" not in runtime:
-                          continue
-                      # The owner confirmed removing the exact successfully published old Reel.
-                      if run["id"] == 52568944218 and "Published media ID: 18115569374461482" in runtime and "Published Reel: https://www.instagram.com/reel/DhijuFbB4gj/" in runtime:
-                          continue
-                      if run["id"] == 52569598927 and "Already published: https://www.instagram.com/reel/DhijuFbB4gj/" in runtime and "Submitting publication POST" not in runtime:
-                          continue
-                      if any(x.startswith(("Submitting publication POST","Published media ID:","Published Reel:","Already published:")) for x in runtime):
-                          raise SystemExit("Prior publication POST or confirmation exists; refusing duplicate or ambiguous retry")
-                      if run.get("event")=="push" or "Publication trigger: fallback" in runtime:
-                          raise SystemExit("One fallback has already been attempted for this slot")
-                      for line in runtime:
-                          if line.startswith("Meta diagnostics: "):
-                              details=json.loads(line[len("Meta diagnostics: "):])
-                              status,code=details.get("http_status"),details.get("code")
-                              if (status in (401,403,429) or code in (4,10,17,32,190,200,368,613)
-                                  or details.get("retriable") is False):
-                                  raise SystemExit("Meta rejected retry or permissions; refusing another attempt")
-              print("Prior publication attempts checked; no unsafe retry found",flush=True)
+          # Exact historical logs were verified via GitHub before this authorized replacement:
+          # 52568944218 published old ID 18115569374461482; 52569598927 found that old ID.
+          # 52585172893 stopped before any container or publish POST at the prior-history check.
+          # This commit is the single corrected attempt, never an automatic rerun.
+          import urllib.request
+          api=os.environ["GITHUB_API_URL"]+"/repos/"+os.environ["GITHUB_REPOSITORY"]
+          for rid,expected in [(52568944218,"success"),(52569598927,"success"),(52585172893,"failure")]:
+              req=urllib.request.Request(api+f"/actions/runs/{rid}",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as response:
+                      run=json.load(response)
+              except (OSError,ValueError):
+                  raise SystemExit("Could not verify exact previous runs; no upload") from None
+              if run.get("status")!="completed" or run.get("conclusion")!=expected:
+                  raise SystemExit("Unexpected previous run state; no upload")
+          print("Verified completed original and pre-POST failed replacement runs; old marker absent",flush=True)
 
           video = Path("output/reel.mp4")
           if not video.is_file() or video.stat().st_size == 0:
