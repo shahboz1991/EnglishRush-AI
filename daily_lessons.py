@@ -614,6 +614,10 @@ def object_card(pid):
 def ease_out(t):
     return 1-(1-max(0,min(1,t)))**3
 
+def smoothstep(t):
+    t=max(0,min(1,t))
+    return t*t*(3-2*t)
+
 def pop_motion(t):
     # Overshoot for a brief, natural pop, then settle.
     t=max(0,min(1,t))
@@ -713,8 +717,9 @@ def wordlist_frame(scene,progress=0.0):
         thumb=wordlist_thumb(pid)
         if active:
             # Fly from the row to center at 80% of screen width and back.
-            rise=ease_out(speaking/.18)
-            fall=1-ease_out((speaking-voiced)/.30)
+            rise=smoothstep(speaking/.40)
+            hold_until=max(voiced,.54)
+            fall=1-smoothstep((speaking-hold_until)/.50)
             active_photo=(pid,word,y+91,rise*fall)
         else:
             im.paste(thumb,(220-thumb.width//2,y+91-thumb.height//2),thumb)
@@ -743,7 +748,7 @@ def wordlist_frame(scene,progress=0.0):
             wd.rounded_rectangle((0,0,899,117),radius=26,fill="#f2f7fa")
             f,lines=wrapped(wd,word,78,850)
             wd.text((450,59),word,font=f,fill=NAVY,anchor="mm")
-            paste_animated(im,word_layer,540,min(1530,cy+size/2+77),1,ease_out((z-.70)/.30))
+            paste_animated(im,word_layer,540,min(1530,cy+size/2+77),1,smoothstep((z-.70)/.30))
     center(d,"Listen and repeat",1638,40,BLUE)
     return im
 
@@ -943,7 +948,7 @@ def generate(kind,day,mute=False):
                     intro_frame=scene.get("intro_frames",-1)
                     photo_motion="object_photo" in scene and (j<math.ceil(.36*FPS) or (scene.get("answer") and j>=frames[i]-math.ceil(.24*FPS)-1))
                     photo_timer="object_photo" in scene and not scene.get("answer") and j%3==0
-                    wordlist_motion="wordlist" in scene and scene.get("voice_start",0)<=j/FPS<=scene.get("voice_start",0)+scene.get("voice_duration",0)+.3
+                    wordlist_motion="wordlist" in scene and scene.get("voice_start",0)<=j/FPS<=scene.get("voice_start",0)+max(scene.get("voice_duration",0),.54)+.50
                     if wordlist_motion or photo_motion or photo_timer or j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
                         base=frame(scene,i,len(scenes),j/frames[i])
                         if not stock_proc: rgb=base.tobytes()
