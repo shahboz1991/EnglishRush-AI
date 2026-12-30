@@ -26,8 +26,9 @@ def digits(value):
 class Meta:
     def __init__(self,token,page):
         if not token or not page: raise SafeError("Configure FACEBOOK_PAGE_ACCESS_TOKEN and FACEBOOK_PAGE_ID")
-        self.token=token
-        self.page=digits(page)
+        self.token=token.strip()
+        self.page=digits(page.strip())
+        if self.page not in {"1540581642472685", "0"}: raise SafeError("Wrong EnglishRush Facebook Page ID")
     def request(self,url,method="GET",data=None,headers=None,timeout=45):
         headers=headers or {"Authorization":"Bearer "+self.token}
         try:
