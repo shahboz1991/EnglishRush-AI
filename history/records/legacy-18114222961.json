@@ -1,0 +1,38 @@
+{
+  "category": "grammar2",
+  "content_sha256": null,
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T04:23:33Z",
+  "id": "legacy-18114222961",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "foot": "Think before the answer",
+      "main": "She lives here since 2020.",
+      "min": 5,
+      "sub": "Find the mistake",
+      "tag": "CAN YOU FIX THIS?",
+      "timer": true,
+      "voice": "Can you fix this sentence? She lives here since 2020."
+    },
+    {
+      "answer": true,
+      "foot": "Save this lesson",
+      "main": "She has lived here since 2020.",
+      "min": 5,
+      "sub": "Use the present perfect with since.",
+      "tag": "HERE'S THE FIX",
+      "voice": "She has lived here since 2020. Use the present perfect with since."
+    }
+  ],
+  "semantic_sha256": "d734efee60fb69edea0d13eb419f5cc97f12eaaee8929f016f8747af57a681d6",
+  "sentences": [
+    "she has lived here since 2020"
+  ],
+  "source_run": 52448243555,
+  "status": "legacy_generated",
+  "theme": "CAN YOU FIX THIS?",
+  "video_sha256": "111fa61bc090eac5b5b25cd44f1b689064a1a5eb8526b6cfa845a31bb19ceffb",
+  "words": []
+}

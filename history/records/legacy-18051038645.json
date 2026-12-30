@@ -1,0 +1,21 @@
+{
+  "category": "quiz",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T13:02:14Z",
+  "id": "legacy-18051038645",
+  "images": [
+    "stock:10431976",
+    "stock:5644950",
+    "stock:7673957",
+    "stock:8507800",
+    "stock:8803781",
+    "stock:9332705"
+  ],
+  "sentences": [],
+  "source_run": 52300274424,
+  "status": "legacy_generated",
+  "theme": null,
+  "video_sha256": "911ee90e9d6ec74845e4dfc3ffc3ac477a85ca8496d335896bac905a4fca8291",
+  "words": []
+}

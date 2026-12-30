@@ -1,0 +1,53 @@
+{
+  "category": "quiz2",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T17:41:18Z",
+  "id": "legacy-18071919833",
+  "image_sequence": [],
+  "images": [],
+  "instagram_media_id": "18049928384673038",
+  "permalink": "https://www.instagram.com/reel/DhgRBwapyjG/",
+  "published_at": null,
+  "script": [
+    {
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "foot": "Choose A, B or C",
+      "main": "She ___ watching TV now.",
+      "min": 7,
+      "tag": "QUICK ENGLISH QUIZ",
+      "timer": true,
+      "voice": "Choose the correct answer. She blank watching TV now."
+    },
+    {
+      "answer": true,
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "foot": "Use is with she.",
+      "main": "She ___ watching TV now.",
+      "min": 5,
+      "selected": 0,
+      "tag": "THE CORRECT ANSWER",
+      "voice": "The answer is is. Use is with she."
+    }
+  ],
+  "semantic_sha256": "e7ac3b470ea9f6ef35794ffb15a6b7ebaf90c1e410cb347dd2d0eddedac1668f",
+  "sentences": [
+    "she ___ watching tv now",
+    "she is watching tv now"
+  ],
+  "source_run": 52349865469,
+  "status": "published",
+  "theme": "QUICK ENGLISH QUIZ",
+  "video_sha256": "7121a79bbe76778a9a2afd7e16ed81f07b6b278e9e8219e00d52c55ba5fba05a",
+  "words": [
+    "is"
+  ]
+}

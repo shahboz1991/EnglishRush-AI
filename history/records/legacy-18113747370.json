@@ -1,0 +1,177 @@
+{
+  "category": "phrases",
+  "content_sha256": null,
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T04:23:49Z",
+  "id": "legacy-18113747370",
+  "image_sequence": [
+    "photo:8488057",
+    "photo:8478365",
+    "photo:6318023",
+    "photo:35869441",
+    "photo:10894942",
+    "photo:16564254"
+  ],
+  "images": [
+    "photo:10894942",
+    "photo:16564254",
+    "photo:35869441",
+    "photo:6318023",
+    "photo:8478365",
+    "photo:8488057"
+  ],
+  "script": [
+    {
+      "ipa": "ˈhæmər",
+      "main": "Hammer",
+      "min": 5.0,
+      "object_photo": 8488057,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈhæmər",
+      "main": "Hammer",
+      "min": 2.0,
+      "object_photo": 8488057,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "Hammer."
+    },
+    {
+      "ipa": "ˈskruːdraɪvər",
+      "main": "Screwdriver",
+      "min": 5.0,
+      "object_photo": 8478365,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈskruːdraɪvər",
+      "main": "Screwdriver",
+      "min": 2.0,
+      "object_photo": 8478365,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "Screwdriver."
+    },
+    {
+      "ipa": "ˈplaɪərz",
+      "main": "Pliers",
+      "min": 5.0,
+      "object_photo": 6318023,
+      "question": "What are these called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈplaɪərz",
+      "main": "Pliers",
+      "min": 2.0,
+      "object_photo": 6318023,
+      "question": "What are these called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "Pliers."
+    },
+    {
+      "ipa": "ˈpaɪp rɛntʃ",
+      "main": "Pipe wrench",
+      "min": 5.0,
+      "object_photo": 35869441,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpaɪp rɛntʃ",
+      "main": "Pipe wrench",
+      "min": 2.0,
+      "object_photo": 35869441,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "Pipe wrench."
+    },
+    {
+      "ipa": "ˈteɪp mɛʒər",
+      "main": "Tape measure",
+      "min": 5.0,
+      "object_photo": 10894942,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈteɪp mɛʒər",
+      "main": "Tape measure",
+      "min": 2.0,
+      "object_photo": 10894942,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "Tape measure."
+    },
+    {
+      "ipa": "ˈpædlɑk",
+      "main": "Padlock",
+      "min": 5.0,
+      "object_photo": 16564254,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpædlɑk",
+      "main": "Padlock",
+      "min": 2.0,
+      "object_photo": 16564254,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Hand tools",
+      "voice": "Padlock."
+    }
+  ],
+  "semantic_sha256": "6a5544411adc14c6b9e3ed5612044ee0b3fa30d6b6335685f61bb83e5d2d18dc",
+  "sentences": [],
+  "source_run": 52448243555,
+  "status": "legacy_generated",
+  "theme": "Hand tools",
+  "video_sha256": "9ff073b73e42cb1edbeaa5b6b2c904965afa9651727c1efee1d3bae372a791f3",
+  "words": [
+    "hammer",
+    "padlock",
+    "pipe wrench",
+    "pliers",
+    "screwdriver",
+    "tape measure"
+  ]
+}

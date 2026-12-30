@@ -1,0 +1,267 @@
+{
+  "category": "wordlist",
+  "content_sha256": "c0a1307a80e70c995462a36cc234303112fb8109fc63910f04735b855961b875",
+  "day": "2026-12-30",
+  "generated_at": "2026-12-30T03:45:55Z",
+  "id": "legacy-18209255707",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:5514736",
+    "photo:6287524",
+    "photo:8468152",
+    "photo:5128109",
+    "photo:7814796"
+  ],
+  "images": [
+    "photo:5128109",
+    "photo:5514736",
+    "photo:5514757",
+    "photo:6287524",
+    "photo:7814796",
+    "photo:8468152"
+  ],
+  "script": [
+    {
+      "min": 2.0,
+      "reveal": 1,
+      "theme": "Kitchen tools + Bathroom essentials",
+      "voice": "Whisk.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Spatula",
+          "ˈspætʃələ",
+          5514736
+        ],
+        [
+          "Grater",
+          "ˈɡreɪtər",
+          6287524
+        ],
+        [
+          "Comb",
+          "koʊm",
+          8468152
+        ],
+        [
+          "Tweezers",
+          "ˈtwiːzərz",
+          5128109
+        ],
+        [
+          "Soap",
+          "soʊp",
+          7814796
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 2,
+      "theme": "Kitchen tools + Bathroom essentials",
+      "voice": "Spatula.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Spatula",
+          "ˈspætʃələ",
+          5514736
+        ],
+        [
+          "Grater",
+          "ˈɡreɪtər",
+          6287524
+        ],
+        [
+          "Comb",
+          "koʊm",
+          8468152
+        ],
+        [
+          "Tweezers",
+          "ˈtwiːzərz",
+          5128109
+        ],
+        [
+          "Soap",
+          "soʊp",
+          7814796
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 3,
+      "theme": "Kitchen tools + Bathroom essentials",
+      "voice": "Grater.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Spatula",
+          "ˈspætʃələ",
+          5514736
+        ],
+        [
+          "Grater",
+          "ˈɡreɪtər",
+          6287524
+        ],
+        [
+          "Comb",
+          "koʊm",
+          8468152
+        ],
+        [
+          "Tweezers",
+          "ˈtwiːzərz",
+          5128109
+        ],
+        [
+          "Soap",
+          "soʊp",
+          7814796
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 4,
+      "theme": "Kitchen tools + Bathroom essentials",
+      "voice": "Comb.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Spatula",
+          "ˈspætʃələ",
+          5514736
+        ],
+        [
+          "Grater",
+          "ˈɡreɪtər",
+          6287524
+        ],
+        [
+          "Comb",
+          "koʊm",
+          8468152
+        ],
+        [
+          "Tweezers",
+          "ˈtwiːzərz",
+          5128109
+        ],
+        [
+          "Soap",
+          "soʊp",
+          7814796
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 5,
+      "theme": "Kitchen tools + Bathroom essentials",
+      "voice": "Tweezers.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Spatula",
+          "ˈspætʃələ",
+          5514736
+        ],
+        [
+          "Grater",
+          "ˈɡreɪtər",
+          6287524
+        ],
+        [
+          "Comb",
+          "koʊm",
+          8468152
+        ],
+        [
+          "Tweezers",
+          "ˈtwiːzərz",
+          5128109
+        ],
+        [
+          "Soap",
+          "soʊp",
+          7814796
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 6,
+      "theme": "Kitchen tools + Bathroom essentials",
+      "voice": "Soap.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Spatula",
+          "ˈspætʃələ",
+          5514736
+        ],
+        [
+          "Grater",
+          "ˈɡreɪtər",
+          6287524
+        ],
+        [
+          "Comb",
+          "koʊm",
+          8468152
+        ],
+        [
+          "Tweezers",
+          "ˈtwiːzərz",
+          5128109
+        ],
+        [
+          "Soap",
+          "soʊp",
+          7814796
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "6eb9a68d7976098eb4065484a92e7128a12d9049e3662e65a9103162a41c253e",
+  "sentences": [],
+  "source_run": 52673478775,
+  "status": "legacy_generated",
+  "theme": "Kitchen tools + Bathroom essentials",
+  "video_sha256": "6bf3c6f199aeae5d52e9f7578bde1d8be46e381f5a139296246d584e8798a06d",
+  "words": [
+    "comb",
+    "grater",
+    "soap",
+    "spatula",
+    "tweezers",
+    "whisk"
+  ]
+}

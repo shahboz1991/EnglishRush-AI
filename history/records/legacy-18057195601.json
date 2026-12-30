@@ -1,0 +1,177 @@
+{
+  "category": "phrases",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T14:03:30Z",
+  "id": "legacy-18057195601",
+  "image_sequence": [
+    "photo:755991",
+    "photo:5594294",
+    "photo:13579580",
+    "photo:6193928",
+    "photo:6837786",
+    "photo:7917565"
+  ],
+  "images": [
+    "photo:13579580",
+    "photo:5594294",
+    "photo:6193928",
+    "photo:6837786",
+    "photo:755991",
+    "photo:7917565"
+  ],
+  "script": [
+    {
+      "ipa": "ˈsɪzərz",
+      "main": "Scissors",
+      "min": 5.0,
+      "object_photo": 755991,
+      "question": "What are these called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈsɪzərz",
+      "main": "Scissors",
+      "min": 2.0,
+      "object_photo": 755991,
+      "question": "What are these called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "Scissors."
+    },
+    {
+      "ipa": "ˈpeɪpər klɪp",
+      "main": "Paper clip",
+      "min": 5.0,
+      "object_photo": 5594294,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpeɪpər klɪp",
+      "main": "Paper clip",
+      "min": 2.0,
+      "object_photo": 5594294,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "Paper clip."
+    },
+    {
+      "ipa": "ˈruːlər",
+      "main": "Ruler",
+      "min": 5.0,
+      "object_photo": 13579580,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈruːlər",
+      "main": "Ruler",
+      "min": 2.0,
+      "object_photo": 13579580,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "Ruler."
+    },
+    {
+      "ipa": "ɪˈreɪsər",
+      "main": "Eraser",
+      "min": 5.0,
+      "object_photo": 6193928,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ɪˈreɪsər",
+      "main": "Eraser",
+      "min": 2.0,
+      "object_photo": 6193928,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "Eraser."
+    },
+    {
+      "ipa": "ˈpɛnsəl ˈʃɑrpənər",
+      "main": "Pencil sharpener",
+      "min": 5.0,
+      "object_photo": 6837786,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɛnsəl ˈʃɑrpənər",
+      "main": "Pencil sharpener",
+      "min": 2.0,
+      "object_photo": 6837786,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "Pencil sharpener."
+    },
+    {
+      "ipa": "ˈpɛnsəl",
+      "main": "Pencil",
+      "min": 5.0,
+      "object_photo": 7917565,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɛnsəl",
+      "main": "Pencil",
+      "min": 2.0,
+      "object_photo": 7917565,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "School supplies",
+      "voice": "Pencil."
+    }
+  ],
+  "semantic_sha256": "b5f89be4491158e05c4a9620d50e913af1cbe06a24ae010538024f161aba7b30",
+  "sentences": [],
+  "source_run": 52310726017,
+  "status": "legacy_generated",
+  "theme": "School supplies",
+  "video_sha256": "ac1a90b35f8ba7eaa65e46119d42020e6de29a9425aa600c474b6ad933f4c889",
+  "words": [
+    "eraser",
+    "paper clip",
+    "pencil",
+    "pencil sharpener",
+    "ruler",
+    "scissors"
+  ]
+}

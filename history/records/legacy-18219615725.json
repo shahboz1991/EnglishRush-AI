@@ -1,0 +1,177 @@
+{
+  "category": "phrases",
+  "content_sha256": "79b6abb54993789ae0fee20245741b90990f502267eacdeacfdd59e00dd731ae",
+  "day": "2026-12-30",
+  "generated_at": "2026-12-30T07:00:47Z",
+  "id": "legacy-18219615725",
+  "image_sequence": [
+    "photo:5514736",
+    "photo:6287524",
+    "photo:12021477",
+    "photo:5594294",
+    "photo:13579580",
+    "photo:6837786"
+  ],
+  "images": [
+    "photo:12021477",
+    "photo:13579580",
+    "photo:5514736",
+    "photo:5594294",
+    "photo:6287524",
+    "photo:6837786"
+  ],
+  "script": [
+    {
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 5.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 2.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Spatula."
+    },
+    {
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 5.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 2.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Grater."
+    },
+    {
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 5.0,
+      "object_photo": 12021477,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 2.0,
+      "object_photo": 12021477,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Spoon."
+    },
+    {
+      "ipa": "ˈpeɪpər klɪp",
+      "main": "Paper clip",
+      "min": 5.0,
+      "object_photo": 5594294,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpeɪpər klɪp",
+      "main": "Paper clip",
+      "min": 2.0,
+      "object_photo": 5594294,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Paper clip."
+    },
+    {
+      "ipa": "ˈruːlər",
+      "main": "Ruler",
+      "min": 5.0,
+      "object_photo": 13579580,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈruːlər",
+      "main": "Ruler",
+      "min": 2.0,
+      "object_photo": 13579580,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Ruler."
+    },
+    {
+      "ipa": "ˈpɛnsəl ˈʃɑrpənər",
+      "main": "Pencil sharpener",
+      "min": 5.0,
+      "object_photo": 6837786,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɛnsəl ˈʃɑrpənər",
+      "main": "Pencil sharpener",
+      "min": 2.0,
+      "object_photo": 6837786,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Pencil sharpener."
+    }
+  ],
+  "semantic_sha256": "64d9a3521f90f7eb8fe7dc9ff5bab6679bfdf20c8d367c765edd086e144133c6",
+  "sentences": [],
+  "source_run": 52699169166,
+  "status": "legacy_generated",
+  "theme": "Kitchen tools + School supplies",
+  "video_sha256": "d8755437fff93be654674c7fc31987c50548661230b4143f70eec2d47cde0af3",
+  "words": [
+    "grater",
+    "paper clip",
+    "pencil sharpener",
+    "ruler",
+    "spatula",
+    "spoon"
+  ]
+}

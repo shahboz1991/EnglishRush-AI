@@ -1,0 +1,177 @@
+{
+  "category": "grammar",
+  "content_sha256": "6e31f75b66efed1179bee66214645c2dd61079b6aa7c883bed1b385040ee5e7f",
+  "day": "2026-12-30",
+  "generated_at": "2026-12-30T03:45:55Z",
+  "id": "legacy-18208447390",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:6287524",
+    "photo:10965752",
+    "photo:5594294",
+    "photo:6193928",
+    "photo:7917565"
+  ],
+  "images": [
+    "photo:10965752",
+    "photo:5514757",
+    "photo:5594294",
+    "photo:6193928",
+    "photo:6287524",
+    "photo:7917565"
+  ],
+  "script": [
+    {
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 5.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 2.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Whisk."
+    },
+    {
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 5.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 2.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Grater."
+    },
+    {
+      "ipa": "ˈkɛtəl",
+      "main": "Kettle",
+      "min": 5.0,
+      "object_photo": 10965752,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɛtəl",
+      "main": "Kettle",
+      "min": 2.0,
+      "object_photo": 10965752,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Kettle."
+    },
+    {
+      "ipa": "ˈpeɪpər klɪp",
+      "main": "Paper clip",
+      "min": 5.0,
+      "object_photo": 5594294,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpeɪpər klɪp",
+      "main": "Paper clip",
+      "min": 2.0,
+      "object_photo": 5594294,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Paper clip."
+    },
+    {
+      "ipa": "ɪˈreɪsər",
+      "main": "Eraser",
+      "min": 5.0,
+      "object_photo": 6193928,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ɪˈreɪsər",
+      "main": "Eraser",
+      "min": 2.0,
+      "object_photo": 6193928,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Eraser."
+    },
+    {
+      "ipa": "ˈpɛnsəl",
+      "main": "Pencil",
+      "min": 5.0,
+      "object_photo": 7917565,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɛnsəl",
+      "main": "Pencil",
+      "min": 2.0,
+      "object_photo": 7917565,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + School supplies",
+      "voice": "Pencil."
+    }
+  ],
+  "semantic_sha256": "a0917c161f3ec942996b241fd2358347088cfb81fb4e2f8b46914f3dcd5de6ea",
+  "sentences": [],
+  "source_run": 52673478775,
+  "status": "legacy_generated",
+  "theme": "Kitchen tools + School supplies",
+  "video_sha256": "0ad9cd0bed6d56339bec542abf8fb154ad03303966f4602f1dd9f964530297f2",
+  "words": [
+    "eraser",
+    "grater",
+    "kettle",
+    "paper clip",
+    "pencil",
+    "whisk"
+  ]
+}

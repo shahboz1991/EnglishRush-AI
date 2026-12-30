@@ -1,0 +1,37 @@
+{
+  "category": "phrases",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T12:25:35Z",
+  "id": "legacy-18050020994",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "foot": "Listen and repeat",
+      "main": "I'm very tired.",
+      "min": 4,
+      "sub": "A simple way to say it",
+      "tag": "SOUND MORE NATURAL",
+      "voice": "I'm very tired."
+    },
+    {
+      "answer": true,
+      "foot": "Repeat it out loud",
+      "main": "I'm exhausted.",
+      "min": 6,
+      "sub": "Another useful expression",
+      "tag": "TRY THIS TOO",
+      "voice": "I'm exhausted.. I'm exhausted."
+    }
+  ],
+  "semantic_sha256": "bbb647f000ee826d18b3dedee0737962e8727b726eec02d06fc8b4b198ae134c",
+  "sentences": [
+    "i m exhausted"
+  ],
+  "source_run": 52293809710,
+  "status": "legacy_generated",
+  "theme": "SOUND MORE NATURAL",
+  "video_sha256": "24fd11c4c75fe20a2b17c594948aca89f87f2bf1f7c769146385c25fe8a3a5d9",
+  "words": []
+}

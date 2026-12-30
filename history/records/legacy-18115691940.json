@@ -1,0 +1,38 @@
+{
+  "category": "grammar",
+  "content_sha256": null,
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T04:56:19Z",
+  "id": "legacy-18115691940",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "foot": "Think before the answer",
+      "main": "I am agree.",
+      "min": 5,
+      "sub": "Find the mistake",
+      "tag": "CAN YOU FIX THIS?",
+      "timer": true,
+      "voice": "Can you fix this sentence? I am agree."
+    },
+    {
+      "answer": true,
+      "foot": "Save this lesson",
+      "main": "I agree.",
+      "min": 5,
+      "sub": "Agree is already a verb.",
+      "tag": "HERE'S THE FIX",
+      "voice": "I agree. Agree is already a verb."
+    }
+  ],
+  "semantic_sha256": "42a8dd62860f1c59b5d90099dffd79ae81cc52d64bd235d686bf11c821d706b0",
+  "sentences": [
+    "i agree"
+  ],
+  "source_run": 52452439144,
+  "status": "legacy_generated",
+  "theme": "CAN YOU FIX THIS?",
+  "video_sha256": "e7d3c86d6a52e888640e5994547535fa8199c70f64eccdfea96a5703294c0262",
+  "words": []
+}

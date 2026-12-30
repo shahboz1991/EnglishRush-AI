@@ -1,0 +1,9 @@
+{
+  "completed_at": "2026-12-30T12:34:27.229687+00:00",
+  "artifacts": 53,
+  "receipts": 23,
+  "missing_metadata": [
+    "launch-cooking-reel-2026-12-28: scenario metadata missing",
+    "repaired-cooking-reel-2026-12-28: scenario metadata missing"
+  ]
+}

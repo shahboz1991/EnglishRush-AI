@@ -1,0 +1,50 @@
+{
+  "category": "quiz",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T12:21:40Z",
+  "id": "legacy-18047958782",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "choices": [
+        "drink",
+        "drinks",
+        "drank"
+      ],
+      "foot": "Choose A, B or C",
+      "main": "I ___ coffee every morning.",
+      "min": 7,
+      "tag": "QUICK ENGLISH QUIZ",
+      "timer": true,
+      "voice": "Choose the correct answer. I blank coffee every morning."
+    },
+    {
+      "answer": true,
+      "choices": [
+        "drink",
+        "drinks",
+        "drank"
+      ],
+      "foot": "Every morning describes a habit.",
+      "main": "I ___ coffee every morning.",
+      "min": 5,
+      "selected": 0,
+      "tag": "THE CORRECT ANSWER",
+      "voice": "The answer is drink. Every morning describes a habit."
+    }
+  ],
+  "semantic_sha256": "d5eb95d63937b670b5fd14b601eeb571a6a8b7fd82a1bd1b022092cb7c7737b2",
+  "sentences": [
+    "i ___ coffee every morning",
+    "i drink coffee every morning"
+  ],
+  "source_run": 52293809710,
+  "status": "legacy_generated",
+  "theme": "QUICK ENGLISH QUIZ",
+  "video_sha256": "6d756ff953129fff0aea90db290dd1f47c9c5579a4daa4c64eda2663cc65a0e1",
+  "words": [
+    "drink"
+  ]
+}

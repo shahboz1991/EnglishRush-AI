@@ -1,0 +1,38 @@
+{
+  "category": "grammar",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T12:03:08Z",
+  "id": "legacy-18047349352",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "foot": "Think before the answer",
+      "main": "She go to school.",
+      "min": 5,
+      "sub": "Find the mistake",
+      "tag": "CAN YOU FIX THIS?",
+      "timer": true,
+      "voice": "Can you fix this sentence? She go to school."
+    },
+    {
+      "answer": true,
+      "foot": "Save this lesson",
+      "main": "She goes to school.",
+      "min": 5,
+      "sub": "Use goes after she, he or it.",
+      "tag": "HERE'S THE FIX",
+      "voice": "She goes to school. Use goes after she, he or it."
+    }
+  ],
+  "semantic_sha256": "cd2357c463330b56024bc7051d618c16a8c7a2f185c389d0a617bc976b4f2c38",
+  "sentences": [
+    "she goes to school"
+  ],
+  "source_run": 52290729568,
+  "status": "legacy_generated",
+  "theme": "CAN YOU FIX THIS?",
+  "video_sha256": "4729f336111ee6dccefe610bb04d228b1f4fab971c7d8714ccdb21cb2ca0cf05",
+  "words": []
+}

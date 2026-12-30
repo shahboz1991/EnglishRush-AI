@@ -1,0 +1,418 @@
+{
+  "category": "vocab",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T13:56:36Z",
+  "id": "legacy-18054788662",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 4.0,
+      "picture": "🥄",
+      "theme": "Kitchen tools",
+      "voice": "Spoon. Spoon.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "fɔrk",
+      "main": "Fork",
+      "min": 4.0,
+      "picture": "🍴",
+      "theme": "Kitchen tools",
+      "voice": "Fork. Fork.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "naɪf",
+      "main": "Knife",
+      "min": 4.0,
+      "picture": "🔪",
+      "theme": "Kitchen tools",
+      "voice": "Knife. Knife.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "ˈfraɪɪŋ pæn",
+      "main": "Frying pan",
+      "min": 4.0,
+      "picture": "🍳",
+      "theme": "Kitchen tools",
+      "voice": "Frying pan. Frying pan.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "boʊl",
+      "main": "Bowl",
+      "min": 4.0,
+      "picture": "🥣",
+      "theme": "Kitchen tools",
+      "voice": "Bowl. Bowl.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "kʌp",
+      "main": "Cup",
+      "min": 4.0,
+      "picture": "☕",
+      "theme": "Kitchen tools",
+      "voice": "Cup. Cup.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "sɔlt ˈʃeɪkər",
+      "main": "Salt shaker",
+      "min": 4.0,
+      "picture": "🧂",
+      "theme": "Kitchen tools",
+      "voice": "Salt shaker. Salt shaker.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    },
+    {
+      "ipa": "ˈtiːpɑt",
+      "main": "Teapot",
+      "min": 4.0,
+      "picture": "🫖",
+      "theme": "Kitchen tools",
+      "voice": "Teapot. Teapot.",
+      "word_list": [
+        [
+          "🥄",
+          "Spoon",
+          "spuːn"
+        ],
+        [
+          "🍴",
+          "Fork",
+          "fɔrk"
+        ],
+        [
+          "🔪",
+          "Knife",
+          "naɪf"
+        ],
+        [
+          "🍳",
+          "Frying pan",
+          "ˈfraɪɪŋ pæn"
+        ],
+        [
+          "🥣",
+          "Bowl",
+          "boʊl"
+        ],
+        [
+          "☕",
+          "Cup",
+          "kʌp"
+        ],
+        [
+          "🧂",
+          "Salt shaker",
+          "sɔlt ˈʃeɪkər"
+        ],
+        [
+          "🫖",
+          "Teapot",
+          "ˈtiːpɑt"
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "e5b4fe7e697b880f3708f4193b6b36f65dce109b3303b3044cade74823dbe50f",
+  "sentences": [],
+  "source_run": 52309556247,
+  "status": "legacy_generated",
+  "theme": "Kitchen tools",
+  "video_sha256": "9cf810caea7ca3d65f7a68d624997b6d1557d47aa63e606603eed6ee5a675790",
+  "words": []
+}

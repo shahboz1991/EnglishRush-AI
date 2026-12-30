@@ -1,0 +1,38 @@
+{
+  "category": "grammar2",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T17:41:14Z",
+  "id": "legacy-18070904389",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "foot": "Think before the answer",
+      "main": "There is two books.",
+      "min": 5,
+      "sub": "Find the mistake",
+      "tag": "CAN YOU FIX THIS?",
+      "timer": true,
+      "voice": "Can you fix this sentence? There is two books."
+    },
+    {
+      "answer": true,
+      "foot": "Save this lesson",
+      "main": "There are two books.",
+      "min": 5,
+      "sub": "Use there are with plural nouns.",
+      "tag": "HERE'S THE FIX",
+      "voice": "There are two books. Use there are with plural nouns."
+    }
+  ],
+  "semantic_sha256": "b0eba7faebe0945e3c4ccf83a3a499b9104a2261849c39dfba2c1432d9446ea3",
+  "sentences": [
+    "there are two books"
+  ],
+  "source_run": 52349865469,
+  "status": "legacy_generated",
+  "theme": "CAN YOU FIX THIS?",
+  "video_sha256": "19a8272d6392816e2f8cd9289093ca4f70b33c8edc16545e2b7560b7b3572895",
+  "words": []
+}

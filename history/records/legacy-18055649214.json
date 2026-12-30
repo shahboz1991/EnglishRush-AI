@@ -1,0 +1,177 @@
+{
+  "category": "vocab",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T14:03:54Z",
+  "id": "legacy-18055649214",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:5514736",
+    "photo:13649341",
+    "photo:6287524",
+    "photo:10965752",
+    "photo:12021477"
+  ],
+  "images": [
+    "photo:10965752",
+    "photo:12021477",
+    "photo:13649341",
+    "photo:5514736",
+    "photo:5514757",
+    "photo:6287524"
+  ],
+  "script": [
+    {
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 5.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 2.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "Whisk."
+    },
+    {
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 5.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 2.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "Spatula."
+    },
+    {
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 5.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 2.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "Rolling pin."
+    },
+    {
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 5.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 2.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "Grater."
+    },
+    {
+      "ipa": "ˈkɛtəl",
+      "main": "Kettle",
+      "min": 5.0,
+      "object_photo": 10965752,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɛtəl",
+      "main": "Kettle",
+      "min": 2.0,
+      "object_photo": 10965752,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "Kettle."
+    },
+    {
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 5.0,
+      "object_photo": 12021477,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 2.0,
+      "object_photo": 12021477,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools",
+      "voice": "Spoon."
+    }
+  ],
+  "semantic_sha256": "004252559230c862375e8eec8c8607e7defaeab6dc09e2ddea366587a45abc0a",
+  "sentences": [],
+  "source_run": 52310726017,
+  "status": "legacy_generated",
+  "theme": "Kitchen tools",
+  "video_sha256": "e1ab393025982cb6d32a97b4a1758081787c90bad3d2bb651ef5f8a9c6b26a29",
+  "words": [
+    "grater",
+    "kettle",
+    "rolling pin",
+    "spatula",
+    "spoon",
+    "whisk"
+  ]
+}

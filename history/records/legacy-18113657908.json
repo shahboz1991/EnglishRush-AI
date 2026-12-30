@@ -1,0 +1,267 @@
+{
+  "category": "wordlist",
+  "content_sha256": null,
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T04:23:44Z",
+  "id": "legacy-18113657908",
+  "image_sequence": [
+    "photo:7368313",
+    "photo:13869858",
+    "photo:32060712",
+    "photo:27111647",
+    "photo:37326681",
+    "photo:16329481"
+  ],
+  "images": [
+    "photo:13869858",
+    "photo:16329481",
+    "photo:27111647",
+    "photo:32060712",
+    "photo:37326681",
+    "photo:7368313"
+  ],
+  "script": [
+    {
+      "min": 2.0,
+      "reveal": 1,
+      "theme": "Travel essentials",
+      "voice": "Suitcases.",
+      "wordlist": [
+        [
+          "Suitcases",
+          "ˈsuːtkeɪsɪz",
+          7368313
+        ],
+        [
+          "Backpack",
+          "ˈbækpæk",
+          13869858
+        ],
+        [
+          "Passport",
+          "ˈpæspɔrt",
+          32060712
+        ],
+        [
+          "Sunglasses",
+          "ˈsʌnɡlæsɪz",
+          27111647
+        ],
+        [
+          "Wallet",
+          "ˈwɑlət",
+          37326681
+        ],
+        [
+          "Keychain",
+          "ˈkiːtʃeɪn",
+          16329481
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 2,
+      "theme": "Travel essentials",
+      "voice": "Backpack.",
+      "wordlist": [
+        [
+          "Suitcases",
+          "ˈsuːtkeɪsɪz",
+          7368313
+        ],
+        [
+          "Backpack",
+          "ˈbækpæk",
+          13869858
+        ],
+        [
+          "Passport",
+          "ˈpæspɔrt",
+          32060712
+        ],
+        [
+          "Sunglasses",
+          "ˈsʌnɡlæsɪz",
+          27111647
+        ],
+        [
+          "Wallet",
+          "ˈwɑlət",
+          37326681
+        ],
+        [
+          "Keychain",
+          "ˈkiːtʃeɪn",
+          16329481
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 3,
+      "theme": "Travel essentials",
+      "voice": "Passport.",
+      "wordlist": [
+        [
+          "Suitcases",
+          "ˈsuːtkeɪsɪz",
+          7368313
+        ],
+        [
+          "Backpack",
+          "ˈbækpæk",
+          13869858
+        ],
+        [
+          "Passport",
+          "ˈpæspɔrt",
+          32060712
+        ],
+        [
+          "Sunglasses",
+          "ˈsʌnɡlæsɪz",
+          27111647
+        ],
+        [
+          "Wallet",
+          "ˈwɑlət",
+          37326681
+        ],
+        [
+          "Keychain",
+          "ˈkiːtʃeɪn",
+          16329481
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 4,
+      "theme": "Travel essentials",
+      "voice": "Sunglasses.",
+      "wordlist": [
+        [
+          "Suitcases",
+          "ˈsuːtkeɪsɪz",
+          7368313
+        ],
+        [
+          "Backpack",
+          "ˈbækpæk",
+          13869858
+        ],
+        [
+          "Passport",
+          "ˈpæspɔrt",
+          32060712
+        ],
+        [
+          "Sunglasses",
+          "ˈsʌnɡlæsɪz",
+          27111647
+        ],
+        [
+          "Wallet",
+          "ˈwɑlət",
+          37326681
+        ],
+        [
+          "Keychain",
+          "ˈkiːtʃeɪn",
+          16329481
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 5,
+      "theme": "Travel essentials",
+      "voice": "Wallet.",
+      "wordlist": [
+        [
+          "Suitcases",
+          "ˈsuːtkeɪsɪz",
+          7368313
+        ],
+        [
+          "Backpack",
+          "ˈbækpæk",
+          13869858
+        ],
+        [
+          "Passport",
+          "ˈpæspɔrt",
+          32060712
+        ],
+        [
+          "Sunglasses",
+          "ˈsʌnɡlæsɪz",
+          27111647
+        ],
+        [
+          "Wallet",
+          "ˈwɑlət",
+          37326681
+        ],
+        [
+          "Keychain",
+          "ˈkiːtʃeɪn",
+          16329481
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 6,
+      "theme": "Travel essentials",
+      "voice": "Keychain.",
+      "wordlist": [
+        [
+          "Suitcases",
+          "ˈsuːtkeɪsɪz",
+          7368313
+        ],
+        [
+          "Backpack",
+          "ˈbækpæk",
+          13869858
+        ],
+        [
+          "Passport",
+          "ˈpæspɔrt",
+          32060712
+        ],
+        [
+          "Sunglasses",
+          "ˈsʌnɡlæsɪz",
+          27111647
+        ],
+        [
+          "Wallet",
+          "ˈwɑlət",
+          37326681
+        ],
+        [
+          "Keychain",
+          "ˈkiːtʃeɪn",
+          16329481
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "97c86a8f0b0a60cad3b8c9e55951287b5410ab184d4c68ec8dc43390ee216a7d",
+  "sentences": [],
+  "source_run": 52448243555,
+  "status": "legacy_generated",
+  "theme": "Travel essentials",
+  "video_sha256": "cd2de39f0e605477d5cdb471584798e35ccb1a98631d63eb25f70a232554dc74",
+  "words": [
+    "backpack",
+    "keychain",
+    "passport",
+    "suitcases",
+    "sunglasses",
+    "wallet"
+  ]
+}

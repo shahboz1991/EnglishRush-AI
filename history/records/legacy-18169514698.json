@@ -1,0 +1,177 @@
+{
+  "category": "grammar2",
+  "content_sha256": null,
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T18:21:05Z",
+  "id": "legacy-18169514698",
+  "image_sequence": [
+    "photo:3394666",
+    "photo:5931186",
+    "photo:18114576",
+    "photo:4792750",
+    "photo:7772534",
+    "photo:31406908"
+  ],
+  "images": [
+    "photo:18114576",
+    "photo:31406908",
+    "photo:3394666",
+    "photo:4792750",
+    "photo:5931186",
+    "photo:7772534"
+  ],
+  "script": [
+    {
+      "ipa": "ˈhɛdfoʊnz",
+      "main": "Headphones",
+      "min": 5.0,
+      "object_photo": 3394666,
+      "question": "What are these called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈhɛdfoʊnz",
+      "main": "Headphones",
+      "min": 2.0,
+      "object_photo": 3394666,
+      "question": "What are these called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "Headphones."
+    },
+    {
+      "ipa": "kəmˈpjuːtər maʊs",
+      "main": "Computer mouse",
+      "min": 5.0,
+      "object_photo": 5931186,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "kəmˈpjuːtər maʊs",
+      "main": "Computer mouse",
+      "min": 2.0,
+      "object_photo": 5931186,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "Computer mouse."
+    },
+    {
+      "ipa": "ˈkiːbɔrd",
+      "main": "Keyboard",
+      "min": 5.0,
+      "object_photo": 18114576,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkiːbɔrd",
+      "main": "Keyboard",
+      "min": 2.0,
+      "object_photo": 18114576,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "Keyboard."
+    },
+    {
+      "ipa": "ˌjuː ɛs ˈbiː flæʃ draɪv",
+      "main": "USB flash drive",
+      "min": 5.0,
+      "object_photo": 4792750,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˌjuː ɛs ˈbiː flæʃ draɪv",
+      "main": "USB flash drive",
+      "min": 2.0,
+      "object_photo": 4792750,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "USB flash drive."
+    },
+    {
+      "ipa": "rɪˈmoʊt kənˈtroʊl",
+      "main": "Remote control",
+      "min": 5.0,
+      "object_photo": 7772534,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "rɪˈmoʊt kənˈtroʊl",
+      "main": "Remote control",
+      "min": 2.0,
+      "object_photo": 7772534,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "Remote control."
+    },
+    {
+      "ipa": "ˈsmɑrtwɑtʃ",
+      "main": "Smartwatch",
+      "min": 5.0,
+      "object_photo": 31406908,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈsmɑrtwɑtʃ",
+      "main": "Smartwatch",
+      "min": 2.0,
+      "object_photo": 31406908,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Technology",
+      "voice": "Smartwatch."
+    }
+  ],
+  "semantic_sha256": "3a64234c632832f0494e7e77656427df1fd9beafbd17baedc5ce32272d9e1103",
+  "sentences": [],
+  "source_run": 52584416114,
+  "status": "legacy_generated",
+  "theme": "Technology",
+  "video_sha256": "9b362b1433e2df877b3740b8a7d2304898242486b5aac33086dd40cf25454cba",
+  "words": [
+    "computer mouse",
+    "headphones",
+    "keyboard",
+    "remote control",
+    "smartwatch",
+    "usb flash drive"
+  ]
+}

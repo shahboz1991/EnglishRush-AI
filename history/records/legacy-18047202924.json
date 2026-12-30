@@ -1,0 +1,58 @@
+{
+  "category": "vocab",
+  "content_sha256": null,
+  "day": "2026-12-28",
+  "generated_at": "2026-12-28T12:02:53Z",
+  "id": "legacy-18047202924",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "foot": "Repeat out loud",
+      "main": "Boarding pass",
+      "min": 3.2,
+      "sub": "Your ticket to board a flight",
+      "tag": "5 WORDS / AT THE AIRPORT",
+      "voice": "Boarding pass. Your ticket to board a flight"
+    },
+    {
+      "foot": "Repeat out loud",
+      "main": "Gate",
+      "min": 3.2,
+      "sub": "Where you board a plane",
+      "tag": "5 WORDS / AT THE AIRPORT",
+      "voice": "Gate. Where you board a plane"
+    },
+    {
+      "foot": "Repeat out loud",
+      "main": "Luggage",
+      "min": 3.2,
+      "sub": "Bags you travel with",
+      "tag": "5 WORDS / AT THE AIRPORT",
+      "voice": "Luggage. Bags you travel with"
+    },
+    {
+      "foot": "Repeat out loud",
+      "main": "Delay",
+      "min": 3.2,
+      "sub": "When something starts late",
+      "tag": "5 WORDS / AT THE AIRPORT",
+      "voice": "Delay. When something starts late"
+    },
+    {
+      "foot": "Repeat out loud",
+      "main": "Arrival",
+      "min": 3.2,
+      "sub": "When you reach a place",
+      "tag": "5 WORDS / AT THE AIRPORT",
+      "voice": "Arrival. When you reach a place"
+    }
+  ],
+  "semantic_sha256": "e5b4fe7e697b880f3708f4193b6b36f65dce109b3303b3044cade74823dbe50f",
+  "sentences": [],
+  "source_run": 52290729568,
+  "status": "legacy_generated",
+  "theme": "5 WORDS / AT THE AIRPORT",
+  "video_sha256": "759e0741f5ce17bca1338c23db81cafb4b3249da8957a119bfb68115105f0b00",
+  "words": []
+}

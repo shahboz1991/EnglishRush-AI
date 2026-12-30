@@ -1,0 +1,177 @@
+{
+  "category": "vocab",
+  "content_sha256": null,
+  "day": "2026-12-29",
+  "generated_at": "2026-12-29T04:23:44Z",
+  "id": "legacy-18113744218",
+  "image_sequence": [
+    "photo:8468152",
+    "photo:4429185",
+    "photo:13579612",
+    "photo:5128109",
+    "photo:5238086",
+    "photo:7814796"
+  ],
+  "images": [
+    "photo:13579612",
+    "photo:4429185",
+    "photo:5128109",
+    "photo:5238086",
+    "photo:7814796",
+    "photo:8468152"
+  ],
+  "script": [
+    {
+      "ipa": "koʊm",
+      "main": "Comb",
+      "min": 5.0,
+      "object_photo": 8468152,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "koʊm",
+      "main": "Comb",
+      "min": 2.0,
+      "object_photo": 8468152,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "Comb."
+    },
+    {
+      "ipa": "ˈreɪzər",
+      "main": "Razor",
+      "min": 5.0,
+      "object_photo": 4429185,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈreɪzər",
+      "main": "Razor",
+      "min": 2.0,
+      "object_photo": 4429185,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "Razor."
+    },
+    {
+      "ipa": "ˈtuːθbrʌʃ",
+      "main": "Toothbrush",
+      "min": 5.0,
+      "object_photo": 13579612,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtuːθbrʌʃ",
+      "main": "Toothbrush",
+      "min": 2.0,
+      "object_photo": 13579612,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "Toothbrush."
+    },
+    {
+      "ipa": "ˈtwiːzərz",
+      "main": "Tweezers",
+      "min": 5.0,
+      "object_photo": 5128109,
+      "question": "What are these called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtwiːzərz",
+      "main": "Tweezers",
+      "min": 2.0,
+      "object_photo": 5128109,
+      "question": "What are these called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "Tweezers."
+    },
+    {
+      "ipa": "ˈneɪl faɪl",
+      "main": "Nail file",
+      "min": 5.0,
+      "object_photo": 5238086,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈneɪl faɪl",
+      "main": "Nail file",
+      "min": 2.0,
+      "object_photo": 5238086,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "Nail file."
+    },
+    {
+      "ipa": "soʊp",
+      "main": "Soap",
+      "min": 5.0,
+      "object_photo": 7814796,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "soʊp",
+      "main": "Soap",
+      "min": 2.0,
+      "object_photo": 7814796,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Bathroom essentials",
+      "voice": "Soap."
+    }
+  ],
+  "semantic_sha256": "a07d80a1316950c8671a292ea14eb411cc723b25aaebef475be4a66347878d77",
+  "sentences": [],
+  "source_run": 52448243555,
+  "status": "legacy_generated",
+  "theme": "Bathroom essentials",
+  "video_sha256": "c2a464dfb26bf7b946d30a029f1d43ba8a7a3787111c48c6b1b7b69266bcabfd",
+  "words": [
+    "comb",
+    "nail file",
+    "razor",
+    "soap",
+    "toothbrush",
+    "tweezers"
+  ]
+}
