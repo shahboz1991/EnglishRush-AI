@@ -1,0 +1,265 @@
+{
+  "category": "wordlist",
+  "content_sha256": "7599707e2298bd50635c9b5d5d946772d46b80167b1895aa9238d6f34fc3cdb6",
+  "created_at": "2026-12-30T12:35:13.227038+00:00",
+  "day": "2026-12-30",
+  "id": "dba5d1673e164504b6ec79eb34b0f6f8",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:10965752",
+    "photo:12021477",
+    "photo:4195510",
+    "photo:7214922",
+    "photo:19546183"
+  ],
+  "images": [
+    "photo:10965752",
+    "photo:12021477",
+    "photo:19546183",
+    "photo:4195510",
+    "photo:5514757",
+    "photo:7214922"
+  ],
+  "script": [
+    {
+      "min": 2.0,
+      "reveal": 1,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Whisk.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Kettle",
+          "ˈkɛtəl",
+          10965752
+        ],
+        [
+          "Spoon",
+          "spuːn",
+          12021477
+        ],
+        [
+          "Pineapple",
+          "ˈpaɪnæpəl",
+          4195510
+        ],
+        [
+          "Pears",
+          "pɛrz",
+          7214922
+        ],
+        [
+          "Strawberry",
+          "ˈstrɔbɛri",
+          19546183
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 2,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Kettle.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Kettle",
+          "ˈkɛtəl",
+          10965752
+        ],
+        [
+          "Spoon",
+          "spuːn",
+          12021477
+        ],
+        [
+          "Pineapple",
+          "ˈpaɪnæpəl",
+          4195510
+        ],
+        [
+          "Pears",
+          "pɛrz",
+          7214922
+        ],
+        [
+          "Strawberry",
+          "ˈstrɔbɛri",
+          19546183
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 3,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Spoon.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Kettle",
+          "ˈkɛtəl",
+          10965752
+        ],
+        [
+          "Spoon",
+          "spuːn",
+          12021477
+        ],
+        [
+          "Pineapple",
+          "ˈpaɪnæpəl",
+          4195510
+        ],
+        [
+          "Pears",
+          "pɛrz",
+          7214922
+        ],
+        [
+          "Strawberry",
+          "ˈstrɔbɛri",
+          19546183
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 4,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Pineapple.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Kettle",
+          "ˈkɛtəl",
+          10965752
+        ],
+        [
+          "Spoon",
+          "spuːn",
+          12021477
+        ],
+        [
+          "Pineapple",
+          "ˈpaɪnæpəl",
+          4195510
+        ],
+        [
+          "Pears",
+          "pɛrz",
+          7214922
+        ],
+        [
+          "Strawberry",
+          "ˈstrɔbɛri",
+          19546183
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 5,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Pears.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Kettle",
+          "ˈkɛtəl",
+          10965752
+        ],
+        [
+          "Spoon",
+          "spuːn",
+          12021477
+        ],
+        [
+          "Pineapple",
+          "ˈpaɪnæpəl",
+          4195510
+        ],
+        [
+          "Pears",
+          "pɛrz",
+          7214922
+        ],
+        [
+          "Strawberry",
+          "ˈstrɔbɛri",
+          19546183
+        ]
+      ]
+    },
+    {
+      "min": 2.0,
+      "reveal": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Strawberry.",
+      "wordlist": [
+        [
+          "Whisk",
+          "wɪsk",
+          5514757
+        ],
+        [
+          "Kettle",
+          "ˈkɛtəl",
+          10965752
+        ],
+        [
+          "Spoon",
+          "spuːn",
+          12021477
+        ],
+        [
+          "Pineapple",
+          "ˈpaɪnæpəl",
+          4195510
+        ],
+        [
+          "Pears",
+          "pɛrz",
+          7214922
+        ],
+        [
+          "Strawberry",
+          "ˈstrɔbɛri",
+          19546183
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "df1d3271fcd2d4a09c5e5296bbef53e3ae03f892218e82b48969d677ab3b8343",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Kitchen tools + Fruit",
+  "words": [
+    "kettle",
+    "pears",
+    "pineapple",
+    "spoon",
+    "strawberry",
+    "whisk"
+  ]
+}
