@@ -1,0 +1,48 @@
+{
+  "category": "quiz2",
+  "content_sha256": "de1348b6485a2b2e8ea4e30707f395d3de514746e37fe8ce4615461be9edc9b1",
+  "created_at": "2026-12-30T12:39:56.258675+00:00",
+  "day": "2026-12-30",
+  "id": "629a110c613f48dbbc22f6f91f32253b",
+  "image_sequence": [],
+  "images": [],
+  "script": [
+    {
+      "choices": [
+        "will write",
+        "wrote",
+        "writes"
+      ],
+      "foot": "Choose A, B or C",
+      "main": "Yesterday, Ella ___ a letter.",
+      "min": 7,
+      "tag": "QUICK ENGLISH QUIZ",
+      "timer": true,
+      "voice": "Choose the correct answer. Yesterday, Ella blank a letter."
+    },
+    {
+      "answer": true,
+      "choices": [
+        "will write",
+        "wrote",
+        "writes"
+      ],
+      "foot": "Yesterday describes a finished past action.",
+      "main": "Yesterday, Ella ___ a letter.",
+      "min": 5,
+      "selected": 1,
+      "tag": "THE CORRECT ANSWER",
+      "voice": "The answer is wrote. Yesterday describes a finished past action."
+    }
+  ],
+  "semantic_sha256": "541f4f4d682a74fa28941cfb84a832067e239d74614b54f23cd3c2aafb74f5ed",
+  "sentences": [
+    "yesterday ella ___ a letter",
+    "yesterday ella wrote a letter"
+  ],
+  "status": "reserved",
+  "theme": "QUICK ENGLISH QUIZ",
+  "words": [
+    "wrote"
+  ]
+}
