@@ -1,12 +1,15 @@
 {
   "caption_sha256": "0f226934c3d15635db8774e24f13a750bcee8f53a241ebc22b3c2ed1c47cddc6",
   "category": "naming3",
+  "confirmed": true,
+  "confirmed_at": "2026-12-30T18:19:35.263261+00:00",
   "content_sha256": "54816bbcc64e1ab5059a1eb50a8aab8d35d0bd28f9d029fbf356711878e5a821",
   "day": "2026-12-30",
   "finish_attempt": true,
   "id": "2026-12-30-naming3",
   "instagram_id": "18371273869218769",
   "mirror_sha256": "322fd8b8b4cf03297b21f143213a0d81df904531cac9d3f9fbb6e5a08a4d9ea3",
+  "permalink": "https://www.facebook.com/reel/2068184397201788/",
   "status": "published",
   "upload_attempt": true,
   "video_id": "2068184397201788"
