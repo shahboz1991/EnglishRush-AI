@@ -5,26 +5,24 @@ on:
     branches: [main]
     paths: ['.github/englishrush-publication-request.json']
   schedule:
-    - cron: '10 7 * * *'  # 12:10 Dushanbe - vocab
-    - cron: '10 10 * * *' # 15:10 Dushanbe - grammar
-    - cron: '10 13 * * *' # 18:10 Dushanbe - phrases
-    - cron: '40 14 * * *' # 19:40 Dushanbe - wordlist
-    - cron: '10 16 * * *' # 21:10 Dushanbe - grammar2
-    - cron: '40 18 * * *' # 23:40 Dushanbe - quiz2
-    - cron: '0 21 * * *'  # 02:00 Dushanbe next local day - quiz
-    - cron: '20 7 * * *' # +10 min guarded backup: 12:10 Dushanbe - vocab
-    - cron: '20 10 * * *' # +10 min guarded backup: 15:10 Dushanbe - grammar
-    - cron: '20 13 * * *' # +10 min guarded backup: 18:10 Dushanbe - phrases
-    - cron: '50 14 * * *' # +10 min guarded backup: 19:40 Dushanbe - wordlist
-    - cron: '20 16 * * *' # +10 min guarded backup: 21:10 Dushanbe - grammar2
-    - cron: '50 18 * * *' # +10 min guarded backup: 23:40 Dushanbe - quiz2
-    - cron: '10 21 * * *' # +10 min guarded backup: 02:00 Dushanbe next local day - quiz
+    - cron: '0 12 * * *' # 17:00 Dushanbe - naming1
+    - cron: '0 14 * * *' # 19:00 Dushanbe - action1
+    - cron: '0 16 * * *' # 21:00 Dushanbe - naming2
+    - cron: '0 18 * * *' # 23:00 Dushanbe - naming3
+    - cron: '0 20 * * *' # 01:00 Dushanbe - action2
+    - cron: '0 22 * * *' # 03:00 Dushanbe - vocabulary
+    - cron: '10 12 * * *' # guarded +10 min backup
+    - cron: '10 14 * * *' # guarded +10 min backup
+    - cron: '10 16 * * *' # guarded +10 min backup
+    - cron: '10 18 * * *' # guarded +10 min backup
+    - cron: '10 20 * * *' # guarded +10 min backup
+    - cron: '10 22 * * *' # guarded +10 min backup
   workflow_dispatch:
     inputs:
       category:
         description: Publication category
         type: choice
-        options: [vocab, grammar, phrases, grammar2, quiz2, quiz, wordlist]
+        options: [naming1, action1, naming2, naming3, action2, vocabulary]
         required: true
       day:
         description: 'Local publication date (YYYY-MM-DD; blank = today)'
@@ -65,8 +63,8 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Dushanbe")
           now = dt.datetime.now(dt.timezone.utc)
-          slots = {"10 7 * * *": (7,10,"vocab"), "10 10 * * *": (10,10,"grammar"), "10 13 * * *": (13,10,"phrases"), "40 14 * * *": (14,40,"wordlist"), "10 16 * * *": (16,10,"grammar2"), "40 18 * * *": (18,40,"quiz2"), "0 21 * * *": (21,0,"quiz")}
-          backup_crons = {"20 7 * * *":"10 7 * * *","20 10 * * *":"10 10 * * *","20 13 * * *":"10 13 * * *","50 14 * * *":"40 14 * * *","20 16 * * *":"10 16 * * *","50 18 * * *":"40 18 * * *","10 21 * * *":"0 21 * * *"}
+          slots = {'0 12 * * *': (12, 0, 'naming1'), '0 14 * * *': (14, 0, 'action1'), '0 16 * * *': (16, 0, 'naming2'), '0 18 * * *': (18, 0, 'naming3'), '0 20 * * *': (20, 0, 'action2'), '0 22 * * *': (22, 0, 'vocabulary')}
+          backup_crons = {'10 12 * * *': '0 12 * * *', '10 14 * * *': '0 14 * * *', '10 16 * * *': '0 16 * * *', '10 18 * * *': '0 18 * * *', '10 20 * * *': '0 20 * * *', '10 22 * * *': '0 22 * * *'}
           is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons
           if os.environ["EVENT"] == "schedule":
               hour, minute, category = slots[backup_crons.get(os.environ["CRON"], os.environ["CRON"])]
@@ -77,12 +75,12 @@ jobs:
                   raise SystemExit("Scheduled publication more than three hours late; refusing stale publication")
               day = slot.astimezone(tz).date()
           elif os.environ["EVENT"] == "push":
-              match = re.fullmatch(r"EnglishRush fallback (\d{4}-\d{2}-\d{2}) (vocab|grammar|phrases|grammar2|quiz2|quiz|wordlist)", os.environ["REQUEST_MESSAGE"].strip())
+              match = re.fullmatch(r"EnglishRush fallback (\d{4}-\d{2}-\d{2}) (naming1|action1|naming2|naming3|action2|vocabulary)", os.environ["REQUEST_MESSAGE"].strip())
               if not match:
                   raise SystemExit("Invalid fallback request")
               day = dt.date.fromisoformat(match.group(1))
               category = match.group(2)
-              h, m = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"wordlist":(19,40),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}[category]
+              h, m = {'naming1': (17, 0), 'action1': (19, 0), 'naming2': (21, 0), 'naming3': (23, 0), 'action2': (1, 0), 'vocabulary': (3, 0)}[category]
               slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
               elapsed = now.astimezone(tz)-slot
               if elapsed < dt.timedelta(0) or elapsed > dt.timedelta(hours=3):
@@ -92,6 +90,8 @@ jobs:
               day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
           if category not in [x[2] for x in slots.values()]:
               raise SystemExit("Unknown category")
+          if day<dt.date(2026,12,30) or (day==dt.date(2026,12,30) and category in {"naming1","action2","vocabulary"}):
+              raise SystemExit("New schedule begins at 19:00 on 2026-12-30; refusing historical slot")
           name = f"reel-{day.isoformat()}-{category}"
           print(f"Publication slot: {day} {category}", flush=True)
           print("Publication trigger:", "fallback" if is_backup else "primary", flush=True)
@@ -164,8 +164,6 @@ jobs:
               raise SystemExit("Artifact mismatch")
           from daily_lessons import validate_slot_format
           validate_slot_format(m,os.environ["CATEGORY"])
-          if os.environ["CATEGORY"] in {"grammar", "grammar2"} and len(set(m.get("photo_sources", []))) != 6:
-              raise SystemExit("Former grammar slot now requires six real-photo naming questions")
           if not Path("output/caption.txt").read_text(encoding="utf-8").strip():
               raise SystemExit("Empty caption")
           if not Path("output/reel.mp4").is_file() or not Path("output/reel.mp4").stat().st_size:
@@ -373,7 +371,7 @@ jobs:
           if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push"):
               import datetime as dt, subprocess
               from zoneinfo import ZoneInfo
-              times = {"vocab":(12,10),"grammar":(15,10),"phrases":(18,10),"wordlist":(19,40),"grammar2":(21,10),"quiz2":(23,40),"quiz":(2,0)}
+              times = {'naming1': (17, 0), 'action1': (19, 0), 'naming2': (21, 0), 'naming3': (23, 0), 'action2': (1, 0), 'vocabulary': (3, 0)}
               h,m = times[category]
               slot = dt.datetime.combine(dt.date.fromisoformat(day),dt.time(h,m),tzinfo=ZoneInfo("Asia/Dushanbe"))
               since = (slot.astimezone(dt.timezone.utc)-dt.timedelta(minutes=5)).isoformat(timespec="seconds").replace("+00:00","Z")
@@ -508,4 +506,5 @@ jobs:
       - name: Update permanent daily report
         if: ${{ always() && env.RUN_DAY != '' }}
         run: python -c 'import os,json,history_store as h;print(json.dumps(h.report(os.environ["RUN_DAY"])))' >> "$GITHUB_STEP_SUMMARY"
+
 
