@@ -3,6 +3,7 @@
   "content_sha256": "0e3a7572c83d695346f04d016a66d94e302e367489e95fd842c5fd296f7e95f7",
   "created_at": "2026-12-30T12:35:05.734634+00:00",
   "day": "2026-12-30",
+  "generated_at": "2026-12-30T12:35:38.705349+00:00",
   "id": "5d41913666fe4281b7afdac06bba837f",
   "image_sequence": [
     "photo:13649341",
@@ -162,8 +163,9 @@
   ],
   "semantic_sha256": "db3e827b66e8bdf510cdee84a8fafcb59b1db31245f175ec54698d9943217a07",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Kitchen tools + Fruit",
+  "video_sha256": "4f738920874357d307610f6ce2201dee4088a11b655648fd4d66d2d69ce0d81c",
   "words": [
     "bananas",
     "grater",
