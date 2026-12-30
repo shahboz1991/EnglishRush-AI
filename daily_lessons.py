@@ -1098,7 +1098,7 @@ def open_stock(path):
     filt=(f"fps={FPS},split[fg][bg];[bg]scale={STOCK_W}:{STOCK_H}:force_original_aspect_ratio=increase,"
           f"crop={STOCK_W}:{STOCK_H},gblur=sigma=20[bg2];[fg]scale={STOCK_W}:{STOCK_H}:force_original_aspect_ratio=decrease[fg2];"
           f"[bg2][fg2]overlay=(W-w)/2:(H-h)/2,format=rgb24")
-    return subprocess.Popen(["ffmpeg","-v","error","-threads","2","-stream_loop","-1","-i",str(path),"-an","-filter_complex_threads","1","-filter_complex",filt,"-f","rawvideo","-pix_fmt","rgb24","pipe:1"],stdout=subprocess.PIPE)
+    return subprocess.Popen(["ffmpeg","-v","error","-threads","2","-stream_loop","-1","-i",str(path),"-an","-filter_complex_threads","1","-filter_complex",filt,"-f","rawvideo","-pix_fmt","rgb24","pipe:1"],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
 def read_stock(proc):
     raw=proc.stdout.read(STOCK_W*STOCK_H*3)
     if len(raw)!=STOCK_W*STOCK_H*3: raise RuntimeError("Stock footage ended unexpectedly")
@@ -1133,20 +1133,21 @@ def countdown_pcm():
         beat[i]=round(6800*envelope*math.sin(2*math.pi*1050*t))
     return beat.tobytes()*3
 
-def generate(kind,day,mute=False):
+def generate(kind,day,mute=False,test_only=False):
+    dry_run=mute or test_only
     import history_store as history
     import theme_bank
     record=None
-    used_topics=history.used_topics() if not mute else set()
+    used_topics=history.used_topics() if not dry_run else set()
     commons_down=False
-    used_signatures=history.used_content_signatures() if not mute else set()
+    used_signatures=history.used_content_signatures() if not dry_run else set()
     checked=set()
     found=False
     fresh_limit=len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else len(ACTION_GROUPS)*ACTION_ROUNDS if kind=="quiz" else 1000
-    action_history=history.action_records() if kind=="quiz" and not mute else []
+    action_history=history.action_records() if kind=="quiz" and not dry_run else []
     for reuse in (False,True):
         if reuse:
-            if mute: break
+            if dry_run: break
             # Fresh phase has checked every photo topic (or the bounded quiz
             # candidate bank). Re-read history in case another runner won.
             used_topics=history.used_topics()
@@ -1162,10 +1163,10 @@ def generate(kind,day,mute=False):
             if not reuse: checked.add(key)
             # No repeated themes during first pass. A second pass may reuse
             # topics only, never word/image/sentence/video fingerprints.
-            if not mute and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
+            if not dry_run and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
             signature=content_signature(scenes)[1]
-            if not mute and signature in used_signatures: continue
-            if kind=="quiz" and not mute:
+            if not dry_run and signature in used_signatures: continue
+            if kind=="quiz" and not dry_run:
                 candidate=dict(history.describe(scenes),content_sha256=signature,topic_reuse=reuse)
                 if any(history.matching(candidate,r) for r in action_history): continue
             if commons_down and "query:" in json.dumps(scenes): continue
@@ -1177,7 +1178,7 @@ def generate(kind,day,mute=False):
                     for asset in details: photo_asset(asset["id"])
                 except (OSError,ValueError) as exc:
                     raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
-                if not mute:
+                if not dry_run:
                     record=history.reserve(day,kind,scenes,signature,assets=details,
                                            topic_reuse=reuse,exhausted_topics=checked if reuse else None)
                 found=True
@@ -1220,6 +1221,12 @@ def generate(kind,day,mute=False):
                 count=max(1,speech_frames)
                 pcm=pcm.ljust(count*(SR//FPS)*2,b"\0")
                 if not scene.get("answer"):
+                    if "action" in scene:
+                        # Brief visual lead-in gives the viewer time to see the action.
+                        # Countdown still begins immediately after the spoken question.
+                        lead=max(0,2*FPS-count)
+                        pcm=bytes(lead*(SR//FPS)*2)+pcm
+                        count+=lead
                     scene["intro"]=count/FPS
                     scene["intro_frames"]=count
                     pcm+=countdown_pcm() if not mute else bytes(SR*2*3)
@@ -1234,6 +1241,8 @@ def generate(kind,day,mute=False):
                 count=math.ceil(duration*FPS)
                 scene["duration"]=count/FPS
             audio.append(pcm.ljust(count*(SR//FPS)*2,b"\0"));frames.append(count)
+        if kind=="quiz" and sum(frames)<40*FPS:
+            raise ValueError("Action lesson shorter than 40 seconds")
         if sum(frames) > 59.5*FPS:
             raise ValueError("Lesson exceeds the 60-second maximum; shorten the script.")
         with wave.open(str(tmp/"audio.wav"),"wb") as f:
@@ -1277,9 +1286,9 @@ def generate(kind,day,mute=False):
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"lesson_format":"action-v2" if kind=="quiz" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"lesson_format":"action-v2" if kind=="quiz" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
+    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true");ap.add_argument("--dry-run",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
     if a.preview:
         OUT.mkdir(exist_ok=True)
@@ -1290,7 +1299,7 @@ if __name__=="__main__":
         import history_store as history
         for retry in range(5):
             try:
-                generate(a.category,day,a.mute_test)
+                generate(a.category,day,a.mute_test,a.dry_run)
                 break
             except history.Duplicate:
                 if retry==4: raise
