@@ -3,6 +3,7 @@
   "content_sha256": "7bc57fa2d18d40075a0f15bf0d0510d9a92100971c7b46352c9d89dae090fc32",
   "created_at": "2026-12-30T12:35:51.526601+00:00",
   "day": "2026-12-30",
+  "generated_at": "2026-12-30T12:36:13.654746+00:00",
   "id": "301f1461ba8344eaaa7c96806b95858c",
   "image_sequence": [
     "photo:5514757",
@@ -162,8 +163,9 @@
   ],
   "semantic_sha256": "48859f26a6d0a05fcae2d32dcdc2bbdc2ee1d577e8fe4663bc505e873afc55a7",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Kitchen tools + Fruit",
+  "video_sha256": "79a47e397d6f0b351f5bd5c1d1debae28fb77709e94d28b73fdf22e6b2f230c7",
   "words": [
     "apple",
     "avocado",
