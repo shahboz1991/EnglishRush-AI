@@ -3,6 +3,7 @@
   "content_sha256": "1101fbaac67b1bf2101941d20164aa3217e6fc31c6705fdb00ea8ef5e8cef64e",
   "created_at": "2026-12-30T13:53:02.739019+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-30T13:53:44.830327+00:00",
   "id": "e137d2d5c5464f63a189096f0200a6c0",
   "image_sequence": [
     "photo:755991",
@@ -865,10 +866,11 @@
   ],
   "semantic_sha256": "1bfd0ace82f48fbfa98637a4690fb000d85330fa2ac71202165696878bdabfc4",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "School supplies + Technology",
   "topic_key": "topic:school supplies+technology",
   "topic_reuse": false,
+  "video_sha256": "3459703acf20fb9ee45f20078ef54ce946b66e0abe61518f83e959ebe0a9da40",
   "words": [
     "computer mouse",
     "eraser",
