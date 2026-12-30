@@ -491,6 +491,36 @@ jobs:
           path: output/publication.json
           if-no-files-found: warn
           retention-days: 30
+      - name: Package confirmed Instagram Reel for Facebook
+        if: ${{ always() && vars.ENABLE_FACEBOOK_PUBLISH == 'true' && env.SKIP_SLOT != '1' }}
+        continue-on-error: true
+        run: |
+          python - <<'PY2'
+          import hashlib, json, os, shutil, re
+          from pathlib import Path
+          out=Path("output")
+          if not (out/"publication.json").is_file(): raise SystemExit(0)
+          r=json.loads((out/"publication.json").read_text())
+          if r.get("status")!="published" or not re.fullmatch(r"[0-9]+",str(r.get("id",""))): raise SystemExit(0)
+          if r["day"]!=os.environ["RUN_DAY"] or r["category"]!=os.environ["CATEGORY"]: raise SystemExit("Mirror slot mismatch")
+          m=json.loads((out/"manifest.json").read_text())
+          if r.get("content_sha256")!=m.get("content_sha256"): raise SystemExit("Mirror content mismatch")
+          if r.get("video_sha256")!=hashlib.sha256((out/"original.mp4").read_bytes()).hexdigest(): raise SystemExit("Mirror original mismatch")
+          p=Path("facebook-mirror");p.mkdir(exist_ok=True)
+          for n in ("reel.mp4","caption.txt"): shutil.copyfile(out/n,p/n)
+          record={"status":"published","day":r["day"],"category":r["category"],"instagram_id":str(r["id"]),"content_sha256":r["content_sha256"],"mirror_sha256":hashlib.sha256((p/"reel.mp4").read_bytes()).hexdigest(),"caption_sha256":hashlib.sha256((p/"caption.txt").read_bytes()).hexdigest()}
+          (p/"mirror.json").write_text(json.dumps(record))
+          with open(os.environ["GITHUB_ENV"],"a") as f: f.write("FACEBOOK_MIRROR_READY=1\n")
+          PY2
+      - name: Save Facebook mirror payload
+        if: ${{ always() && env.FACEBOOK_MIRROR_READY == '1' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-mirror-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
+          path: facebook-mirror/
+          if-no-files-found: error
+          retention-days: 7
       - name: Save sanitized Meta diagnostics
         if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
         uses: actions/upload-artifact@v4
@@ -506,5 +536,6 @@ jobs:
       - name: Update permanent daily report
         if: ${{ always() && env.RUN_DAY != '' }}
         run: python -c 'import os,json,history_store as h;print(json.dumps(h.report(os.environ["RUN_DAY"])))' >> "$GITHUB_STEP_SUMMARY"
+
 
 
