@@ -1,0 +1,175 @@
+{
+  "category": "grammar2",
+  "content_sha256": "0e3a7572c83d695346f04d016a66d94e302e367489e95fd842c5fd296f7e95f7",
+  "created_at": "2026-12-30T12:35:05.734634+00:00",
+  "day": "2026-12-30",
+  "id": "5d41913666fe4281b7afdac06bba837f",
+  "image_sequence": [
+    "photo:13649341",
+    "photo:6287524",
+    "photo:10965752",
+    "photo:30638162",
+    "photo:7214922",
+    "photo:19546183"
+  ],
+  "images": [
+    "photo:10965752",
+    "photo:13649341",
+    "photo:19546183",
+    "photo:30638162",
+    "photo:6287524",
+    "photo:7214922"
+  ],
+  "script": [
+    {
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 5.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 2.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Rolling pin."
+    },
+    {
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 5.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡreɪtər",
+      "main": "Grater",
+      "min": 2.0,
+      "object_photo": 6287524,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Grater."
+    },
+    {
+      "ipa": "ˈkɛtəl",
+      "main": "Kettle",
+      "min": 5.0,
+      "object_photo": 10965752,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɛtəl",
+      "main": "Kettle",
+      "min": 2.0,
+      "object_photo": 10965752,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Kettle."
+    },
+    {
+      "ipa": "bəˈnænəz",
+      "main": "Bananas",
+      "min": 5.0,
+      "object_photo": 30638162,
+      "question": "What are these called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "bəˈnænəz",
+      "main": "Bananas",
+      "min": 2.0,
+      "object_photo": 30638162,
+      "question": "What are these called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Bananas."
+    },
+    {
+      "ipa": "pɛrz",
+      "main": "Pears",
+      "min": 5.0,
+      "object_photo": 7214922,
+      "question": "What are these called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "pɛrz",
+      "main": "Pears",
+      "min": 2.0,
+      "object_photo": 7214922,
+      "question": "What are these called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Pears."
+    },
+    {
+      "ipa": "ˈstrɔbɛri",
+      "main": "Strawberry",
+      "min": 5.0,
+      "object_photo": 19546183,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈstrɔbɛri",
+      "main": "Strawberry",
+      "min": 2.0,
+      "object_photo": 19546183,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Strawberry."
+    }
+  ],
+  "semantic_sha256": "db3e827b66e8bdf510cdee84a8fafcb59b1db31245f175ec54698d9943217a07",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Kitchen tools + Fruit",
+  "words": [
+    "bananas",
+    "grater",
+    "kettle",
+    "pears",
+    "rolling pin",
+    "strawberry"
+  ]
+}
