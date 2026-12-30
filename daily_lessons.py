@@ -476,15 +476,124 @@ def wordlist_lesson(i):
     return [{"wordlist":items,"theme":theme,"reveal":j+1,"voice":word+".","min":2.0}
             for j,(word,ipa,pid) in enumerate(items)]
 
+# v2: allocate a different lesson to every slot, without wrapping a finite bank.
+# Mixed sets deliberately cannot match the old single-topic lessons.
+UNIQUE_START=dt.date(2026,12,30)
+PHOTO_SLOTS=("vocab","grammar","phrases","wordlist","grammar2")
+def unique_pair_sets(topics, ordinal, stride):
+    from itertools import combinations
+    groups=list(combinations(range(len(topics)),2))
+    picks=list(combinations(range(6),3))
+    total=len(groups)*len(picks)**2
+    if not 0 <= ordinal < total:
+        raise ValueError("Unique lesson bank exhausted; add fresh content instead of recycling")
+    if math.gcd(stride,total)!=1:
+        raise ValueError("Invalid uniqueness stride")
+    rank=(ordinal*stride+17)%total
+    a,b=groups[rank//(len(picks)**2)]
+    left=picks[(rank//len(picks))%len(picks)]
+    right=picks[rank%len(picks)]
+    return [(a,k) for k in left]+[(b,k) for k in right]
+
+def unique_photo_lesson(kind, batch):
+    ordinal=batch*len(PHOTO_SLOTS)+PHOTO_SLOTS.index(kind)
+    selectors=unique_pair_sets(OBJECT_TOPICS,ordinal,137)
+    items=[OBJECT_TOPICS[a][1][k] for a,k in selectors]
+    theme=" + ".join(OBJECT_TOPICS[a][0] for a in dict.fromkeys(a for a,k in selectors))
+    if kind=="wordlist":
+        return [{"wordlist":items,"theme":theme,"reveal":j+1,"voice":word+".","min":2.0}
+                for j,(word,ipa,pid) in enumerate(items)]
+    scenes=[]
+    plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears"}
+    for number,(word,ipa,pid) in enumerate(items,1):
+        question="What are these called?" if word in plurals else "What is this called?"
+        common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":number,"rounds":6}
+        scenes.append(dict(common,voice=question,min=5.0))
+        scenes.append(dict(common,answer=True,voice=word+".",min=2.0))
+    return scenes
+
+def unique_action_lesson(batch):
+    selectors=unique_pair_sets(ACTION_TOPICS,batch,137)
+    scenes=[]
+    for n,(a,k) in enumerate(selectors,1):
+        theme,items=ACTION_TOPICS[a]
+        verb,obj,ipa,tool,subject,motion=items[k]
+        common={"action":motion,"theme":"Everyday actions","tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":n,"rounds":6,"stock_id":STOCK_IDS[theme][k]}
+        scenes.append(dict(common,voice="What am I doing?",min=5.5))
+        scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
+    return scenes
+
+QUIZ_NAMES=("Maya","Leo","Sofia","Daniel","Emma","Noah","Grace","Lucas","Nina","Adam","Lily","Sam","Zoe","Hugo","Ella","Ben","Amir","Anna","Alex","Sara")
+QUIZ_ACTIONS=[
+    ("read","reads","read","reading","a book"),("make","makes","made","making","breakfast"),
+    ("take","takes","took","taking","a photo"),("write","writes","wrote","writing","a letter"),
+    ("buy","buys","bought","buying","a ticket"),("drink","drinks","drank","drinking","some water"),
+    ("eat","eats","ate","eating","an apple"),("drive","drives","drove","driving","a car"),
+    ("wash","washes","washed","washing","the dishes"),("clean","cleans","cleaned","cleaning","the kitchen"),
+    ("play","plays","played","playing","the guitar"),("send","sends","sent","sending","an email"),
+    ("draw","draws","drew","drawing","a picture"),("cook","cooks","cooked","cooking","dinner"),
+    ("open","opens","opened","opening","the window"),("close","closes","closed","closing","the door"),
+    ("water","waters","watered","watering","the plants"),("carry","carries","carried","carrying","a backpack"),
+    ("ride","rides","rode","riding","a bicycle"),("pack","packs","packed","packing","a suitcase"),
+    ("learn","learns","learned","learning","a new word"),("fix","fixes","fixed","fixing","a chair"),
+    ("watch","watches","watched","watching","a film"),("visit","visits","visited","visiting","a museum"),
+]
+def unique_quiz(batch):
+    total=len(QUIZ_NAMES)*len(QUIZ_ACTIONS)*4
+    if not 0<=batch<total:
+        raise ValueError("Unique grammar bank exhausted; add fresh questions")
+    rank=(batch*137+23)%total
+    mode=rank%4
+    name=QUIZ_NAMES[(rank//4)%len(QUIZ_NAMES)]
+    base,third,past,ing,obj=QUIZ_ACTIONS[rank//(4*len(QUIZ_NAMES))]
+    if mode==0:
+        q=f"Every morning, {name} ___ {obj}."
+        correct=third; alternatives=[base,ing]
+        why="Use the simple present with a singular subject."
+    elif mode==1:
+        q=f"Yesterday, {name} ___ {obj}."
+        correct=past; alternatives=[third,"will "+base]
+        why="Yesterday describes a finished past action."
+    elif mode==2:
+        q=f"Look! {name} ___ {obj} right now."
+        correct="is "+ing; alternatives=[third,"will "+base]
+        why="Right now uses the present continuous."
+    else:
+        q=f"Tomorrow, {name} will ___ {obj}."
+        correct=base; alternatives=[third,ing]
+        why="Use the base verb after will."
+    choices=[correct]+alternatives
+    offset=batch%3
+    choices=choices[offset:]+choices[:offset]
+    idx=choices.index(correct)
+    return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
+
 def lesson(kind,day):
-    i=(day-START).days
-    if i<0: raise ValueError("Date before launch")
-    if kind=="wordlist": return wordlist_lesson(i)
-    if kind in {"vocab","phrases","grammar","grammar2"}: return object_lesson(kind,i)
-    if kind=="quiz2": i+=2
-    if kind in {"quiz","quiz2"} and i%2==1: return action_lesson(i)
-    q,choices,idx,why=QUIZ[(i//2)%len(QUIZ)]
-    return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+choices[idx]+". "+why,"min":5,"answer":True}]
+    # A 02:00 quiz belongs to the preceding morning batch.
+    batch=(day-UNIQUE_START).days-(kind=="quiz")
+    if batch<0:
+        raise ValueError("Old publication date; refusing to regenerate a historical lesson")
+    if kind in PHOTO_SLOTS:
+        return unique_photo_lesson(kind,batch)
+    if kind in {"quiz","quiz2"}:
+        # One real-action and one grammar quiz in each batch, alternating slots.
+        return unique_action_lesson(batch) if (batch%2==0)==(kind=="quiz") else unique_quiz(batch)
+    raise ValueError("Unknown lesson format")
+
+def content_signature(scenes):
+    import hashlib, unicodedata
+    def norm(s):
+        return " ".join(unicodedata.normalize("NFKC",s).casefold().split())
+    if "wordlist" in scenes[0]:
+        items=["word:"+norm(word) for word,_,_ in scenes[0]["wordlist"]]
+    elif "object_photo" in scenes[0]:
+        items=["word:"+norm(s["main"]) for s in scenes if s.get("answer")]
+    elif "action" in scenes[0]:
+        items=["action:"+norm(s["verb"]+" "+s["object"]) for s in scenes if s.get("answer")]
+    else:
+        items=["quiz:"+norm(scenes[0]["main"])]
+    key=json.dumps(sorted(items),ensure_ascii=False,separators=(",",":"))
+    return key,hashlib.sha256(key.encode()).hexdigest()
 def font(size,bold=True): return ImageFont.truetype(FONT if bold else REG,size)
 def wrapped(draw,text,size,width,bold=True):
     while size>28:
@@ -964,7 +1073,10 @@ def generate(kind,day,mute=False):
     elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
     (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels.\n" if "object_photo" in scenes[0] or kind=="wordlist" else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
-    (OUT/"manifest.json").write_text(json.dumps({"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":([f"https://www.pexels.com/photo/{pid}/" for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    import hashlib
+    content_key, content_sha = content_signature(scenes)
+    video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":2,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":([f"https://www.pexels.com/photo/{pid}/" for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
