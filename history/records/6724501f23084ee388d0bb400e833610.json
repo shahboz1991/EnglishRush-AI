@@ -3,6 +3,7 @@
   "content_sha256": "35a1d88002130ab24f84c8dbe78829bedd68b17624bf8140e837bbf0f01a525e",
   "created_at": "2026-12-30T12:35:36.673577+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-30T12:36:20.368935+00:00",
   "id": "6724501f23084ee388d0bb400e833610",
   "image_sequence": [
     "stock:7301070",
@@ -205,8 +206,9 @@
     "i am tying my shoes",
     "i am washing my face"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Everyday actions",
+  "video_sha256": "048f199db441faa813c232eed6e4f27ada519369e7a0d2ca8ed51e5844bb4385",
   "words": [
     "combing my hair",
     "cutting the paper",
