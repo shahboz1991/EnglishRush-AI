@@ -2,7 +2,7 @@ name: EnglishRush - Action lesson dry run
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/action-smoke.yml']
+    paths: ['.github/workflows/action-smoke.yml', 'daily_lessons.py']
   workflow_dispatch:
 permissions:
   contents: read

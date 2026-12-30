@@ -782,9 +782,9 @@ def picture_frame(scene,n,total,progress):
     return im
 
 def action_frame(scene,n,total,progress):
-    im=Image.new("RGB",(W,H),"#d8f1ff");d=ImageDraw.Draw(im)
+    im=Image.new("RGB",(W,H),"#f8ebcf");d=ImageDraw.Draw(im)
     for x,y,r in [(70,220,170),(1020,520,195),(50,1280,165),(970,1530,210),(530,1880,170)]:
-        d.ellipse((x-r,y-r,x+r,y+r),fill="#c6e9fa")
+        d.ellipse((x-r,y-r,x+r,y+r),fill="#f0dfbd")
     draw_us_flag(d,180)
     center(d,"What am I doing?",256,74,NAVY,940)
     center(d,scene["theme"],357,36,NAVY,900)
