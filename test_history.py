@@ -41,6 +41,47 @@ class HistoryTests(unittest.TestCase):
             day=dt.date(2026,12,30)+dt.timedelta(days=i)
             keys=[d.content_signature(d.lesson(k,day+dt.timedelta(days=k=="quiz")))[1] for k in ("vocab","grammar","phrases","wordlist","grammar2","quiz2","quiz")]
             self.assertEqual(len(set(keys)),7)
+    def test_fixed_action_and_grammar_slots(self):
+        for i in range(24):
+            day=dt.date(2026,12,30)+dt.timedelta(days=i)
+            action=d.lesson("quiz",day+dt.timedelta(days=1))
+            grammar=d.lesson("quiz2",day)
+            self.assertTrue(all("action" in x for x in action))
+            self.assertNotIn("action",grammar[0])
+            answers=[x for x in action if x.get("answer")]
+            self.assertEqual(len(answers),6)
+            self.assertEqual(len({x["verb"] for x in answers}),6)
+            self.assertEqual(len({x["stock_id"] for x in answers}),6)
+            self.assertTrue(all(x["stock_id"] in d.STOCK_FILES for x in answers))
+    def test_action_candidate_topics_and_duplicate_guard(self):
+        topics=set()
+        for attempt in range(len(d.ACTION_GROUPS)*5):
+            scenes=d.unique_action_lesson(0,attempt)
+            if scenes: topics.add(h.topic_key(h.describe(scenes)))
+        self.assertEqual(topics,h.fresh_topic_keys("quiz"))
+        scenes=d.unique_action_lesson(0)
+        first=self.reserve(scenes,"2026-12-31","quiz")
+        h.finish(first,"a"*64)
+        # Changing the clip sequence or voice never creates a new lesson.
+        reordered=[dict(x,voice="different") for x in reversed(scenes)]
+        self.assertEqual(h.describe(scenes)["semantic_sha256"],h.describe(reordered)["semantic_sha256"])
+        with self.assertRaises(h.Duplicate):
+            self.reserve(reordered,"2027-01-01","quiz")
+        self.assertEqual(h.matching({"images":["stock:1"],"words":["read books","wash dishes","cut paper","run outside","play soccer","drink water"]},
+                                    {"images":["stock:2"],"words":["read magazines","wash clothes","cut carrots","run indoors","play tennis","drink tea"]}),"action word set")
+    def test_action_format_manifest(self):
+        valid={"lesson_format":"action-v2","stock_sources":[str(i) for i in range(6)]}
+        d.validate_slot_format(valid,"quiz")
+        with self.assertRaises(ValueError): d.validate_slot_format({"lesson_format":"grammar-quiz"},"quiz")
+        with self.assertRaises(ValueError): d.validate_slot_format({"lesson_format":"action-v2","stock_sources":["a"]*6},"quiz")
+        with self.assertRaises(ValueError): d.validate_slot_format(valid,"quiz2")
+        d.validate_slot_format({"lesson_format":"grammar-quiz"},"quiz2")
+    def test_action_layout_and_countdown(self):
+        scenes=d.unique_action_lesson(0)
+        q=dict(scenes[0],intro=1.5,duration=4.5)
+        self.assertEqual(d.action_frame(q,0,12,.5).size,(1080,1920))
+        self.assertEqual(d.action_frame(scenes[1],1,12,.5).size,(1080,1920))
+        self.assertEqual(len(d.countdown_pcm()),3*d.SR*2)
     def test_two_independent_runners(self):
         base=Path(self.tmp.name); clones=[]
         for n in range(2):
@@ -125,5 +166,6 @@ except h.Duplicate: print("duplicate")
         self.assertEqual(h.matching(a,b),"sentence")
 
 if __name__=="__main__":unittest.main()
+
 
 

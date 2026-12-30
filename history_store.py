@@ -51,12 +51,17 @@ def fresh_topic_keys(category):
     if category in lessons.PHOTO_SLOTS:
         from theme_bank import catalog
         return {topic_key({"theme":title}) for title,_ in catalog(lessons.OBJECT_TOPICS)}
-    if category in {"quiz","quiz2"}:
+    if category=="quiz":
+        return {topic_key({"theme":lessons.action_theme(group)}) for group in lessons.ACTION_GROUPS}
+    if category=="quiz2":
         return {"quiz:"+norm(row[4]) for row in lessons.QUIZ_ACTIONS}
     raise Unsafe("Unknown lesson format")
 
 def used_topics():
     return transaction(lambda p,rs:{k for r in rs.values() if (k:=topic_key(r))})
+
+def action_records():
+    return transaction(lambda p,rs:[r for r in rs.values() if any(x.startswith("stock:") for x in r.get("images",[]))])
 
 def used_content_signatures():
     return transaction(lambda p,rs:{r["content_sha256"] for r in rs.values() if r.get("content_sha256")})
@@ -72,7 +77,7 @@ def describe(scenes):
     elif "action" in scenes[0]:
         for s in scenes:
             if s.get("answer"):
-                words.append(s["verb"]+" "+s["object"]); sentences.append(s["voice"]); images.append(f"stock:{s['stock_id']}")
+                words.append(s["verb"]+" "+s["object"]); sentences.append("I am "+s["verb"]+" "+s["object"]+"." if s.get("action_format")==2 else s["voice"]); images.append(f"stock:{s['stock_id']}")
     else:
         for s in scenes:
             if s.get("answer"):
@@ -89,6 +94,12 @@ def describe(scenes):
     return dict(semantic, semantic_sha256=digest(semantic), theme=scenes[0].get("theme",scenes[0].get("tag","English practice")),
                 script=scenes, image_sequence=image_sequence, topic_key=topic_key({"script":scenes,"theme":scenes[0].get("theme")}))
 
+def action_words(r):
+    if not any(x.startswith("stock:") for x in r.get("images",[])): return []
+    script=r.get("script",[])
+    verbs=[s.get("verb","") for s in script if s.get("answer") and s.get("action")]
+    return canon(verbs or [w.split()[0] for w in r.get("words",[]) if w.split()])
+
 def matching(a,b):
     at,bt=topic_key(a),topic_key(b)
     if at and at==bt and not (a.get("topic_reuse") or b.get("topic_reuse")): return "topic"
@@ -101,6 +112,8 @@ def matching(a,b):
         # A singleton grammar answer is not a vocabulary set.
         if len(a.get(key,[])) >= (2 if key=="words" else 1) and a[key]==b.get(key): return key
     if set(a.get("sentences",[])) & set(b.get("sentences",[])): return "sentence"
+    av,bv=action_words(a),action_words(b)
+    if len(av)==6 and av==bv: return "action word set"
     return None
 
 def git(*args, cwd=None):
@@ -237,5 +250,6 @@ def report(day):
 
 def log_error(day,category,reason):
     transaction(lambda p,rs:event(p,"error",day,category,reason))
+
 
 

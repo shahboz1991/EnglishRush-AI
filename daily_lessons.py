@@ -513,14 +513,80 @@ def unique_photo_lesson(kind, batch, attempt=0, reuse=False):
         scenes.append(dict(common,answer=True,voice=word+".",min=2.0))
     return scenes
 
-def unique_action_lesson(batch):
-    selectors=unique_pair_sets(ACTION_TOPICS,batch,137)
+# Curated alternate descriptions for the existing real footage. Each entry
+# corresponds to the same clip as ACTION_TOPICS; no invented clip identifiers.
+ACTION_ALTERNATIVES = (
+    (
+        (("cleaning","the floor","ˈkliːnɪŋ"),("sweeping","up the dirt","ˈswiːpɪŋ")),
+        (("scrubbing","the dishes","ˈskrʌbɪŋ"),("cleaning","a dish","ˈkliːnɪŋ")),
+        (("tidying","the bed","ˈtaɪdiɪŋ"),("straightening","the bedding","ˈstreɪtənɪŋ")),
+        (("wiping","the window","ˈwaɪpɪŋ"),("washing","the glass","ˈwɑʃɪŋ")),
+        (("folding","a piece of clothing","ˈfoʊldɪŋ"),("tidying","my clothes","ˈtaɪdiɪŋ")),
+        (("vacuuming","at home","ˈvækjuəmɪŋ"),("cleaning","with a vacuum","ˈkliːnɪŋ")),
+    ),(
+        (("chopping","a carrot","ˈtʃɑpɪŋ"),("slicing","a carrot","ˈslaɪsɪŋ")),
+        (("mixing","the soup","ˈmɪksɪŋ"),("stirring","with a spoon","ˈstɜrɪŋ")),
+        (("pouring","tea into a cup","ˈpɔrɪŋ"),("filling","a cup with tea","ˈfɪlɪŋ")),
+        (("squeezing","lemon juice","ˈskwiːzɪŋ"),("pressing","a lemon","ˈprɛsɪŋ")),
+        (("breaking","an egg","ˈbreɪkɪŋ"),("opening","an eggshell","ˈoʊpənɪŋ")),
+        (("seasoning","the food","ˈsiːzənɪŋ"),("sprinkling","some salt","ˈsprɪŋklɪŋ")),
+    ),(
+        (("writing","notes","ˈraɪtɪŋ"),("taking","notes","ˈteɪkɪŋ")),
+        (("reading","at school","ˈriːdɪŋ"),("looking","at a book","ˈlʊkɪŋ")),
+        (("cutting","with scissors","ˈkʌtɪŋ"),("trimming","a piece of paper","ˈtrɪmɪŋ")),
+        (("painting","with a brush","ˈpeɪntɪŋ"),("making","a painting","ˈmeɪkɪŋ")),
+        (("using","a ruler","ˈjuːzɪŋ"),("measuring","with a ruler","ˈmɛʒərɪŋ")),
+        (("marking","a word","ˈmɑrkɪŋ"),("highlighting","some text","ˈhaɪˌlaɪtɪŋ")),
+    ),(
+        (("cleaning","my teeth","ˈkliːnɪŋ"),("brushing","with a toothbrush","ˈbrʌʃɪŋ")),
+        (("styling","my hair","ˈstaɪlɪŋ"),("combing","in the morning","ˈkoʊmɪŋ")),
+        (("drinking","a glass of milk","ˈdrɪŋkɪŋ"),("sipping","some milk","ˈsɪpɪŋ")),
+        (("cleaning","my face","ˈkliːnɪŋ"),("washing","up","ˈwɑʃɪŋ")),
+        (("tying","my shoelaces","ˈtaɪɪŋ"),("fastening","my shoes","ˈfæsənɪŋ")),
+        (("having","breakfast","ˈhævɪŋ"),("eating","in the morning","ˈiːtɪŋ")),
+    ),(
+        (("training","with weights","ˈtreɪnɪŋ"),("exercising","with weights","ˈɛksərsaɪzɪŋ")),
+        (("jogging","on the track","ˈdʒɑɡɪŋ"),("running","outdoors","ˈrʌnɪŋ")),
+        (("riding","a bike","ˈraɪdɪŋ"),("pedaling","a bicycle","ˈpɛdəlɪŋ")),
+        (("stretching","my muscles","ˈstrɛtʃɪŋ"),("warming","up","ˈwɔrmɪŋ")),
+        (("tossing","a ball","ˈtɔsɪŋ"),("throwing","with my hand","ˈθroʊɪŋ")),
+        (("playing","soccer","ˈpleɪɪŋ"),("kicking","the ball","ˈkɪkɪŋ")),
+    ),(
+        (("watering","the plants","ˈwɔtərɪŋ"),("pouring","water on flowers","ˈpɔrɪŋ")),
+        (("planting","in a pot","ˈplæntɪŋ"),("growing","a flower","ˈɡroʊɪŋ")),
+        (("cleaning","the patio","ˈkliːnɪŋ"),("sweeping","outside","ˈswiːpɪŋ")),
+        (("collecting","strawberries","kəˈlɛktɪŋ"),("harvesting","strawberries","ˈhɑrvəstɪŋ")),
+        (("pruning","a bush","ˈpruːnɪŋ"),("cutting","back a bush","ˈkʌtɪŋ")),
+        (("moving","a plant","ˈmuːvɪŋ"),("carrying","a potted plant","ˈkæriɪŋ")),
+    ),
+)
+from itertools import combinations
+ACTION_GROUPS = [(i,) for i in range(len(ACTION_TOPICS))] + list(combinations(range(len(ACTION_TOPICS)),2))
+ACTION_ROUNDS = 160
+def action_theme(group):
+    return " + ".join(ACTION_TOPICS[i][0] for i in group)
+
+def unique_action_lesson(batch, attempt=0):
+    import random
+    # Scan every topic in each round, putting single topics first. Date seeds
+    # the variation, but only permanent history decides whether it is unique.
+    singles=len(ACTION_TOPICS)
+    index=attempt%len(ACTION_GROUPS)
+    group=ACTION_GROUPS[(index+batch)%singles] if index<singles else ACTION_GROUPS[singles+(index-singles+batch)%(len(ACTION_GROUPS)-singles)]
+    rng=random.Random(f"englishrush-action-v2:{batch}:{attempt}")
+    selectors=[(a,k) for a in group for k in (range(6) if len(group)==1 else sorted(rng.sample(range(6),3)))]
+    theme=action_theme(group)
     scenes=[]
-    lesson_theme=" + ".join(ACTION_TOPICS[a][0] for a in dict.fromkeys(a for a,k in selectors))
+    used=set()
     for n,(a,k) in enumerate(selectors,1):
-        theme,items=ACTION_TOPICS[a]
+        source,items=ACTION_TOPICS[a]
         verb,obj,ipa,tool,subject,motion=items[k]
-        common={"action":motion,"theme":lesson_theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":n,"rounds":6,"stock_id":STOCK_IDS[theme][k]}
+        variants=[(verb,obj,ipa),*ACTION_ALTERNATIVES[a][k]]
+        rng.shuffle(variants)
+        available=[v for v in variants if v[0] not in used]
+        if not available: return None
+        verb,obj,ipa=available[0];used.add(verb)
+        common={"action":motion,"action_format":2,"theme":theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":n,"rounds":6,"stock_id":STOCK_IDS[source][k]}
         scenes.append(dict(common,voice="What am I doing?",min=5.5))
         scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
     return scenes
@@ -603,15 +669,22 @@ def lesson(kind,day,attempt=0,reuse=False):
         raise ValueError("Old publication date; refusing to regenerate a historical lesson")
     if kind in PHOTO_SLOTS:
         return unique_photo_lesson(kind,batch,attempt,reuse)
-    if reuse and kind in {"quiz","quiz2"}:
-        # Revisit a quiz topic with a different grammatical context; the
-        # permanent question/answer fingerprint still must be unused.
-        return unique_quiz((batch*2+attempt+(kind=="quiz"))%(len(QUIZ_NAMES)*len(QUIZ_ACTIONS)*4),reuse=True)
-    batch += attempt*2
-    if kind in {"quiz","quiz2"}:
-        # One real-action and one grammar quiz in each batch, alternating slots.
-        return unique_action_lesson(batch) if attempt < 80 and (batch%2==0)==(kind=="quiz") else unique_quiz(batch + (1 if kind=="quiz" else 0))
+    if kind=="quiz":
+        # Fixed 02:00 slot: action lessons only. Never substitute a grammar quiz.
+        return unique_action_lesson(batch,attempt)
+    if kind=="quiz2":
+        # Fixed 23:40 slot: keep the original grammar quiz format.
+        if reuse:
+            return unique_quiz((batch*2+attempt)%(len(QUIZ_NAMES)*len(QUIZ_ACTIONS)*4),reuse=True)
+        return unique_quiz(batch+attempt*2)
     raise ValueError("Unknown lesson format")
+
+def validate_slot_format(manifest,category):
+    expected={"quiz":"action-v2","quiz2":"grammar-quiz"}.get(category)
+    if expected and manifest.get("lesson_format")!=expected:
+        raise ValueError("Artifact has the wrong format for the fixed slot")
+    if category=="quiz" and len(set(manifest.get("stock_sources",[])))!=6:
+        raise ValueError("Action lesson must contain six distinct real footage sources")
 
 def content_signature(scenes):
     import hashlib, unicodedata
@@ -709,29 +782,42 @@ def picture_frame(scene,n,total,progress):
     return im
 
 def action_frame(scene,n,total,progress):
-    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
-    draw_us_flag(d)
-    center(d,"What am I doing?",280,70,NAVY,900)
-    center(d,scene["theme"],375,42,BLUE,900)
-    d.rectangle((95,475,985,1105),fill="#000000")
-    d.rectangle((110,490,969,1089),fill="#fdfdff")
-    # Frame area stays empty until the actual stock footage is composited.
-    d.rounded_rectangle((94,1150,986,1350),radius=33,fill="white")
-    line="I am "+(scene["verb"] if scene.get("answer") else "_____")+" "+scene["object"]+"."
-    center(d,line,1181,62,GREEN if scene.get("answer") else NAVY,840)
+    im=Image.new("RGB",(W,H),"#d8f1ff");d=ImageDraw.Draw(im)
+    for x,y,r in [(70,220,170),(1020,520,195),(50,1280,165),(970,1530,210),(530,1880,170)]:
+        d.ellipse((x-r,y-r,x+r,y+r),fill="#c6e9fa")
+    draw_us_flag(d,180)
+    center(d,"What am I doing?",256,74,NAVY,940)
+    center(d,scene["theme"],357,36,NAVY,900)
+    d.rounded_rectangle((95,475,985,1105),radius=30,fill="#111111")
+    d.rounded_rectangle((110,490,969,1089),radius=18,fill="#ffffff")
+    d.rounded_rectangle((94,1145,986,1360),radius=30,fill="#ffffff")
     if scene.get("answer"):
-        center(d,scene["verb"].capitalize(),1390,87,GREEN,870)
-        center(d,"/"+scene["ipa"]+"/",1500,46,NAVY,860,False)
+        parts=[("I am ",NAVY),(scene["verb"],"#c52332"),(" "+scene["object"]+".",NAVY)]
+        size=60
+        while sum(d.textlength(x,font=font(size)) for x,c in parts)>820 and size>36:size-=2
+        f=font(size);width=sum(d.textlength(x,font=f) for x,c in parts)
+        if width<=820:
+            x=540-width/2
+            for value,color in parts:
+                d.text((x,1252),value,font=f,fill=color,anchor="lm");x+=d.textlength(value,font=f)
+        else:
+            center(d,"I am "+scene["verb"],1176,49,"#c52332",820)
+            center(d,scene["object"]+".",1255,48,NAVY,820)
+        f=font(84)
+        while d.textlength(scene["verb"].capitalize(),font=f)>850:f=font(f.size-2)
+        d.text((540,1455),scene["verb"].capitalize(),font=f,fill="#ffde32",stroke_width=5,stroke_fill="#b7202a",anchor="mm")
+        center(d,"/"+scene["ipa"]+"/",1520,46,NAVY,860,False)
     else:
+        center(d,"I am _____ "+scene["object"]+".",1180,57,NAVY,840)
         duration=scene.get("duration",5.5)
         intro=scene.get("intro",1.5)
         elapsed=progress*duration
         if elapsed<intro:
-            center(d,"Listen",1443,50,BLUE,850)
+            center(d,"Listen",1443,47,NAVY,850)
         else:
             fraction=min(1,max(0,(elapsed-intro)/(duration-intro)))
-            remaining=max(1,math.ceil(duration-elapsed-1e-7))
-            d.ellipse((455,1400,625,1570),outline="#d2dcec",width=13)
+            remaining=max(1,min(3,math.ceil(duration-elapsed-1e-7)))
+            d.ellipse((455,1400,625,1570),outline="#9ccbe5",width=13)
             d.arc((455,1400,625,1570),-90,-90+360*fraction,fill=BLUE,width=13)
             d.text((540,1485),str(remaining),font=font(78),fill=NAVY,anchor="mm")
     center(d,f"{scene['round']} / {scene['rounds']}",1622,35,BLUE)
@@ -1056,7 +1142,8 @@ def generate(kind,day,mute=False):
     used_signatures=history.used_content_signatures() if not mute else set()
     checked=set()
     found=False
-    fresh_limit=len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else 1000
+    fresh_limit=len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else len(ACTION_GROUPS)*ACTION_ROUNDS if kind=="quiz" else 1000
+    action_history=history.action_records() if kind=="quiz" and not mute else []
     for reuse in (False,True):
         if reuse:
             if mute: break
@@ -1070,6 +1157,7 @@ def generate(kind,day,mute=False):
                 scenes=lesson(kind,day,attempt,reuse)
             except theme_bank.PhotoUnavailable:
                 continue
+            if scenes is None: continue
             key=history.topic_key({"script":scenes,"theme":scenes[0].get("theme")})
             if not reuse: checked.add(key)
             # No repeated themes during first pass. A second pass may reuse
@@ -1077,6 +1165,9 @@ def generate(kind,day,mute=False):
             if not mute and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
             signature=content_signature(scenes)[1]
             if not mute and signature in used_signatures: continue
+            if kind=="quiz" and not mute:
+                candidate=dict(history.describe(scenes),content_sha256=signature,topic_reuse=reuse)
+                if any(history.matching(candidate,r) for r in action_history): continue
             if commons_down and "query:" in json.dumps(scenes): continue
             try:
                 theme_bank.resolve_scenes(scenes)
@@ -1098,10 +1189,14 @@ def generate(kind,day,mute=False):
                 continue
         if found:break
     if not found: raise RuntimeError("No unused word/image combination or quiz scenario available; refusing recycled material")
+    if kind=="quiz":
+        answers=[x for x in scenes if x.get("answer")]
+        if len(answers)!=6 or len({x["verb"] for x in answers})!=6 or len({x["stock_id"] for x in answers})!=6:
+            raise RuntimeError("Action lesson requires six different answers and clips")
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
-        stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
+        stock={pid:stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
         # Load all six images before rendering; unavailable photos fail rather than substituting drawings.
         for pid in {s["object_photo"] for s in scenes if "object_photo" in s}: photo_asset(pid)
         if kind=="wordlist":
@@ -1146,6 +1241,8 @@ def generate(kind,day,mute=False):
         cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:0","-i",str(tmp/"audio.wav"),"-c:v","libx264","-preset","fast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","128k","-movflags","+faststart","-shortest",str(OUT/"reel.mp4")]
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
         stock_proc=None; active_id=None
+        stock_mask=Image.new("L",(STOCK_W,STOCK_H),0)
+        ImageDraw.Draw(stock_mask).rounded_rectangle((0,0,STOCK_W-1,STOCK_H-1),radius=18,fill=255)
         try:
             for i,scene in enumerate(scenes):
                 if scene.get("stock_id")!=active_id:
@@ -1162,7 +1259,7 @@ def generate(kind,day,mute=False):
                         if not stock_proc: rgb=base.tobytes()
                     if stock_proc:
                         # Keep video playing through the answer reveal.
-                        base.paste(read_stock(stock_proc),(110,490))
+                        base.paste(read_stock(stock_proc),(110,490),stock_mask)
                         rgb=base.tobytes()
                     proc.stdin.write(rgb)
         finally:
@@ -1180,7 +1277,7 @@ def generate(kind,day,mute=False):
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"lesson_format":"action-v2" if kind=="quiz" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
@@ -1197,6 +1294,7 @@ if __name__=="__main__":
                 break
             except history.Duplicate:
                 if retry==4: raise
+
 
 
 
