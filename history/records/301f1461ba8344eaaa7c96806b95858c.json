@@ -1,0 +1,175 @@
+{
+  "category": "phrases",
+  "content_sha256": "7bc57fa2d18d40075a0f15bf0d0510d9a92100971c7b46352c9d89dae090fc32",
+  "created_at": "2026-12-30T12:35:51.526601+00:00",
+  "day": "2026-12-30",
+  "id": "301f1461ba8344eaaa7c96806b95858c",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:5514736",
+    "photo:12021477",
+    "photo:9822738",
+    "photo:30638162",
+    "photo:18391343"
+  ],
+  "images": [
+    "photo:12021477",
+    "photo:18391343",
+    "photo:30638162",
+    "photo:5514736",
+    "photo:5514757",
+    "photo:9822738"
+  ],
+  "script": [
+    {
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 5.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 2.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Whisk."
+    },
+    {
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 5.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 2.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Spatula."
+    },
+    {
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 5.0,
+      "object_photo": 12021477,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "spuːn",
+      "main": "Spoon",
+      "min": 2.0,
+      "object_photo": 12021477,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Spoon."
+    },
+    {
+      "ipa": "ˈæpəl",
+      "main": "Apple",
+      "min": 5.0,
+      "object_photo": 9822738,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈæpəl",
+      "main": "Apple",
+      "min": 2.0,
+      "object_photo": 9822738,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Apple."
+    },
+    {
+      "ipa": "bəˈnænəz",
+      "main": "Bananas",
+      "min": 5.0,
+      "object_photo": 30638162,
+      "question": "What are these called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "bəˈnænəz",
+      "main": "Bananas",
+      "min": 2.0,
+      "object_photo": 30638162,
+      "question": "What are these called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Bananas."
+    },
+    {
+      "ipa": "ˌævəˈkɑdoʊ",
+      "main": "Avocado",
+      "min": 5.0,
+      "object_photo": 18391343,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˌævəˈkɑdoʊ",
+      "main": "Avocado",
+      "min": 2.0,
+      "object_photo": 18391343,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Fruit",
+      "voice": "Avocado."
+    }
+  ],
+  "semantic_sha256": "48859f26a6d0a05fcae2d32dcdc2bbdc2ee1d577e8fe4663bc505e873afc55a7",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Kitchen tools + Fruit",
+  "words": [
+    "apple",
+    "avocado",
+    "bananas",
+    "spatula",
+    "spoon",
+    "whisk"
+  ]
+}
