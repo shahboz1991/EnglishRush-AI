@@ -1,0 +1,33 @@
+name: EnglishRush - Daily history report
+on:
+  schedule:
+    - cron: '5 3 * * *' # 08:05 Dushanbe, report yesterday
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile Instagram and write yesterday's daily report
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python - <<'PY'
+          import datetime as dt,json,os
+          from zoneinfo import ZoneInfo
+          import instagram_history,history_store
+          day=(dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date()-dt.timedelta(days=1)).isoformat()
+          try:
+              instagram_history.read()
+          except Exception:
+              history_store.log_error(day,"report","Instagram reconciliation failed")
+          r=history_store.report(day)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## EnglishRush daily report: "+day+"\n\n")
+              for k,v in r.items(): f.write(f"- {k}: {v}\n")
+          print(json.dumps(r))
+          PY

@@ -1,0 +1,189 @@
+"""Permanent append-only EnglishRush records in a dedicated Git branch.
+All mutations are optimistic Git transactions; no force push or empty-history fallback.
+"""
+import datetime as dt
+import hashlib, json, os, re, subprocess, tempfile, time, unicodedata, uuid
+from pathlib import Path
+
+BRANCH = "englishrush-history"
+ROOT = Path(__file__).resolve().parent
+SCHEMA = 1
+
+class Duplicate(ValueError): pass
+class Unsafe(ValueError): pass
+
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+def norm(v): return " ".join(re.findall(r"[\w]+", unicodedata.normalize("NFKC", str(v)).casefold()))
+def digest(v): return hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False, separators=(",",":")).encode()).hexdigest()
+def file_sha(p):
+    h=hashlib.sha256()
+    with open(p,"rb") as f:
+        for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
+    return h.hexdigest()
+def canon(values): return sorted(set(norm(v) for v in values if norm(v)))
+
+def describe(scenes):
+    words, sentences, images = [], [], []
+    if "wordlist" in scenes[0]:
+        for w,_,pid in scenes[0]["wordlist"]: words.append(w); images.append(f"photo:{pid}")
+    elif "object_photo" in scenes[0]:
+        for s in scenes:
+            if s.get("answer"): words.append(s["main"]); images.append(f"photo:{s['object_photo']}")
+    elif "action" in scenes[0]:
+        for s in scenes:
+            if s.get("answer"):
+                words.append(s["verb"]+" "+s["object"]); sentences.append(s["voice"]); images.append(f"stock:{s['stock_id']}")
+    else:
+        for s in scenes:
+            if s.get("answer"):
+                main=s["main"]; choices=s.get("choices",[])
+                if choices and "selected" in s:
+                    answer=choices[s["selected"]]; words.append(answer); sentences.append(main.replace("___",answer))
+                    sentences.append(main)
+                else: sentences.append(main)
+    # Common prompts/CTA/grammar explanations are format instructions, not lesson content.
+    words=canon(words); sentences=canon(sentences)
+    image_sequence=list(images)
+    images=sorted(set(images))
+    semantic={"words":words,"sentences":sentences,"images":images}
+    return dict(semantic, semantic_sha256=digest(semantic), theme=scenes[0].get("theme",scenes[0].get("tag","English practice")),
+                script=scenes, image_sequence=image_sequence)
+
+def matching(a,b):
+    if a.get("semantic_sha256") and a.get("semantic_sha256")==b.get("semantic_sha256"): return "semantic"
+    for full,prefix in (("content_sha256","content_prefix"),("video_sha256","video_prefix")):
+        if a.get(full) and b.get(prefix) and a[full].startswith(b[prefix]): return prefix
+    for key in ("video_sha256","upload_sha256","content_sha256"):
+        if a.get(key) and a.get(key)==b.get(key): return key
+    for key in ("words","images"):
+        # A singleton grammar answer is not a vocabulary set.
+        if len(a.get(key,[])) >= (2 if key=="words" else 1) and a[key]==b.get(key): return key
+    if set(a.get("sentences",[])) & set(b.get("sentences",[])): return "sentence"
+    return None
+
+def git(*args, cwd=None):
+    return subprocess.check_output(["git",*args],cwd=cwd or ROOT,stderr=subprocess.PIPE,text=True).strip()
+
+def load(path):
+    schema=path/"history/schema.json"
+    if not schema.exists() or json.loads(schema.read_text()).get("schema")!=SCHEMA: raise Unsafe("Permanent history missing or invalid")
+    records={}
+    for p in (path/"history/records").glob("*.json"):
+        v=json.loads(p.read_text()); records[p.stem]=v
+    return records
+
+def put(path,record):
+    p=path/"history/records"/(record["id"]+".json"); p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(record,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+
+def transaction(fn, retries=12):
+    for attempt in range(retries):
+        head=git("fetch","--no-tags","origin",f"refs/heads/{BRANCH}"); head=git("rev-parse","FETCH_HEAD")
+        with tempfile.TemporaryDirectory(prefix="er-history-") as d:
+            p=Path(d)/"work"
+            git("worktree","add","--detach",str(p),head)
+            try:
+                recs=load(p)
+                result=fn(p,recs)
+                git("add","history",cwd=p)
+                if not git("status","--porcelain",cwd=p): return result
+                git("-c","user.name=EnglishRush history","-c","user.email=englishrush-history@users.noreply.github.com","commit","-m","Append EnglishRush history",cwd=p)
+                try: git("push","origin",f"HEAD:refs/heads/{BRANCH}",cwd=p)
+                except subprocess.CalledProcessError:
+                    if attempt==retries-1: raise Unsafe("History update could not be persisted")
+                else: return result
+            finally:
+                git("worktree","remove","--force",str(p))
+        time.sleep(min(10,.3*2**attempt))
+    raise Unsafe("History transaction failed")
+
+def event(p,kind,day,category,reason):
+    put(p,{"id":uuid.uuid4().hex,"status":kind,"day":day,"category":category,"reason":str(reason)[:300],"created_at":now()})
+
+def reserve(day,category,scenes,content_sha):
+    record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved")
+    def op(p,rs):
+        if not (p/"history/bootstrap.json").exists(): raise Unsafe("Legacy migration not complete")
+        for r in rs.values():
+            if r.get("day")==str(day) and r.get("category")==category and r.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
+            cause=matching(record,r)
+            if cause:
+                event(p,"duplicate_rejected",str(day),category,cause); return cause
+        put(p,record)
+    reason=transaction(op)
+    if reason: raise Duplicate(reason)
+    return record
+
+def finish(record,video_sha):
+    def op(p,rs):
+        r=rs.get(record["id"])
+        if not r or r["status"]!="reserved": raise Unsafe("Missing generation reservation")
+        for i,b in rs.items():
+            if i!=r["id"] and video_sha in (b.get("video_sha256"),b.get("upload_sha256")):
+                r.update(status="duplicate_rejected",reason="video hash"); put(p,r); return False
+        r.update(status="generated",video_sha256=video_sha,generated_at=now()); put(p,r);return True
+    if not transaction(op): raise Duplicate("video hash")
+
+def verify(manifest,video_sha,upload_sha=None):
+    def op(p,rs):
+        r=rs.get(manifest.get("history_id"))
+        if not r or r.get("status")!="generated": raise Unsafe("No unused registered generation")
+        if r["day"]!=manifest["publish_day"] or r["category"]!=manifest["category"] or r["video_sha256"]!=video_sha or r["content_sha256"]!=manifest["content_sha256"] or r["semantic_sha256"]!=manifest["semantic_sha256"]:
+            raise Unsafe("Manifest/history mismatch")
+        if describe(r["script"])["semantic_sha256"]!=r["semantic_sha256"]: raise Unsafe("Invalid stored scenario")
+        for i,b in rs.items():
+            if i==r["id"]: continue
+            if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
+            if matching(r,b) or (upload_sha and upload_sha in (b.get("video_sha256"),b.get("upload_sha256"))):
+                r.update(status="duplicate_rejected",reason="pre-publication duplicate"); put(p,r);return False
+        return True
+    if not transaction(op): raise Duplicate("pre-publication duplicate")
+
+def claim(manifest,upload_sha,cid):
+    # Durable intent before the only irreversible POST. An ambiguous result is NEVER released.
+    def op(p,rs):
+        r=rs.get(manifest["history_id"])
+        if not r or r["status"]!="generated": raise Unsafe("Already claimed or missing")
+        for i,b in rs.items():
+            if i==r["id"]: continue
+            if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already claimed")
+            if matching(r,b) or upload_sha in (b.get("video_sha256"),b.get("upload_sha256")): raise Unsafe("Duplicate before POST")
+        r.update(status="publishing",upload_sha256=upload_sha,container_id=cid,claimed_at=now());put(p,r)
+    transaction(op)
+
+def published(manifest,mid,permalink=None,timestamp=None):
+    def op(p,rs):
+        r=rs.get(manifest["history_id"])
+        if not r: raise Unsafe("Missing record")
+        if r.get("instagram_media_id") and r["instagram_media_id"]!=str(mid): raise Unsafe("Conflicting media ID")
+        r.update(status="published",instagram_media_id=str(mid),published_at=timestamp or r.get("published_at") or now(),permalink=permalink or r.get("permalink"));put(p,r)
+    transaction(op)
+
+def sync_media(media):
+    def op(p,rs):
+        for m in media:
+            mid=str(m["id"]); lines=(m.get("caption") or "").splitlines()
+            marker=re.fullmatch(r"EnglishRush \| (\d{4}-\d{2}-\d{2}) \| (\w+)",lines[0] if lines else "")
+            content=next((x[7:] for x in lines if x.startswith("ER-ID: ")),None)
+            video=next((x[10:] for x in lines if x.startswith("ER-Video: ")),None)
+            ident=next((x[12:] for x in lines if x.startswith("ER-History: ")),None)
+            found=[r for r in rs.values() if r.get("instagram_media_id")==mid or (ident and r["id"]==ident)]
+            if not found and content:
+                found=[r for r in rs.values() if r.get("content_sha256","").startswith(content) and marker and r.get("day")==marker[1] and r.get("category")==marker[2]]
+            if len(found)==1:
+                r=found[0];r.update(status="published",instagram_media_id=mid,published_at=m.get("timestamp") or r.get("published_at") or now(),permalink=m.get("permalink"));put(p,r)
+            elif not any(r.get("instagram_media_id")==mid for r in rs.values()):
+                r={"id":"instagram-"+mid,"status":"instagram_legacy","instagram_media_id":mid,"published_at":m.get("timestamp"),"caption":m.get("caption"),"permalink":m.get("permalink"),"content_prefix":content,"video_prefix":video}
+                if marker:r.update(day=marker[1],category=marker[2])
+                put(p,r)
+    transaction(op)
+
+def report(day):
+    def op(p,rs):
+        rows=[r for r in rs.values() if r.get("day")==day]
+        out={"day":day,"generated":sum(bool(r.get("generated_at")) for r in rows),"published":sum(r["status"] in {"published","instagram_legacy"} for r in rows),"duplicates":sum(r["status"]=="duplicate_rejected" for r in rows),"errors":sum(r["status"] in {"error","publishing","reserved"} for r in rows)}
+        dest=p/"history/reports"/(day+".json");dest.parent.mkdir(exist_ok=True);dest.write_text(json.dumps(out,indent=2)+"\n");return out
+    return transaction(op)
+
+def log_error(day,category,reason):
+    transaction(lambda p,rs:event(p,"error",day,category,reason))

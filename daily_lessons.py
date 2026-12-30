@@ -568,16 +568,17 @@ def unique_quiz(batch):
     idx=choices.index(correct)
     return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
 
-def lesson(kind,day):
+def lesson(kind,day,attempt=0):
     # A 02:00 quiz belongs to the preceding morning batch.
     batch=(day-UNIQUE_START).days-(kind=="quiz")
     if batch<0:
         raise ValueError("Old publication date; refusing to regenerate a historical lesson")
+    batch += attempt*2
     if kind in PHOTO_SLOTS:
         return unique_photo_lesson(kind,batch)
     if kind in {"quiz","quiz2"}:
         # One real-action and one grammar quiz in each batch, alternating slots.
-        return unique_action_lesson(batch) if (batch%2==0)==(kind=="quiz") else unique_quiz(batch)
+        return unique_action_lesson(batch) if attempt < 80 and (batch%2==0)==(kind=="quiz") else unique_quiz(batch + (1 if kind=="quiz" else 0))
     raise ValueError("Unknown lesson format")
 
 def content_signature(scenes):
@@ -1014,7 +1015,18 @@ def countdown_pcm():
     return beat.tobytes()*3
 
 def generate(kind,day,mute=False):
-    scenes=lesson(kind,day);OUT.mkdir(exist_ok=True)
+    import history_store as history
+    record=None
+    for attempt in range(400):
+        scenes=lesson(kind,day,attempt)
+        if mute: break
+        try:
+            record=history.reserve(day,kind,scenes,content_signature(scenes)[1])
+            break
+        except history.Duplicate:
+            continue
+    else: raise RuntimeError("Unique content bank exhausted; refusing recycled material")
+    OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
         stock={s["stock_id"]:stock_path(s["stock_id"],tmp) for s in scenes if "stock_id" in s}
@@ -1094,11 +1106,20 @@ def generate(kind,day,mute=False):
     import hashlib
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":2,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":([f"https://www.pexels.com/photo/{pid}/" for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    if record: history.finish(record,video_sha)
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":([f"https://www.pexels.com/photo/{pid}/" for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
     if a.preview:
         OUT.mkdir(exist_ok=True)
         for i,s in enumerate(lesson(a.category,day)):frame(s,i,len(lesson(a.category,day)),0.3).resize((540,960)).save(OUT/f"{a.category}-{i}.png")
-    else:generate(a.category,day,a.mute_test)
+    else:
+        import history_store as history
+        for retry in range(5):
+            try:
+                generate(a.category,day,a.mute_test)
+                break
+            except history.Duplicate:
+                if retry==4: raise
+

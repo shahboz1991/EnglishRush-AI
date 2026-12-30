@@ -47,8 +47,9 @@ jobs:
   publish:
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.ENABLE_AUTO_PUBLISH != 'false' && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'EnglishRush fallback '))) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
       - name: Find prepared Reel for the exact local slot
         env:
           EVENT: ${{ github.event_name }}
@@ -110,20 +111,42 @@ jobs:
               run = get(f"/actions/runs/{rid}")
               if run.get("head_branch") == "main" and run.get("path","").split("@")[0] == ".github/workflows/daily-reels.yml" and run.get("status") == "completed":
                   candidates.append((a.get("created_at",""),rid))
-          if not candidates:
-              raise SystemExit(f"Prepared artifact not found: {name}")
-          rid = max(candidates)[1]
+          rid = max(candidates)[1] if candidates else ""
           print(f"Using {name} from generation run {rid}", flush=True)
           with open(os.environ["GITHUB_ENV"],"a") as f:
               f.write(f"CATEGORY={category}\nRUN_DAY={day.isoformat()}\nARTIFACT_NAME={name}\nGENERATION_RUN={rid}\nIS_BACKUP={int(is_backup)}\n")
           PY
+      - name: Check actual Instagram history before any generation or upload
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: python instagram_history.py
       - uses: actions/download-artifact@v4
+        if: ${{ env.SKIP_SLOT != '1' && env.GENERATION_RUN != '' }}
+        continue-on-error: true
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: output
           run-id: ${{ env.GENERATION_RUN }}
           github-token: ${{ github.token }}
+      - name: Prepare a fresh replacement if artifact missing, legacy or duplicate
+        if: ${{ env.SKIP_SLOT != '1' }}
+        run: |
+          python -m pip install Pillow edge-tts
+          if ! python - <<'PY'
+          import json
+          from pathlib import Path
+          import history_store as h
+          m=json.loads(Path("output/manifest.json").read_text())
+          if m.get("uniqueness_policy")!=3: raise ValueError("Legacy artifact")
+          h.verify(m,h.file_sha("output/reel.mp4"))
+          PY
+          then
+            rm -rf output
+            python daily_lessons.py --category "$CATEGORY" --day "$RUN_DAY"
+          fi
       - name: Validate prepared Reel
+        if: ${{ env.SKIP_SLOT != '1' }}
         run: |
           python - <<'PY'
           import json, os, subprocess
@@ -138,16 +161,19 @@ jobs:
           if not Path("output/reel.mp4").is_file() or not Path("output/reel.mp4").stat().st_size:
               raise SystemExit("Missing video")
           import hashlib, re
-          if m.get("uniqueness_policy") != 2:
+          if m.get("uniqueness_policy") != 3:
               raise SystemExit("Old artifact has no uniqueness proof; generate a new lesson")
           key=m.get("content_key","")
           if not isinstance(key,str) or not key or hashlib.sha256(key.encode()).hexdigest()!=m.get("content_sha256"):
               raise SystemExit("Missing or invalid semantic content fingerprint")
           if hashlib.sha256(Path("output/reel.mp4").read_bytes()).hexdigest()!=m.get("video_sha256"):
               raise SystemExit("Video does not match its uniqueness manifest")
+          import history_store as h
+          h.verify(m,h.file_sha("output/reel.mp4"))
           print("Validated exact prepared Reel and uniqueness fingerprints", flush=True)
           PY
       - name: Normalize MP4 for Instagram
+        if: ${{ env.SKIP_SLOT != '1' }}
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -167,6 +193,7 @@ jobs:
           assert au[0]["codec_name"]=="aac" and au[0]["sample_rate"]=="48000" and 10<=float(d["format"]["duration"])<=60
           PY
       - name: Verify Instagram credentials without publishing
+        if: ${{ env.SKIP_SLOT != '1' }}
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
@@ -188,7 +215,7 @@ jobs:
           print("Verified @englishrush.daily (read-only)",flush=True)
           PY
       - name: Stage only the public-intended video for Meta URL upload
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish }}
+        if: ${{ env.SKIP_SLOT != '1' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -201,7 +228,7 @@ jobs:
           cmp output/reel.mp4 /tmp/verify-englishrush.mp4
           echo "VIDEO_URL=$VIDEO_URL" >> "$GITHUB_ENV"
       - name: Publish Reel to Instagram
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish }}
+        if: ${{ env.SKIP_SLOT != '1' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           IG_ID: ${{ secrets.INSTAGRAM_USER_ID }}
@@ -210,6 +237,7 @@ jobs:
         run: |
           python - <<'PY'
           import os, json, time, re, urllib.parse, urllib.request, urllib.error
+          import history_store as history
           from pathlib import Path
           
           token = os.environ.get("IG_TOKEN", "")
@@ -226,7 +254,7 @@ jobs:
           caption = marker + "\n" + Path("output/caption.txt").read_text(encoding="utf-8").strip()
           content_marker = "ER-ID: " + manifest["content_sha256"][:24]
           video_marker = "ER-Video: " + manifest["video_sha256"][:24]
-          caption += "\n" + content_marker + "\n" + video_marker
+          caption += "\n" + content_marker + "\n" + video_marker + "\nER-History: " + manifest["history_id"]
           if len(caption) > 2200:
               raise SystemExit("Caption exceeds Instagram limit")
           
@@ -380,6 +408,8 @@ jobs:
               print("Prior publication attempts checked; no unsafe retry found",flush=True)
 
           video = Path("output/reel.mp4")
+          upload_sha=history.file_sha(video)
+          history.verify(manifest,history.file_sha("output/original.mp4"),upload_sha)
           if not video.is_file() or video.stat().st_size == 0:
               raise SystemExit("Daily Reel is missing")
           
@@ -402,6 +432,7 @@ jobs:
           else:
               raise SystemExit("Meta processing timed out")
           # Do not automatically retry a publication POST.
+          history.claim(manifest,upload_sha,cid)
           print("Submitting publication POST", flush=True)
           try:
               published = post(uid + "/media_publish", stage="publish", creation_id=cid)
@@ -420,6 +451,7 @@ jobs:
               if not match or not match.get("id"):
                   raise SystemExit("Publication outcome unknown; do not retry POST")
               mid = str(match["id"])
+          history.published(manifest,mid)
           print("Published media ID:", mid, flush=True)
           receipt = {"status":"published","category":category,"day":day,"id":mid,"content_sha256":manifest["content_sha256"],"video_sha256":manifest["video_sha256"]}
           Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
@@ -429,6 +461,7 @@ jobs:
           try:
               link = get(mid, fields="permalink").get("permalink")
               if link:
+                  history.published(manifest,mid,link)
                   receipt["permalink"] = link
                   Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
                   print("Published Reel:", link, flush=True)
@@ -458,3 +491,10 @@ jobs:
           path: output/publication-diagnostics.json
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Record publication error
+        if: ${{ failure() && env.RUN_DAY != '' }}
+        run: python -c 'import os,history_store as h;h.log_error(os.environ["RUN_DAY"],os.environ["CATEGORY"],"publication failed or blocked")'
+      - name: Update permanent daily report
+        if: ${{ always() && env.RUN_DAY != '' }}
+        run: python -c 'import os,json,history_store as h;print(json.dumps(h.report(os.environ["RUN_DAY"])))' >> "$GITHUB_STEP_SUMMARY"
