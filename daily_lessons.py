@@ -629,10 +629,32 @@ def paste_icon(im,symbol,x,y,size):
     icon=picture_icon(symbol,size)
     im.paste(icon,(int(x-icon.width/2),int(y-icon.height/2)),icon)
 
+# Updated visual identity: a centered US flag, warm cream background, and bold black photo borders.
+LESSON_BG="#f8ebcf"
+def draw_us_flag(d,cy=218):
+    x0,y0=445,cy-50
+    w,h=190,100
+    red,white,blue="#b22234","#ffffff","#3c3b6e"
+    for i in range(13):
+        d.rectangle((x0,y0+round(i*h/13),x0+w-1,y0+round((i+1)*h/13)-1),fill=red if i%2==0 else white)
+    cw,ch=round(w*.4),round(h*7/13)
+    d.rectangle((x0,y0,x0+cw-1,y0+ch-1),fill=blue)
+    for row in range(9):
+        count=6 if row%2==0 else 5
+        for col in range(count):
+            cx=x0+cw*(col+(.5 if count==6 else 1))/6
+            yy=y0+ch*(row+.5)/9
+            pts=[(cx+(2.25 if k%2==0 else .92)*math.cos(-math.pi/2+k*math.pi/5),yy+(2.25 if k%2==0 else .92)*math.sin(-math.pi/2+k*math.pi/5)) for k in range(10)]
+            d.polygon(pts,fill=white)
+    d.rectangle((x0-1,y0-1,x0+w,y0+h),outline="#111111",width=2)
+
+def photo_border(card):
+    ImageDraw.Draw(card).rounded_rectangle((0,0,card.width-1,card.height-1),radius=32,outline="#000000",width=15)
+    return card
+
 def picture_frame(scene,n,total,progress):
-    im=Image.new("RGB",(W,H),"#edf3fa");d=ImageDraw.Draw(im)
-    d.text((96,183),"EnglishRush",font=font(47),fill=NAVY)
-    d.text((984,200),"PICTURE VOCAB",font=font(24),fill=BLUE,anchor="rm")
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
+    draw_us_flag(d)
     center(d,scene["theme"],273,73,NAVY,900)
     center(d,"Listen and repeat",375,35,BLUE,850,False)
     # A compact illustrated topic board remains visible above the active flashcard.
@@ -654,12 +676,12 @@ def picture_frame(scene,n,total,progress):
     return im
 
 def action_frame(scene,n,total,progress):
-    im=Image.new("RGB",(W,H),"#f4f3eb");d=ImageDraw.Draw(im)
-    d.text((94,184),"EnglishRush",font=font(47),fill=NAVY)
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
+    draw_us_flag(d)
     center(d,"What am I doing?",280,70,NAVY,900)
     center(d,scene["theme"],375,42,BLUE,900)
-    d.rounded_rectangle((95,470,985,1110),radius=48,fill="#e5ebf5")
-    d.rounded_rectangle((110,485,970,1095),radius=38,fill="#fdfdff")
+    d.rectangle((95,475,985,1105),fill="#000000")
+    d.rectangle((110,490,969,1089),fill="#fdfdff")
     # Frame area stays empty until the actual stock footage is composited.
     d.rounded_rectangle((94,1150,986,1350),radius=33,fill="white")
     line="I am "+(scene["verb"] if scene.get("answer") else "_____")+" "+scene["object"]+"."
@@ -714,6 +736,7 @@ def object_card(pid):
     card=photo.convert("RGBA")
     mask=Image.new("L",card.size,0)
     ImageDraw.Draw(mask).rounded_rectangle((0,0,769,769),radius=32,fill=255)
+    photo_border(card)
     card.putalpha(mask)
     return card
 
@@ -739,10 +762,8 @@ def paste_animated(im,layer,x,y,scale=1.0,alpha=1.0):
     im.paste(layer,(round(x-layer.width/2),round(y-layer.height/2)),mask)
 
 def object_frame(scene,n,total,progress):
-    im=Image.new("RGB",(W,H),"#eaf3f6");d=ImageDraw.Draw(im)
-    d.rounded_rectangle((88,174,178,264),radius=25,fill=BLUE)
-    d.text((133,219),"ABC",font=font(30),fill="white",anchor="mm")
-    d.text((198,219),"EnglishRush",font=font(47),fill=NAVY,anchor="lm")
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
+    draw_us_flag(d)
     size=70
     while d.textlength(scene["question"],font=font(size))>900: size-=2
     center(d,scene["question"],305,size,NAVY,900)
@@ -794,6 +815,7 @@ def wordlist_card(pid):
         card.paste(photo,((770-photo.width)//2,(770-photo.height)//2))
         mask=Image.new("L",card.size)
         ImageDraw.Draw(mask).rounded_rectangle((0,0,769,769),radius=32,fill=255)
+        photo_border(card)
         card.putalpha(mask)
         return card
     return object_card(pid)
@@ -803,10 +825,8 @@ def wordlist_thumb(pid):
     return wordlist_card(pid).resize((172,172),Image.Resampling.LANCZOS)
 
 def wordlist_frame(scene,progress=0.0):
-    im=Image.new("RGB",(W,H),"#f2f7fa");d=ImageDraw.Draw(im)
-    d.rounded_rectangle((88,170,178,260),radius=25,fill=BLUE)
-    d.text((133,215),"ABC",font=font(30),fill="white",anchor="mm")
-    d.text((198,215),"EnglishRush",font=font(47),fill=NAVY,anchor="lm")
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
+    draw_us_flag(d)
     center(d,"6 WORDS TO LEARN",295,58,NAVY,900)
     center(d,scene["theme"],372,38,BLUE,850,False)
     elapsed=progress*scene.get("duration",scene.get("min",2.0))
@@ -842,7 +862,7 @@ def wordlist_frame(scene,progress=0.0):
         if z>0:
             area=(0,440,W,1608)
             underneath=im.crop(area)
-            veil=Image.new("RGB",underneath.size,"#f2f7fa")
+            veil=Image.new("RGB",underneath.size,LESSON_BG)
             im.paste(Image.blend(underneath,veil,z),area[:2])
         cx=220+(540-220)*z
         cy=row_y+(920-row_y)*z
@@ -851,7 +871,7 @@ def wordlist_frame(scene,progress=0.0):
         if z>.70:
             # A large word remains readable just below the photo at peak zoom.
             word_layer=Image.new("RGBA",(900,118));wd=ImageDraw.Draw(word_layer)
-            wd.rounded_rectangle((0,0,899,117),radius=26,fill="#f2f7fa")
+            wd.rounded_rectangle((0,0,899,117),radius=26,fill=LESSON_BG)
             f,lines=wrapped(wd,word,78,850)
             wd.text((450,59),word,font=f,fill=NAVY,anchor="mm")
             paste_animated(im,word_layer,540,min(1530,cy+size/2+77),1,smoothstep((z-.70)/.30))
@@ -863,10 +883,8 @@ def frame(scene,n,total,progress):
     if 'object_photo' in scene: return object_frame(scene,n,total,progress)
     if 'action' in scene: return action_frame(scene,n,total,progress)
     if 'picture' in scene: return picture_frame(scene,n,total,progress)
-    im=Image.new("RGB",(W,H),CREAM);d=ImageDraw.Draw(im)
-    d.rounded_rectangle((90,170,275,265),radius=35,fill=BLUE)
-    d.text((182,218),"ABC",font=font(42),anchor="mm",fill="white")
-    d.text((300,219),"EnglishRush",font=font(53),anchor="lm",fill=NAVY)
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
+    draw_us_flag(d)
     d.rounded_rectangle((90,310,990,425),radius=30,fill=BLUE)
     center(d,scene["tag"],345,40,"white",800)
     d.rounded_rectangle((86,495,994,1375),radius=42,fill="white",outline="#e4e5ea",width=4)
