@@ -70,6 +70,34 @@ except h.Duplicate: print("duplicate")
         with self.assertRaisesRegex(h.Duplicate,"topic"):
             self.reserve(other,"2026-12-31","grammar")
         self.assertEqual(h.topic_key({"theme":"Fruit + Kitchen tools"}),h.topic_key({"theme":"KITCHEN TOOLS + fruit"}))
+    def test_reuse_after_exhaustion_still_requires_new_content(self):
+        first=self.scenes()
+        original=self.reserve(first)
+        h.finish(original,"a"*64)
+        other=[dict(scene,theme=first[0]["theme"]) for scene in self.scenes(1)]
+        sig=d.content_signature(other)[1]
+        with self.assertRaises(h.Unsafe):
+            h.reserve("2026-12-31","grammar",other,sig,topic_reuse=True,exhausted_topics={h.topic_key({"theme":first[0]["theme"]})})
+        evidence=h.fresh_topic_keys("grammar")
+        remix=h.reserve("2026-12-31","grammar",other,sig,topic_reuse=True,exhausted_topics=evidence)
+        h.finish(remix,"c"*64)
+        m={"history_id":remix["id"],"publish_day":remix["day"],"category":remix["category"],"content_sha256":remix["content_sha256"],"semantic_sha256":remix["semantic_sha256"]}
+        h.verify(m,"c"*64)
+        h.claim(m,"d"*64,"container-remix")
+        with self.assertRaises(h.Duplicate):
+            h.reserve("2027-01-01","vocab",list(reversed(first)),d.content_signature(list(reversed(first)))[1],topic_reuse=True,exhausted_topics=h.fresh_topic_keys("vocab"))
+    def test_remixed_photo_sets_not_just_reordered(self):
+        import theme_bank as bank
+        original=dict(bank.catalog(d.OBJECT_TOPICS))
+        keys=set()
+        for attempt in range(300):
+            theme,items=bank.remixed(d.OBJECT_TOPICS,0,attempt)
+            words=frozenset(w.casefold() for w,_,_ in items)
+            self.assertIn(theme,original)
+            self.assertEqual(len(words),6)
+            self.assertNotEqual(words,{w.casefold() for w,_,_ in original[theme]})
+            keys.add((theme,words))
+        self.assertGreater(len(keys),280)
     def test_catalog_topics_are_distinct(self):
         import theme_bank as bank
         records=bank.catalog(d.OBJECT_TOPICS)
@@ -97,4 +125,5 @@ except h.Duplicate: print("duplicate")
         self.assertEqual(h.matching(a,b),"sentence")
 
 if __name__=="__main__":unittest.main()
+
 

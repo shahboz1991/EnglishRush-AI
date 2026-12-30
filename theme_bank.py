@@ -68,6 +68,30 @@ def catalog(existing):
         if fa==fb==fc: triples.append((a+" + "+b+" + "+c,list(aa[:2])+list(bb[2:4])+list(cc[4:])))
     return singles+pairs+triples
 
+def remixed(existing, ordinal, attempt):
+    """Fresh six-word combinations for already established multi-topic lessons.
+    The original component subjects stay the same; at least one vocabulary
+    item changes relative to the original combination (the ledger checks all
+    historical word/image sets, not their order).
+    """
+    import random
+    bank=catalog(existing)
+    singles=dict(bank[:len(BANK)+len(existing)])
+    combinations_only=[(theme,items) for theme,items in bank if " + " in theme]
+    theme,original=combinations_only[(ordinal+attempt)%len(combinations_only)]
+    groups=theme.split(" + ")
+    rng=random.Random(f"EnglishRush-remix-v1:{ordinal}:{attempt}:{theme}")
+    count=6//len(groups)
+    original_words={w.casefold() for w,_,_ in original}
+    for _ in range(16):
+        items=[item for group in groups for item in rng.sample(list(singles[group]),count)]
+        words={w.casefold() for w,_,_ in items}
+        if len(words)==6 and words!=original_words:
+            rng.shuffle(items)
+            return theme,items
+    raise PhotoUnavailable("No distinct word combination for "+theme)
+
+
 class PhotoUnavailable(RuntimeError): pass
 class Text(HTMLParser):
     def __init__(self): super().__init__(); self.parts=[]
@@ -131,3 +155,4 @@ def attribution(scenes):
     return ("Photos: "+("\n".join(lines))+"\n" if lines else ""), details
 
 STOCK_THEME = {'5592520': 'Household chores', '8550690': 'Household chores', '9472817': 'Household chores', '7640956': 'Household chores', '7308230': 'Household chores', '7351719': 'Household chores', '8803781': 'Cooking', '5644950': 'Cooking', '8507800': 'Cooking', '7673957': 'Cooking', '9332705': 'Cooking', '10431976': 'Cooking', '8500515': 'At school', '7301070': 'At school', '4965979': 'At school', '6957408': 'At school', '5815531': 'At school', '7710590': 'At school', '8160064': 'Morning routine', '6666667': 'Morning routine', '6804280': 'Morning routine', '12322696': 'Morning routine', '8995265': 'Morning routine', '9787018': 'Morning routine', '5319101': 'At the gym', '8533913': 'At the gym', '5789986': 'At the gym', '4367439': 'At the gym', '8979089': 'At the gym', '9502511': 'At the gym', '7782517': 'In the garden', '7421675': 'In the garden', '8125970': 'In the garden', '7456892': 'In the garden', '5469862': 'In the garden', '9465791': 'In the garden'}
+

@@ -495,12 +495,12 @@ def unique_pair_sets(topics, ordinal, stride):
     right=picks[rank%len(picks)]
     return [(a,k) for k in left]+[(b,k) for k in right]
 
-def unique_photo_lesson(kind, batch, attempt=0):
+def unique_photo_lesson(kind, batch, attempt=0, reuse=False):
     import theme_bank
     bank=theme_bank.catalog(OBJECT_TOPICS)
     ordinal=batch*len(PHOTO_SLOTS)+PHOTO_SLOTS.index(kind)
     # Every candidate has its own real topic; the durable history forbids reuse.
-    theme,items=bank[(ordinal+attempt)%len(bank)]
+    theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else bank[(ordinal+attempt)%len(bank)]
     if kind=="wordlist":
         return [{"wordlist":items,"theme":theme,"reveal":j+1,"voice":word+".","min":2.0}
                 for j,(word,ipa,pid) in enumerate(items)]
@@ -565,7 +565,7 @@ QUIZ_ACTIONS=[
     ("pack","packs","packed","packing","a lunchbox"),("unlock","unlocks","unlocked","unlocking","the gate"),
     ("repair","repairs","repaired","repairing","a bicycle tire"),("inflate","inflates","inflated","inflating","a balloon"),
 ]
-def unique_quiz(batch):
+def unique_quiz(batch, reuse=False):
     total=len(QUIZ_NAMES)*len(QUIZ_ACTIONS)*4
     if not 0<=batch<total:
         raise ValueError("Unique grammar bank exhausted; add fresh questions")
@@ -574,19 +574,19 @@ def unique_quiz(batch):
     name=QUIZ_NAMES[(rank//4)%len(QUIZ_NAMES)]
     base,third,past,ing,obj=QUIZ_ACTIONS[rank//(4*len(QUIZ_NAMES))]
     if mode==0:
-        q=f"Every morning, {name} ___ {obj}."
+        q=f"{('On Saturdays' if reuse else 'Every morning')}, {name} ___ {obj}."
         correct=third; alternatives=[base,ing]
         why="Use the simple present with a singular subject."
     elif mode==1:
-        q=f"Yesterday, {name} ___ {obj}."
+        q=f"{('Last weekend' if reuse else 'Yesterday')}, {name} ___ {obj}."
         correct=past; alternatives=[third,"will "+base]
-        why="Yesterday describes a finished past action."
+        why="Last weekend describes a finished past action." if reuse else "Yesterday describes a finished past action."
     elif mode==2:
-        q=f"Look! {name} ___ {obj} right now."
+        q=f"At the moment, {name} ___ {obj}." if reuse else f"Look! {name} ___ {obj} right now."
         correct="is "+ing; alternatives=[third,"will "+base]
-        why="Right now uses the present continuous."
+        why="At the moment uses the present continuous." if reuse else "Right now uses the present continuous."
     else:
-        q=f"Tomorrow, {name} will ___ {obj}."
+        q=f"{('Next Monday' if reuse else 'Tomorrow')}, {name} will ___ {obj}."
         correct=base; alternatives=[third,ing]
         why="Use the base verb after will."
     choices=[correct]+alternatives
@@ -596,13 +596,17 @@ def unique_quiz(batch):
     theme=ing.capitalize()+" "+obj
     return [{"theme":theme,"quiz_subject":obj,"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"theme":theme,"quiz_subject":obj,"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
 
-def lesson(kind,day,attempt=0):
+def lesson(kind,day,attempt=0,reuse=False):
     # A 02:00 quiz belongs to the preceding morning batch.
     batch=(day-UNIQUE_START).days-(kind=="quiz")
     if batch<0:
         raise ValueError("Old publication date; refusing to regenerate a historical lesson")
     if kind in PHOTO_SLOTS:
-        return unique_photo_lesson(kind,batch,attempt)
+        return unique_photo_lesson(kind,batch,attempt,reuse)
+    if reuse and kind in {"quiz","quiz2"}:
+        # Revisit a quiz topic with a different grammatical context; the
+        # permanent question/answer fingerprint still must be unused.
+        return unique_quiz((batch*2+attempt+(kind=="quiz"))%(len(QUIZ_NAMES)*len(QUIZ_ACTIONS)*4),reuse=True)
     batch += attempt*2
     if kind in {"quiz","quiz2"}:
         # One real-action and one grammar quiz in each batch, alternating slots.
@@ -1049,28 +1053,51 @@ def generate(kind,day,mute=False):
     record=None
     used_topics=history.used_topics() if not mute else set()
     commons_down=False
-    for attempt in range(len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else 1000):
-        scenes=lesson(kind,day,attempt)
-        if not mute and history.topic_key({"script":scenes,"theme":scenes[0].get("theme")}) in used_topics: continue
-        if commons_down and "query:" in json.dumps(scenes): continue
-        try:
-            theme_bank.resolve_scenes(scenes)
-            credit,details=theme_bank.attribution(scenes)
-            if len(credit)>1650: raise theme_bank.PhotoUnavailable("Image credits too long")
-            # Verify downloadability and decoding before consuming the topic in the permanent ledger.
-            try:
-                for asset in details: photo_asset(asset["id"])
-            except (OSError,ValueError) as exc:
-                raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
+    used_signatures=history.used_content_signatures() if not mute else set()
+    checked=set()
+    found=False
+    fresh_limit=len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else 1000
+    for reuse in (False,True):
+        if reuse:
             if mute: break
-            record=history.reserve(day,kind,scenes,content_signature(scenes)[1],assets=details)
-            break
-        except history.Duplicate:
-            continue
-        except theme_bank.PhotoUnavailable as exc:
-            if "lookup unavailable" in str(exc) or "could not be downloaded" in str(exc): commons_down=True
-            continue
-    else: raise RuntimeError("Fresh topic or verified photos unavailable; refusing recycled material")
+            # Fresh phase has checked every photo topic (or the bounded quiz
+            # candidate bank). Re-read history in case another runner won.
+            used_topics=history.used_topics()
+            used_signatures=history.used_content_signatures()
+            if not checked or not used_topics: break
+        for attempt in range(fresh_limit if not reuse else 3000):
+            try:
+                scenes=lesson(kind,day,attempt,reuse)
+            except theme_bank.PhotoUnavailable:
+                continue
+            key=history.topic_key({"script":scenes,"theme":scenes[0].get("theme")})
+            if not reuse: checked.add(key)
+            # No repeated themes during first pass. A second pass may reuse
+            # topics only, never word/image/sentence/video fingerprints.
+            if not mute and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
+            signature=content_signature(scenes)[1]
+            if not mute and signature in used_signatures: continue
+            if commons_down and "query:" in json.dumps(scenes): continue
+            try:
+                theme_bank.resolve_scenes(scenes)
+                credit,details=theme_bank.attribution(scenes)
+                if len(credit)>1650: raise theme_bank.PhotoUnavailable("Image credits too long")
+                try:
+                    for asset in details: photo_asset(asset["id"])
+                except (OSError,ValueError) as exc:
+                    raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
+                if not mute:
+                    record=history.reserve(day,kind,scenes,signature,assets=details,
+                                           topic_reuse=reuse,exhausted_topics=checked if reuse else None)
+                found=True
+                break
+            except history.Duplicate:
+                continue
+            except theme_bank.PhotoUnavailable as exc:
+                if "lookup unavailable" in str(exc) or "could not be downloaded" in str(exc): commons_down=True
+                continue
+        if found:break
+    if not found: raise RuntimeError("No unused word/image combination or quiz scenario available; refusing recycled material")
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
@@ -1153,7 +1180,7 @@ def generate(kind,day,mute=False):
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
@@ -1170,5 +1197,6 @@ if __name__=="__main__":
                 break
             except history.Duplicate:
                 if retry==4: raise
+
 
 

@@ -45,8 +45,22 @@ def topic_key(record):
     keys=sorted(set(norm(part) for part in theme.split("+") if norm(part)))
     return "topic:"+"+".join(keys) if keys else None
 
+def fresh_topic_keys(category):
+    # Imported lazily: only generation reserves a remixed topic.
+    import daily_lessons as lessons
+    if category in lessons.PHOTO_SLOTS:
+        from theme_bank import catalog
+        return {topic_key({"theme":title}) for title,_ in catalog(lessons.OBJECT_TOPICS)}
+    if category in {"quiz","quiz2"}:
+        return {"quiz:"+norm(row[4]) for row in lessons.QUIZ_ACTIONS}
+    raise Unsafe("Unknown lesson format")
+
 def used_topics():
     return transaction(lambda p,rs:{k for r in rs.values() if (k:=topic_key(r))})
+
+def used_content_signatures():
+    return transaction(lambda p,rs:{r["content_sha256"] for r in rs.values() if r.get("content_sha256")})
+
 
 def describe(scenes):
     words, sentences, images = [], [], []
@@ -77,7 +91,7 @@ def describe(scenes):
 
 def matching(a,b):
     at,bt=topic_key(a),topic_key(b)
-    if at and at==bt: return "topic"
+    if at and at==bt and not (a.get("topic_reuse") or b.get("topic_reuse")): return "topic"
     if a.get("semantic_sha256") and a.get("semantic_sha256")==b.get("semantic_sha256"): return "semantic"
     for full,prefix in (("content_sha256","content_prefix"),("video_sha256","video_prefix")):
         if a.get(full) and b.get(prefix) and a[full].startswith(b[prefix]): return prefix
@@ -128,11 +142,18 @@ def transaction(fn, retries=12):
 def event(p,kind,day,category,reason):
     put(p,{"id":uuid.uuid4().hex,"status":kind,"day":day,"category":category,"reason":str(reason)[:300],"created_at":now()})
 
-def reserve(day,category,scenes,content_sha,assets=None):
-    record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved",photo_attribution=assets or [])
+def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhausted_topics=None):
+    record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved",photo_attribution=assets or [],topic_reuse=bool(topic_reuse))
     def op(p,rs):
         if not (p/"history/bootstrap.json").exists(): raise Unsafe("Legacy migration not complete")
         if not record.get("topic_key"): raise Unsafe("Lesson must have a concrete topic")
+        if topic_reuse:
+            known={k for r in rs.values() if (k:=topic_key(r))}
+            if record["topic_key"] not in known or not fresh_topic_keys(category).issubset(set(exhausted_topics or [])):
+                raise Unsafe("Topic reuse requires an existing theme and exhausted fresh candidates")
+            record["topic_reuse_reason"]="No usable new topic after scanning the fresh candidate bank"
+            record["fresh_topics_checked"]=len(set(exhausted_topics))
+
         for r in rs.values():
             if r.get("day")==str(day) and r.get("category")==category and r.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
             cause=matching(record,r)
@@ -216,4 +237,5 @@ def report(day):
 
 def log_error(day,category,reason):
     transaction(lambda p,rs:event(p,"error",day,category,reason))
+
 
