@@ -137,7 +137,15 @@ jobs:
               raise SystemExit("Empty caption")
           if not Path("output/reel.mp4").is_file() or not Path("output/reel.mp4").stat().st_size:
               raise SystemExit("Missing video")
-          print("Validated exact prepared Reel", flush=True)
+          import hashlib, re
+          if m.get("uniqueness_policy") != 2:
+              raise SystemExit("Old artifact has no uniqueness proof; generate a new lesson")
+          key=m.get("content_key","")
+          if not isinstance(key,str) or not key or hashlib.sha256(key.encode()).hexdigest()!=m.get("content_sha256"):
+              raise SystemExit("Missing or invalid semantic content fingerprint")
+          if hashlib.sha256(Path("output/reel.mp4").read_bytes()).hexdigest()!=m.get("video_sha256"):
+              raise SystemExit("Video does not match its uniqueness manifest")
+          print("Validated exact prepared Reel and uniqueness fingerprints", flush=True)
           PY
       - name: Normalize MP4 for Instagram
         run: |
@@ -216,6 +224,9 @@ jobs:
               raise SystemExit("Artifact manifest does not match publication slot")
           marker = f"EnglishRush | {day} | {category}"
           caption = marker + "\n" + Path("output/caption.txt").read_text(encoding="utf-8").strip()
+          content_marker = "ER-ID: " + manifest["content_sha256"][:24]
+          video_marker = "ER-Video: " + manifest["video_sha256"][:24]
+          caption += "\n" + content_marker + "\n" + video_marker
           if len(caption) > 2200:
               raise SystemExit("Caption exceeds Instagram limit")
           
@@ -288,14 +299,36 @@ jobs:
           print("Verified @englishrush.daily", flush=True)
           print(f"Publication slot: {day} {category}", flush=True)
           
-          # Protect against reposting the same daily slot after a retry.
-          recent = get(uid + "/media", fields="id,caption,permalink", limit=25)
-          for media in recent.get("data", []):
-              if (media.get("caption") or "").splitlines()[:1] == [marker]:
-                  print("Already published:", media.get("permalink") or media["id"], flush=True)
-                  Path("output/publication.json").write_text(json.dumps({"status":"already_published","category":category,"day":day,"id":str(media["id"]),"permalink":media.get("permalink")}),encoding="utf-8")
-                  raise SystemExit(0)
-          
+          # Check actual account history across dates and categories, not just 25 recent posts.
+          # Fail closed if Meta cannot supply a complete history.
+          after=None
+          seen_cursors=set()
+          for page in range(1000):
+              params={"fields":"id,caption,permalink","limit":100}
+              if after:
+                  params["after"]=after
+              recent=get(uid+"/media",**params)
+              if not isinstance(recent.get("data"),list):
+                  raise SystemExit("Could not verify Instagram publication history")
+              for media in recent["data"]:
+                  lines=(media.get("caption") or "").splitlines()
+                  if lines[:1]==[marker]:
+                      print("Already published:", media.get("permalink") or media["id"], flush=True)
+                      Path("output/publication.json").write_text(json.dumps({"status":"already_published","category":category,"day":day,"id":str(media["id"]),"permalink":media.get("permalink")}),encoding="utf-8")
+                      raise SystemExit(0)
+                  if content_marker in lines or video_marker in lines:
+                      raise SystemExit("Duplicate lesson or video already published; refusing upload")
+              paging=recent.get("paging",{})
+              if not paging.get("next"):
+                  break
+              after=paging.get("cursors",{}).get("after")
+              if not after or after in seen_cursors:
+                  raise SystemExit("Cannot safely paginate Instagram publication history")
+              seen_cursors.add(after)
+          else:
+              raise SystemExit("Instagram history too large to verify safely")
+          print("Verified lesson and video fingerprints against Instagram history",flush=True)
+
           # Serialize with the workflow's concurrency group and inspect earlier attempts
           # before any new container/POST. A missing Instagram marker does not prove
           # that an earlier ambiguous media_publish POST failed.
@@ -388,7 +421,7 @@ jobs:
                   raise SystemExit("Publication outcome unknown; do not retry POST")
               mid = str(match["id"])
           print("Published media ID:", mid, flush=True)
-          receipt = {"status":"published","category":category,"day":day,"id":mid}
+          receipt = {"status":"published","category":category,"day":day,"id":mid,"content_sha256":manifest["content_sha256"],"video_sha256":manifest["video_sha256"]}
           Path("output/publication.json").write_text(json.dumps(receipt),encoding="utf-8")
           summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
           with summary.open("a", encoding="utf-8") as f:
