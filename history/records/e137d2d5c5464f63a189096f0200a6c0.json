@@ -1,0 +1,886 @@
+{
+  "category": "vocabulary",
+  "content_sha256": "1101fbaac67b1bf2101941d20164aa3217e6fc31c6705fdb00ea8ef5e8cef64e",
+  "created_at": "2026-12-30T13:53:02.739019+00:00",
+  "day": "2026-12-31",
+  "id": "e137d2d5c5464f63a189096f0200a6c0",
+  "image_sequence": [
+    "photo:755991",
+    "photo:5594294",
+    "photo:13579580",
+    "photo:6193928",
+    "photo:6837786",
+    "photo:7917565",
+    "photo:3394666",
+    "photo:5931186",
+    "photo:18114576",
+    "photo:4792750",
+    "photo:7772534",
+    "photo:31406908"
+  ],
+  "images": [
+    "photo:13579580",
+    "photo:18114576",
+    "photo:31406908",
+    "photo:3394666",
+    "photo:4792750",
+    "photo:5594294",
+    "photo:5931186",
+    "photo:6193928",
+    "photo:6837786",
+    "photo:755991",
+    "photo:7772534",
+    "photo:7917565"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 1,
+      "theme": "School supplies + Technology",
+      "voice": "Scissors.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 2,
+      "theme": "School supplies + Technology",
+      "voice": "Paper clip.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 3,
+      "theme": "School supplies + Technology",
+      "voice": "Ruler.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 4,
+      "theme": "School supplies + Technology",
+      "voice": "Eraser.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 5,
+      "theme": "School supplies + Technology",
+      "voice": "Pencil sharpener.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 6,
+      "theme": "School supplies + Technology",
+      "voice": "Pencil.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 7,
+      "theme": "School supplies + Technology",
+      "voice": "Headphones.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 8,
+      "theme": "School supplies + Technology",
+      "voice": "Computer mouse.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 9,
+      "theme": "School supplies + Technology",
+      "voice": "Keyboard.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 10,
+      "theme": "School supplies + Technology",
+      "voice": "USB flash drive.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 11,
+      "theme": "School supplies + Technology",
+      "voice": "Remote control.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 12,
+      "theme": "School supplies + Technology",
+      "voice": "Smartwatch.",
+      "wordlist": [
+        [
+          "Scissors",
+          "ˈsɪzərz",
+          755991
+        ],
+        [
+          "Paper clip",
+          "ˈpeɪpər klɪp",
+          5594294
+        ],
+        [
+          "Ruler",
+          "ˈruːlər",
+          13579580
+        ],
+        [
+          "Eraser",
+          "ɪˈreɪsər",
+          6193928
+        ],
+        [
+          "Pencil sharpener",
+          "ˈpɛnsəl ˈʃɑrpənər",
+          6837786
+        ],
+        [
+          "Pencil",
+          "ˈpɛnsəl",
+          7917565
+        ],
+        [
+          "Headphones",
+          "ˈhɛdfoʊnz",
+          3394666
+        ],
+        [
+          "Computer mouse",
+          "kəmˈpjuːtər maʊs",
+          5931186
+        ],
+        [
+          "Keyboard",
+          "ˈkiːbɔrd",
+          18114576
+        ],
+        [
+          "USB flash drive",
+          "ˌjuː ɛs ˈbiː flæʃ draɪv",
+          4792750
+        ],
+        [
+          "Remote control",
+          "rɪˈmoʊt kənˈtroʊl",
+          7772534
+        ],
+        [
+          "Smartwatch",
+          "ˈsmɑrtwɑtʃ",
+          31406908
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "1bfd0ace82f48fbfa98637a4690fb000d85330fa2ac71202165696878bdabfc4",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "School supplies + Technology",
+  "topic_key": "topic:school supplies+technology",
+  "topic_reuse": false,
+  "words": [
+    "computer mouse",
+    "eraser",
+    "headphones",
+    "keyboard",
+    "paper clip",
+    "pencil",
+    "pencil sharpener",
+    "remote control",
+    "ruler",
+    "scissors",
+    "smartwatch",
+    "usb flash drive"
+  ]
+}
