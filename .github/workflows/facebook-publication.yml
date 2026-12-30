@@ -1,0 +1,64 @@
+name: EnglishRush - Facebook Reels
+on:
+  workflow_run:
+    workflows: ["EnglishRush - Auto Publication"]
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '35 12,14,16,18,20,22 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish or reconcile recent confirmed Instagram Reels; default only verifies Page access'
+        type: boolean
+        default: false
+      source_run_id:
+        description: 'Optional exact EnglishRush Instagram publication run ID (recent only)'
+        type: string
+        required: false
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: englishrush-facebook-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_FACEBOOK_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify Page credentials and mirror confirmed Instagram Reel
+        env:
+          FB_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ENABLED: ${{ vars.ENABLE_FACEBOOK_PUBLISH }}
+          PUBLISH: ${{ inputs.publish }}
+          INPUT_RUN: ${{ inputs.source_run_id }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] && [ "$PUBLISH" != true ]; then
+            python facebook_mirror_queue.py --verify-only
+          elif [ "$ENABLED" = true ]; then
+            if [ "$EVENT" = workflow_run ]; then
+              python facebook_mirror_queue.py --run "$SOURCE_RUN"
+            else
+              python facebook_mirror_queue.py --run "$INPUT_RUN"
+            fi
+          else
+            echo "Facebook publishing disabled; performing read-only credential verification"
+            python facebook_mirror_queue.py --verify-only
+          fi
+      - name: Store confirmed Facebook receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-publication-receipts
+          path: facebook-receipts/
+          if-no-files-found: ignore
+          retention-days: 30
