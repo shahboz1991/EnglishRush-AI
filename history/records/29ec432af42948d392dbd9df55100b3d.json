@@ -3,6 +3,7 @@
   "content_sha256": "fe31aa2f84b9b8a44106a003ab337467ea528818ae90f8e02e41e81afa606f9d",
   "created_at": "2026-12-30T13:53:06.759016+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-30T13:53:55.966746+00:00",
   "id": "29ec432af42948d392dbd9df55100b3d",
   "image_sequence": [
     "stock:5319101",
@@ -218,10 +219,11 @@
     "i am stretching my muscles",
     "i am throwing with my hand"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "At the gym",
   "topic_key": "topic:at the gym",
   "topic_reuse": false,
+  "video_sha256": "28ca09b8d0c651b65955387d9bbfbff811ace8c211d33863308a429a7b4a7e75",
   "words": [
     "exercising with weights",
     "kicking the ball",
