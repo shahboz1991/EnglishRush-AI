@@ -1,5 +1,7 @@
 {
   "category": "vocabulary",
+  "claimed_at": "2026-12-30T22:39:16.284117+00:00",
+  "container_id": "17933031258224192",
   "content_sha256": "1101fbaac67b1bf2101941d20164aa3217e6fc31c6705fdb00ea8ef5e8cef64e",
   "created_at": "2026-12-30T13:53:02.739019+00:00",
   "day": "2026-12-31",
@@ -866,10 +868,11 @@
   ],
   "semantic_sha256": "1bfd0ace82f48fbfa98637a4690fb000d85330fa2ac71202165696878bdabfc4",
   "sentences": [],
-  "status": "generated",
+  "status": "publishing",
   "theme": "School supplies + Technology",
   "topic_key": "topic:school supplies+technology",
   "topic_reuse": false,
+  "upload_sha256": "9c72090d9b8c41bbab9d8bf2a3fa3e30609d37d6c4c3168a51f64db15e5e0ee3",
   "video_sha256": "3459703acf20fb9ee45f20078ef54ce946b66e0abe61518f83e959ebe0a9da40",
   "words": [
     "computer mouse",
