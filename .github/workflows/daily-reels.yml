@@ -1,6 +1,7 @@
 name: EnglishRush - Daily Reel Generation
 # Prepare six same-day slots and the next day's 02:00 quiz at 08:00 Asia/Dushanbe (03:00 UTC).
 # Generation is separate from publication and never uses Instagram credentials.
+# 2026-12-30: regenerate with centered US flag, black photo borders, and warm cream background.
 on:
   schedule:
     - cron: '0 3 * * *'  # 08:00 Asia/Dushanbe
