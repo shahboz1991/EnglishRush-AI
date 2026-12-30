@@ -492,7 +492,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Package confirmed Instagram Reel for Facebook
-        if: ${{ always() && vars.ENABLE_FACEBOOK_PUBLISH == 'true' && env.SKIP_SLOT != '1' }}
+        if: ${{ always() && vars.ENABLE_FACEBOOK_PUBLISH != 'false' && env.SKIP_SLOT != '1' }}
         continue-on-error: true
         run: |
           python - <<'PY2'
