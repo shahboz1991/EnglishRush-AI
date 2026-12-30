@@ -23,7 +23,10 @@
     "stock:7710590",
     "stock:8500515"
   ],
+  "instagram_media_id": "18019508705763647",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-30T14:18:33.918246+00:00",
   "script": [
     {
       "action": "write",
@@ -221,7 +224,7 @@
     "i am measuring with a ruler",
     "i am writing notes"
   ],
-  "status": "publishing",
+  "status": "published",
   "theme": "At school",
   "topic_key": "topic:at school",
   "topic_reuse": false,
