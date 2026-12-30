@@ -23,7 +23,10 @@
     "stock:8979089",
     "stock:9502511"
   ],
+  "instagram_media_id": "18147851821618722",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-30T20:33:11.877518+00:00",
   "script": [
     {
       "action": "lift",
@@ -221,7 +224,7 @@
     "i am stretching my muscles",
     "i am throwing with my hand"
   ],
-  "status": "publishing",
+  "status": "published",
   "theme": "At the gym",
   "topic_key": "topic:at the gym",
   "topic_reuse": false,
