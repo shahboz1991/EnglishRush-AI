@@ -48,10 +48,12 @@ def topic_key(record):
 def fresh_topic_keys(category):
     # Imported lazily: only generation reserves a remixed topic.
     import daily_lessons as lessons
-    if category in lessons.PHOTO_SLOTS:
+    if category=="vocabulary":
+        return {topic_key({"theme":title}) for title,_ in lessons.vocabulary_catalog()}
+    if category in (*lessons.PHOTO_SLOTS,*lessons.NAMING_SLOTS):
         from theme_bank import catalog
         return {topic_key({"theme":title}) for title,_ in catalog(lessons.OBJECT_TOPICS)}
-    if category=="quiz":
+    if category in ("quiz",*lessons.ACTION_SLOTS):
         return {topic_key({"theme":lessons.action_theme(group)}) for group in lessons.ACTION_GROUPS}
     if category=="quiz2":
         return {"quiz:"+norm(row[4]) for row in lessons.QUIZ_ACTIONS}
@@ -250,6 +252,7 @@ def report(day):
 
 def log_error(day,category,reason):
     transaction(lambda p,rs:event(p,"error",day,category,reason))
+
 
 
 
