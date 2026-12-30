@@ -1,5 +1,5 @@
 name: EnglishRush - Daily Reel Generation
-# Prepare six same-day slots and the next day's 02:00 quiz at 08:00 Asia/Dushanbe (03:00 UTC).
+# Prepare four evening slots and the next day's 01:00 and 03:00 at 08:00 Asia/Dushanbe (03:00 UTC).
 # Generation is separate from publication and never uses Instagram credentials.
 # 2026-12-30: regenerate with centered US flag, black photo borders, and warm cream background.
 on:
@@ -10,7 +10,7 @@ on:
       category:
         description: Lesson format
         type: choice
-        options: [all, vocab, grammar, phrases, grammar2, quiz2, quiz, wordlist]
+        options: [all, naming1, action1, naming2, naming3, action2, vocabulary]
         default: all
       day:
         description: 'Exact publication date for manual runs (YYYY-MM-DD; blank = regular batch)'
@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        category: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush replacement generation ') && '["grammar2"]' || github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]') }}
+        category: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["naming1","action1","naming2","naming3","action2","vocabulary"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -76,28 +76,33 @@ jobs:
               batch_day = scheduled.astimezone(tz).date()
           else:
               batch_day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
-          if category not in {"vocab", "grammar", "phrases", "grammar2", "quiz2", "quiz", "wordlist"}:
+          if category not in {"naming1", "action1", "naming2", "naming3", "action2", "vocabulary"}:
               raise ValueError("Unsupported category")
-          # Morning batches prepare the next local day’s 02:00 quiz in advance; explicit manual dates target exact slots.
+          # Morning batches prepare the next local day’s 01:00 and 03:00 slots; explicit manual dates target exact slots.
           exact_manual = os.environ["EVENT"] == "workflow_dispatch" and bool(os.environ["INPUT_DAY"])
-          day = batch_day + dt.timedelta(days=1) if category == "quiz" and not exact_manual else batch_day
+          day = batch_day + dt.timedelta(days=1) if category in {"action2","vocabulary"} and not exact_manual else batch_day
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"CATEGORY={category}\nBATCH_DAY={batch_day.isoformat()}\nRUN_DAY={day.isoformat()}\n")
+              if category=="naming1" and day==dt.date(2026,12,30): f.write("SKIP_LAUNCH_SLOT=1\n")
           print(category, "batch", batch_day, "planned slot", day)
           PY
       - name: Check video tools
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
         run: |
           if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || ! test -f /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf; then
             sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
           fi
       - run: python -m pip install Pillow edge-tts
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
       - name: Generate scheduled English Reel
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
         run: |
           python daily_lessons.py --category "$CATEGORY" --day "$RUN_DAY"
       - name: Record generation error
         if: ${{ failure() && env.RUN_DAY != '' }}
         run: python -c 'import os, history_store as h; h.log_error(os.environ["RUN_DAY"],os.environ["CATEGORY"],"generation failed")' 
       - name: Validate video and audio
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
         run: |
           python - <<'PY'
           import json, os, subprocess
@@ -114,11 +119,12 @@ jobs:
           print(f"Verified 1080x1920 H264/AAC, {length:.3f} seconds")
           manifest=json.loads(Path("output/manifest.json").read_text())
           assert manifest["category"]==os.environ["CATEGORY"] and manifest["publish_day"]==os.environ["RUN_DAY"] and manifest["test_only"] is False
-          if os.environ["CATEGORY"] in {"vocab", "phrases", "grammar", "grammar2", "wordlist"}:
-              assert len(manifest.get("photo_sources", [])) == 6, "Photo lesson requires six distinct real photographs"
-              print("Validated six real-photo vocabulary questions")
+          from daily_lessons import validate_slot_format
+          validate_slot_format(manifest,os.environ["CATEGORY"])
+          print("Validated exact format, beige layout and media count")
           PY
       - uses: actions/upload-artifact@v4
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
         with:
           name: reel-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
           path: |
@@ -127,4 +133,5 @@ jobs:
             output/manifest.json
           if-no-files-found: error
           retention-days: 7
+
 
