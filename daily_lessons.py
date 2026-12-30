@@ -480,6 +480,63 @@ def wordlist_lesson(i):
 # Mixed sets deliberately cannot match the old single-topic lessons.
 UNIQUE_START=dt.date(2026,12,30)
 PHOTO_SLOTS=("vocab","grammar","phrases","wordlist","grammar2")
+NAMING_SLOTS=("naming1","naming2","naming3")
+ACTION_SLOTS=("action1","action2")
+WORDLIST_SLOTS=("wordlist","vocabulary")
+NEW_SLOTS=("naming1","action1","naming2","naming3","action2","vocabulary")
+NIGHT_SLOTS=("action2","vocabulary")
+NEW_STYLE="beige-v4"
+
+def vocabulary_catalog():
+    import theme_bank
+    bank=theme_bank.catalog(OBJECT_TOPICS)
+    singles=dict(bank[:len(theme_bank.BANK)+len(OBJECT_TOPICS)])
+    preferred=["Kitchen tools + Bathroom essentials","School supplies + Technology",
+               "Hand tools + In the garden","Travel essentials + Technology"]
+    titles=preferred+[title for title,_ in bank if " + " in title]
+    seen=set();out=[]
+    for title in titles:
+        groups=title.split(" + ")
+        key=tuple(sorted(groups))
+        if key in seen or not all(g in singles for g in groups): continue
+        count=12//len(groups)
+        items=[item for g in groups for item in singles[g][:count]]
+        if len(items)==12 and len({x[0].casefold() for x in items})==12 and len({x[2] for x in items})==12:
+            seen.add(key);out.append((title,items))
+    return out
+
+def new_vocabulary_lesson(batch,attempt=0,reuse=False):
+    import random,theme_bank
+    bank=vocabulary_catalog()
+    if reuse:
+        bank=[row for row in bank if row[0].count(" + ")==2]
+    title,items=bank[(batch+attempt)%len(bank)]
+    if reuse:
+        singles=dict(theme_bank.catalog(OBJECT_TOPICS)[:len(theme_bank.BANK)+len(OBJECT_TOPICS)])
+        rng=random.Random(f"vocabulary-v4:{batch}:{attempt}")
+        original={x[0].casefold() for x in items}
+        for _ in range(30):
+            items=[item for g in title.split(" + ") for item in rng.sample(singles[g],4)]
+            if len({x[0].casefold() for x in items})==12 and len({x[2] for x in items})==12 and {x[0].casefold() for x in items}!=original:break
+        else: return None
+    return [{"wordlist":items,"theme":title,"reveal":i+1,"voice":word+".","min":2.25,"grid_v4":True}
+            for i,(word,ipa,pid) in enumerate(items)]
+
+def new_naming_lesson(kind,batch,attempt=0,reuse=False):
+    import theme_bank
+    bank=theme_bank.catalog(OBJECT_TOPICS)
+    preferred=[(title,items) for title,items in bank if all(isinstance(x[2],int) for x in items)]
+    rest=[(title,items) for title,items in bank if not all(isinstance(x[2],int) for x in items)]
+    ordered=preferred+rest
+    ordinal=batch*3+NAMING_SLOTS.index(kind)
+    theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else ordered[(ordinal+attempt)%len(ordered)]
+    plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears","Binoculars","Ski goggles"}
+    scenes=[]
+    for i,(word,ipa,pid) in enumerate(items,1):
+        question="What are these called?" if word in plurals else "What is this called?"
+        common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":i,"rounds":6}
+        scenes += [dict(common,voice=question,min=5.0),dict(common,answer=True,voice=word+".",min=2.0)]
+    return scenes
 def unique_pair_sets(topics, ordinal, stride):
     from itertools import combinations
     groups=list(combinations(range(len(topics)),2))
@@ -663,6 +720,12 @@ def unique_quiz(batch, reuse=False):
     return [{"theme":theme,"quiz_subject":obj,"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"theme":theme,"quiz_subject":obj,"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
 
 def lesson(kind,day,attempt=0,reuse=False):
+    if kind in NEW_SLOTS:
+        batch=(day-UNIQUE_START).days-(kind in NIGHT_SLOTS)
+        if batch<0: raise ValueError("Historical slot")
+        if kind in NAMING_SLOTS: return new_naming_lesson(kind,batch,attempt,reuse)
+        if kind in ACTION_SLOTS: return unique_action_lesson(batch*2+ACTION_SLOTS.index(kind),attempt)
+        return new_vocabulary_lesson(batch,attempt,reuse)
     # A 02:00 quiz belongs to the preceding morning batch.
     batch=(day-UNIQUE_START).days-(kind=="quiz")
     if batch<0:
@@ -680,6 +743,16 @@ def lesson(kind,day,attempt=0,reuse=False):
     raise ValueError("Unknown lesson format")
 
 def validate_slot_format(manifest,category):
+    if category in NEW_SLOTS:
+        expected="action-v2" if category in ACTION_SLOTS else "naming-v4" if category in NAMING_SLOTS else "vocabulary-v4"
+        if manifest.get("style_policy")!=NEW_STYLE or manifest.get("lesson_format")!=expected:
+            raise ValueError("Old or incorrect format for new EnglishRush slot")
+        sources=manifest.get("stock_sources" if category in ACTION_SLOTS else "photo_sources",[])
+        if len(sources)!=(12 if category=="vocabulary" else 6) or len(set(sources))!=len(sources):
+            raise ValueError("Missing distinct real media for new format")
+        if category=="vocabulary" and not 24<=manifest.get("duration",0)<=30:
+            raise ValueError("Vocabulary must last 24–30 seconds")
+        return
     expected={"quiz":"action-v2","quiz2":"grammar-quiz"}.get(category)
     if expected and manifest.get("lesson_format")!=expected:
         raise ValueError("Artifact has the wrong format for the fixed slot")
@@ -736,7 +809,7 @@ def paste_icon(im,symbol,x,y,size):
     im.paste(icon,(int(x-icon.width/2),int(y-icon.height/2)),icon)
 
 # Updated visual identity: a centered US flag, warm cream background, and bold black photo borders.
-LESSON_BG="#f8ebcf"
+LESSON_BG="#F5E6D3"
 def draw_us_flag(d,cy=218):
     x0,y0=445,cy-50
     w,h=190,100
@@ -782,9 +855,7 @@ def picture_frame(scene,n,total,progress):
     return im
 
 def action_frame(scene,n,total,progress):
-    im=Image.new("RGB",(W,H),"#f8ebcf");d=ImageDraw.Draw(im)
-    for x,y,r in [(70,220,170),(1020,520,195),(50,1280,165),(970,1530,210),(530,1880,170)]:
-        d.ellipse((x-r,y-r,x+r,y+r),fill="#f0dfbd")
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
     draw_us_flag(d,180)
     center(d,"What am I doing?",256,74,NAVY,940)
     center(d,scene["theme"],357,36,NAVY,900)
@@ -944,7 +1015,50 @@ def wordlist_card(pid):
 def wordlist_thumb(pid):
     return wordlist_card(pid).resize((172,172),Image.Resampling.LANCZOS)
 
+@lru_cache(maxsize=64)
+def grid_thumb(pid):
+    return wordlist_card(pid).resize((202,202),Image.Resampling.LANCZOS)
+
+def vocabulary_grid_frame(scene,progress=0.0):
+    im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
+    draw_us_flag(d,180)
+    center(d,scene["theme"],270,62,"#171717",920)
+    items=scene["wordlist"]
+    active=scene["reveal"]-1
+    elapsed=progress*scene.get("duration",2.25)
+    start=scene.get("voice_start",0)
+    speaking=max(0,elapsed-start)
+    z=smoothstep(speaking/.30)*(1-smoothstep((elapsed-(scene.get("duration",2.25)-.36))/.36))
+    for i,(word,ipa,pid) in enumerate(items):
+        x=84+(i%4)*230;y=485+(i//4)*300
+        d.rounded_rectangle((x,y,x+222,y+280),radius=20,fill="#FFF7EB")
+        thumb=grid_thumb(pid)
+        im.paste(thumb,(x+10,y+10),thumb)
+        if i<active:
+            f,lines=wrapped(d,word,25,210)
+            for k,line in enumerate(lines[:2]):d.text((x+111,y+218+k*28),line,font=f,fill="#171717",anchor="mt")
+    word,ipa,pid=items[active]
+    if z>0:
+        # Preserve a subdued but recognizable topic grid behind the focal card.
+        area=(0,450,W,1570)
+        under=im.crop(area);veil=Image.new("RGB",under.size,LESSON_BG)
+        im.paste(Image.blend(under,veil,.62*z),area[:2])
+        cx=195+(active%4)*230;cy=596+(active//4)*300
+        cx+=(540-cx)*z;cy+=(900-cy)*z
+        size=202+(760-202)*z
+        paste_animated(im,wordlist_card(pid),cx,cy,size/770)
+        if z>.55:
+            layer=Image.new("RGBA",(900,242));ld=ImageDraw.Draw(layer)
+            ld.rounded_rectangle((8,8,892,235),radius=30,fill="#E6D2B9")
+            ld.rounded_rectangle((0,0,884,227),radius=30,fill="#FFF7EB")
+            f,lines=wrapped(ld,word,74,850)
+            for j,line in enumerate(lines[:2]):ld.text((442,12+j*round(f.size*1.15)),line,font=f,fill="#101010",anchor="mt")
+            ld.text((442,191),"/"+ipa+"/",font=font(43,False),fill="#171717",anchor="mm")
+            paste_animated(im,layer,540,1433,1,smoothstep((z-.55)/.45))
+    return im
+
 def wordlist_frame(scene,progress=0.0):
+    if scene.get("grid_v4"): return vocabulary_grid_frame(scene,progress)
     im=Image.new("RGB",(W,H),LESSON_BG);d=ImageDraw.Draw(im)
     draw_us_flag(d)
     center(d,"6 WORDS TO LEARN",295,58,NAVY,900)
@@ -1143,8 +1257,8 @@ def generate(kind,day,mute=False,test_only=False):
     used_signatures=history.used_content_signatures() if not dry_run else set()
     checked=set()
     found=False
-    fresh_limit=len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else len(ACTION_GROUPS)*ACTION_ROUNDS if kind=="quiz" else 1000
-    action_history=history.action_records() if kind=="quiz" and not dry_run else []
+    fresh_limit=len(vocabulary_catalog()) if kind=="vocabulary" else len(theme_bank.catalog(OBJECT_TOPICS)) if kind in (*PHOTO_SLOTS,*NAMING_SLOTS) else len(ACTION_GROUPS)*ACTION_ROUNDS if kind in ("quiz",*ACTION_SLOTS) else 1000
+    action_history=history.action_records() if kind in ("quiz",*ACTION_SLOTS) and not dry_run else []
     for reuse in (False,True):
         if reuse:
             if dry_run: break
@@ -1166,7 +1280,7 @@ def generate(kind,day,mute=False,test_only=False):
             if not dry_run and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
             signature=content_signature(scenes)[1]
             if not dry_run and signature in used_signatures: continue
-            if kind=="quiz" and not dry_run:
+            if kind in ("quiz",*ACTION_SLOTS) and not dry_run:
                 candidate=dict(history.describe(scenes),content_sha256=signature,topic_reuse=reuse)
                 if any(history.matching(candidate,r) for r in action_history): continue
             if commons_down and "query:" in json.dumps(scenes): continue
@@ -1190,7 +1304,7 @@ def generate(kind,day,mute=False,test_only=False):
                 continue
         if found:break
     if not found: raise RuntimeError("No unused word/image combination or quiz scenario available; refusing recycled material")
-    if kind=="quiz":
+    if kind in ("quiz",*ACTION_SLOTS):
         answers=[x for x in scenes if x.get("answer")]
         if len(answers)!=6 or len({x["verb"] for x in answers})!=6 or len({x["stock_id"] for x in answers})!=6:
             raise RuntimeError("Action lesson requires six different answers and clips")
@@ -1200,19 +1314,19 @@ def generate(kind,day,mute=False,test_only=False):
         stock={pid:stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
         # Load all six images before rendering; unavailable photos fail rather than substituting drawings.
         for pid in {s["object_photo"] for s in scenes if "object_photo" in s}: photo_asset(pid)
-        if kind=="wordlist":
+        if kind in WORDLIST_SLOTS:
             for _,_,pid in scenes[0]["wordlist"]: photo_asset(pid)
         for i,scene in enumerate(scenes):
             action="action" in scene or "object_photo" in scene
-            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action or kind=="wordlist")
+            if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action or kind in WORDLIST_SLOTS)
             pcm=spoken[scene["voice"]]
-            if kind=="wordlist":
+            if kind in WORDLIST_SLOTS:
                 pcm=trim_voice(pcm)
                 scene["voice_duration"]=len(pcm)/2/SR
-                lead_frames=math.ceil(.8*FPS) if i==0 else 0
+                lead_frames=math.ceil((.15 if kind=="vocabulary" else .8)*FPS) if i==0 else 0
                 scene["voice_start"]=lead_frames/FPS
                 pcm=bytes(lead_frames*(SR//FPS)*2)+pcm
-                count=lead_frames+math.ceil(max(2.0,scene["voice_duration"]+1.0)*FPS)
+                count=lead_frames+math.ceil(max(2.25,scene["voice_duration"]+.55)*FPS) if kind=="vocabulary" else lead_frames+math.ceil(max(2.0,scene["voice_duration"]+1.0)*FPS)
                 scene["duration"]=count/FPS
             elif action:
                 pcm=trim_voice(pcm)
@@ -1241,8 +1355,9 @@ def generate(kind,day,mute=False,test_only=False):
                 count=math.ceil(duration*FPS)
                 scene["duration"]=count/FPS
             audio.append(pcm.ljust(count*(SR//FPS)*2,b"\0"));frames.append(count)
-        if kind=="quiz" and sum(frames)<40*FPS:
+        if kind in ("quiz",*ACTION_SLOTS) and sum(frames)<40*FPS:
             raise ValueError("Action lesson shorter than 40 seconds")
+        if kind=="vocabulary" and not 24*FPS<=sum(frames)<=30*FPS: raise ValueError("Vocabulary duration outside 24–30 seconds")
         if sum(frames) > 59.5*FPS:
             raise ValueError("Lesson exceeds the 60-second maximum; shorten the script.")
         with wave.open(str(tmp/"audio.wav"),"wb") as f:
@@ -1263,7 +1378,7 @@ def generate(kind,day,mute=False,test_only=False):
                     photo_motion="object_photo" in scene and (j<math.ceil(.36*FPS) or (scene.get("answer") and j>=frames[i]-math.ceil(.24*FPS)-1))
                     photo_timer="object_photo" in scene and not scene.get("answer") and j%3==0
                     wordlist_motion="wordlist" in scene and scene.get("voice_start",0)<=j/FPS<=scene.get("voice_start",0)+max(scene.get("voice_duration",0),.54)+.50
-                    if wordlist_motion or photo_motion or photo_timer or j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
+                    if scene.get("grid_v4") or wordlist_motion or photo_motion or photo_timer or j%6==0 or (intro_frame>=0 and j>=intro_frame and (j-intro_frame)%FPS==0):
                         base=frame(scene,i,len(scenes),j/frames[i])
                         if not stock_proc: rgb=base.tobytes()
                     if stock_proc:
@@ -1275,20 +1390,21 @@ def generate(kind,day,mute=False,test_only=False):
             close_stock(stock_proc)
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
-    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English","grammar2":"Can you fix this English mistake?","quiz2":"Test your English","wordlist":"Six useful English words"}[kind]
+    title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English","grammar2":"Can you fix this English mistake?","quiz2":"Test your English","wordlist":"Six useful English words"}.get(kind,"Learn American English")
+    if kind=="vocabulary": title="12 English words: "+scenes[0]["theme"]
     if kind=="wordlist": title="Six useful English words: "+scenes[0]["theme"]
     if "object_photo" in scenes[0]: title="What is this called? Six words: "+scenes[0]["theme"]
     elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
     if "quiz_subject" in scenes[0]: title+=": "+scenes[0]["theme"]
-    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+credit+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind=="wordlist" else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+credit+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind in WORDLIST_SLOTS else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     import hashlib
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"lesson_format":"action-v2" if kind=="quiz" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true");ap.add_argument("--dry-run",action="store_true")
+    ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist",*NEW_SLOTS]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true");ap.add_argument("--dry-run",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
     if a.preview:
         OUT.mkdir(exist_ok=True)
@@ -1303,6 +1419,7 @@ if __name__=="__main__":
                 break
             except history.Duplicate:
                 if retry==4: raise
+
 
 
 
