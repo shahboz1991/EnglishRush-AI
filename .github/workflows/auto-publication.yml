@@ -129,6 +129,12 @@ jobs:
           path: output
           run-id: ${{ env.GENERATION_RUN }}
           github-token: ${{ github.token }}
+      - name: Ensure free video tools and fonts for fallback generation
+        if: ${{ env.SKIP_SLOT != '1' }}
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
+          fi
       - name: Prepare a fresh replacement if artifact missing, legacy or duplicate
         if: ${{ env.SKIP_SLOT != '1' }}
         run: |
