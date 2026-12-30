@@ -45,7 +45,24 @@ jobs:
           INPUT_RUN: ${{ inputs.source_run_id }}
           SOURCE_RUN: ${{ github.event.workflow_run.id }}
         run: |
-          if [ "$EVENT" = push ] || { [ "$EVENT" = workflow_dispatch ] && [ "$PUBLISH" != true ]; }; then
+          if [ "$EVENT" = push ]; then
+            python - <<'PY'
+          import os, re
+          from facebook_publish import Meta, SafeError
+          try:
+              page=Meta(os.environ.get("FB_TOKEN","").strip(),"0").get("me",fields="id,name")
+              pid=str(page.get("id",""))
+              if page.get("name","").strip().casefold()!="englishrush" or not re.fullmatch(r"[0-9]+",pid):
+                  raise SafeError("Token does not identify the EnglishRush Facebook Page")
+              print("Verified EnglishRush Facebook Page; public Page ID:",pid,flush=True)
+              if os.environ.get("FB_PAGE_ID","").strip()!=pid:
+                  raise SafeError("FACEBOOK_PAGE_ID does not match the verified Page ID")
+              print("Page ID and token match",flush=True)
+          except SafeError as e:
+              print(str(e),flush=True)
+              raise SystemExit(1) from None
+          PY
+          elif [ "$EVENT" = workflow_dispatch ] && [ "$PUBLISH" != true ]; then
             python facebook_mirror_queue.py --verify-only
           elif [ "$ENABLED" = true ]; then
             if [ "$EVENT" = workflow_run ]; then
