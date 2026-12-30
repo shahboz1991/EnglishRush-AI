@@ -3,6 +3,7 @@
   "content_sha256": "54816bbcc64e1ab5059a1eb50a8aab8d35d0bd28f9d029fbf356711878e5a821",
   "created_at": "2026-12-30T13:53:09.958696+00:00",
   "day": "2026-12-30",
+  "generated_at": "2026-12-30T13:53:33.996902+00:00",
   "id": "cb45b89576ce41b3a3b47098f99fa703",
   "image_sequence": [
     "photo:9822738",
@@ -163,10 +164,11 @@
   ],
   "semantic_sha256": "b58ed5a2ba9c2e5af930a519f4501eb199a6dfd7cc306b532c068da15f0261a0",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Fruit",
   "topic_key": "topic:fruit",
   "topic_reuse": false,
+  "video_sha256": "0d26bcd41d643a67a17e65c378f1b4be154ae43b9a0c10eea02804beb6c275cd",
   "words": [
     "apple",
     "avocado",
