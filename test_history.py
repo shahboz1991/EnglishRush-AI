@@ -76,6 +76,47 @@ class HistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError): d.validate_slot_format({"lesson_format":"action-v2","stock_sources":["a"]*6},"quiz")
         with self.assertRaises(ValueError): d.validate_slot_format(valid,"quiz2")
         d.validate_slot_format({"lesson_format":"grammar-quiz"},"quiz2")
+    def test_new_schedule_formats_and_fingerprints(self):
+        for n in range(20):
+            day=dt.date(2026,12,30)+dt.timedelta(days=n)
+            sigs=[]
+            for category in d.NEW_SLOTS:
+                slot=day+dt.timedelta(days=category in d.NIGHT_SLOTS)
+                for attempt in range(30):
+                    scenes=d.lesson(category,slot,attempt)
+                    if scenes:break
+                self.assertTrue(scenes)
+                sigs.append(d.content_signature(scenes)[1])
+                if category in d.ACTION_SLOTS:
+                    self.assertEqual(len({x["stock_id"] for x in scenes if x.get("answer")}),6)
+                    self.assertTrue(all("action" in s for s in scenes))
+                elif category in d.NAMING_SLOTS:
+                    self.assertEqual(len({x["object_photo"] for x in scenes if x.get("answer")}),6)
+                else:
+                    items=scenes[0]["wordlist"]
+                    self.assertEqual(len(items),12)
+                    self.assertEqual(len({x[0] for x in items}),12)
+                    self.assertEqual(len(scenes),12)
+            self.assertEqual(len(set(sigs)),6)
+    def test_new_policy_rejects_old_artifacts(self):
+        for cat in d.NEW_SLOTS:
+            action=cat in d.ACTION_SLOTS
+            n=12 if cat=="vocabulary" else 6
+            valid={"style_policy":d.NEW_STYLE,
+                   "lesson_format":"action-v2" if action else "naming-v4" if cat in d.NAMING_SLOTS else "vocabulary-v4",
+                   "stock_sources" if action else "photo_sources":[str(i) for i in range(n)],"duration":27}
+            d.validate_slot_format(valid,cat)
+            invalid=dict(valid,style_policy=None)
+            with self.assertRaises(ValueError):d.validate_slot_format(invalid,cat)
+    def test_vocabulary_grid_layout(self):
+        from unittest.mock import patch
+        from PIL import Image
+        scenes=d.new_vocabulary_lesson(0)
+        fake=Image.new("RGBA",(770,770),"white")
+        with patch.object(d,"wordlist_card",return_value=fake):
+            im=d.vocabulary_grid_frame(scenes[0],.5)
+        self.assertEqual(im.size,(1080,1920))
+        self.assertEqual(im.getpixel((0,0)),(245,230,211))
     def test_action_layout_and_countdown(self):
         scenes=d.unique_action_lesson(0)
         q=dict(scenes[0],intro=1.5,duration=4.5)
@@ -166,6 +207,7 @@ except h.Duplicate: print("duplicate")
         self.assertEqual(h.matching(a,b),"sentence")
 
 if __name__=="__main__":unittest.main()
+
 
 
 
