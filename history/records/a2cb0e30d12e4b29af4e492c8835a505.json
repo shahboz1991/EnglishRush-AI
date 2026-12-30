@@ -3,6 +3,7 @@
   "content_sha256": "07a6be7a4436507133697a2e49195fed299a621e4345d9a0fbc259bf38c2df60",
   "created_at": "2026-12-30T13:53:23.602091+00:00",
   "day": "2026-12-30",
+  "generated_at": "2026-12-30T13:53:50.369030+00:00",
   "id": "a2cb0e30d12e4b29af4e492c8835a505",
   "image_sequence": [
     "photo:6913493",
@@ -163,10 +164,11 @@
   ],
   "semantic_sha256": "34a73dc817dcd2b91b6cce3a535e234e7e6e033633419e01b6a8ed693f5711ca",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "In the garden",
   "topic_key": "topic:in the garden",
   "topic_reuse": false,
+  "video_sha256": "9adfe0d5d4274cf6644577055532c3a5b1614e8c701a6275182f4e6b88989a73",
   "words": [
     "flowerpots",
     "gardening gloves",
