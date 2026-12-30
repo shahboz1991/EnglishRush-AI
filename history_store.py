@@ -22,6 +22,32 @@ def file_sha(p):
     return h.hexdigest()
 def canon(values): return sorted(set(norm(v) for v in values if norm(v)))
 
+def topic_key(record):
+    script=record.get("script") or []
+    first=script[0] if script else {}
+    theme=record.get("theme") or first.get("theme") or ""
+    if first.get("quiz_subject"):
+        return "quiz:"+norm(first["quiz_subject"])
+    if not theme or norm(theme) in {"quick english quiz","english practice","the correct answer"}:
+        # Backwards-compatible topic extraction from the pre-theme grammar bank.
+        main=first.get("main","")
+        if "___" in main:
+            obj=main.split("___",1)[1].strip()
+            obj=__import__("re").sub(r"\s+right now[.!?]?$","",obj,flags=__import__("re").I)
+            return "quiz:"+norm(obj)
+        return None
+    if norm(theme)=="everyday actions":
+        from theme_bank import STOCK_THEME
+        parts={STOCK_THEME.get(str(s.get("stock_id"))) for s in script}
+        parts.discard(None)
+        if parts: theme=" + ".join(sorted(parts))
+        else:return None
+    keys=sorted(set(norm(part) for part in theme.split("+") if norm(part)))
+    return "topic:"+"+".join(keys) if keys else None
+
+def used_topics():
+    return transaction(lambda p,rs:{k for r in rs.values() if (k:=topic_key(r))})
+
 def describe(scenes):
     words, sentences, images = [], [], []
     if "wordlist" in scenes[0]:
@@ -47,9 +73,11 @@ def describe(scenes):
     images=sorted(set(images))
     semantic={"words":words,"sentences":sentences,"images":images}
     return dict(semantic, semantic_sha256=digest(semantic), theme=scenes[0].get("theme",scenes[0].get("tag","English practice")),
-                script=scenes, image_sequence=image_sequence)
+                script=scenes, image_sequence=image_sequence, topic_key=topic_key({"script":scenes,"theme":scenes[0].get("theme")}))
 
 def matching(a,b):
+    at,bt=topic_key(a),topic_key(b)
+    if at and at==bt: return "topic"
     if a.get("semantic_sha256") and a.get("semantic_sha256")==b.get("semantic_sha256"): return "semantic"
     for full,prefix in (("content_sha256","content_prefix"),("video_sha256","video_prefix")):
         if a.get(full) and b.get(prefix) and a[full].startswith(b[prefix]): return prefix
@@ -100,10 +128,11 @@ def transaction(fn, retries=12):
 def event(p,kind,day,category,reason):
     put(p,{"id":uuid.uuid4().hex,"status":kind,"day":day,"category":category,"reason":str(reason)[:300],"created_at":now()})
 
-def reserve(day,category,scenes,content_sha):
-    record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved")
+def reserve(day,category,scenes,content_sha,assets=None):
+    record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved",photo_attribution=assets or [])
     def op(p,rs):
         if not (p/"history/bootstrap.json").exists(): raise Unsafe("Legacy migration not complete")
+        if not record.get("topic_key"): raise Unsafe("Lesson must have a concrete topic")
         for r in rs.values():
             if r.get("day")==str(day) and r.get("category")==category and r.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
             cause=matching(record,r)
@@ -187,3 +216,4 @@ def report(day):
 
 def log_error(day,category,reason):
     transaction(lambda p,rs:event(p,"error",day,category,reason))
+

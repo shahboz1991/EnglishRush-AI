@@ -1,0 +1,35 @@
+name: EnglishRush - Theme uniqueness tests
+on:
+  push:
+    branches: [main]
+    paths: ['theme_bank.py', 'history_store.py', 'daily_lessons.py', 'test_history.py', '.github/workflows/theme-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Verify theme uniqueness and publication guard
+        run: python -m unittest -v test_history.py
+      - name: Verify live image lookup and decoding (no publication)
+        run: |
+          python - <<'PY'
+          import theme_bank as b,daily_lessons as d
+          matches=[]
+          for word in ("Cow","Horse","Lion","Elephant","Apple","Carrot"):
+              try:
+                  image=b.resolve(word)
+                  result=d.photo_asset(image)
+                  matches.append(result.size)
+                  print(word,b.ASSETS[image]["source"],result.size)
+              except (b.PhotoUnavailable,OSError,ValueError) as e:
+                  print(word,type(e).__name__)
+          assert matches, "No live Commons photos verified; generation will fail closed or use verified Pexels topics"
+          PY

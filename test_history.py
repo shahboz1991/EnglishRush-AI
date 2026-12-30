@@ -63,9 +63,38 @@ except h.Duplicate: print("duplicate")
         for proc in ps:
             out,err=proc.communicate(timeout=40);self.assertEqual(proc.returncode,0,err);results.append(out.strip())
         self.assertEqual(sorted(results),["duplicate","reserved"])
+    def test_topic_rejected_even_when_words_images_change(self):
+        first=self.scenes()
+        self.reserve(first)
+        other=[dict(scene,theme=first[0]["theme"].upper()) for scene in self.scenes(1)]
+        with self.assertRaisesRegex(h.Duplicate,"topic"):
+            self.reserve(other,"2026-12-31","grammar")
+        self.assertEqual(h.topic_key({"theme":"Fruit + Kitchen tools"}),h.topic_key({"theme":"KITCHEN TOOLS + fruit"}))
+    def test_catalog_topics_are_distinct(self):
+        import theme_bank as bank
+        records=bank.catalog(d.OBJECT_TOPICS)
+        keys=[h.topic_key({"theme":title}) for title,_ in records]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertGreaterEqual(len(keys),200)
+        self.assertTrue(all(len(items)==6 and len({item[0] for item in items})==6 for _,items in records))
+    def test_commons_filters_and_attribution(self):
+        from unittest.mock import patch
+        import theme_bank as bank
+        def photo(pid,license,title):
+            return {"pageid":pid,"title":title,"index":pid,"imageinfo":[{"mime":"image/jpeg","width":1000,"height":1000,"sha1":str(pid),"thumburl":"https://upload.wikimedia.org/test.jpg","descriptionurl":"https://commons.wikimedia.org/wiki/File:Test.jpg","extmetadata":{"LicenseShortName":{"value":license},"LicenseUrl":{"value":"https://creativecommons.org/licenses/by/4.0/"},"Artist":{"value":"Example Author"}}}]}
+        with patch.object(bank,"_get",return_value={"query":{"pages":[photo(1,"CC BY-SA 4.0","File:Cow.jpg"),photo(2,"CC BY 4.0","File:Cow diagram.jpg"),photo(3,"CC BY 4.0","File:Cow pasture.jpg")]}}):
+            bank.resolve.cache_clear()
+            self.assertEqual(bank.resolve("Cow"),"commons:3")
+            self.assertEqual(bank.ASSETS["commons:3"]["artist"],"Example Author")
+            bank.resolve.cache_clear();bank.ASSETS.clear()
+    def test_legacy_grammar_topic(self):
+        old={"theme":"QUICK ENGLISH QUIZ","script":[{"main":"Yesterday, Maya ___ a book."}]}
+        new={"theme":"Reading a book","script":[{"quiz_subject":"a book"}]}
+        self.assertEqual(h.topic_key(old),h.topic_key(new))
     def test_same_sentence(self):
         a={"sentences":["i am reading a book"],"words":["read"],"images":[]}
         b={"sentences":["i am reading a book","another"],"words":["book"],"images":[]}
         self.assertEqual(h.matching(a,b),"sentence")
 
 if __name__=="__main__":unittest.main()
+

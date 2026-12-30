@@ -495,16 +495,17 @@ def unique_pair_sets(topics, ordinal, stride):
     right=picks[rank%len(picks)]
     return [(a,k) for k in left]+[(b,k) for k in right]
 
-def unique_photo_lesson(kind, batch):
+def unique_photo_lesson(kind, batch, attempt=0):
+    import theme_bank
+    bank=theme_bank.catalog(OBJECT_TOPICS)
     ordinal=batch*len(PHOTO_SLOTS)+PHOTO_SLOTS.index(kind)
-    selectors=unique_pair_sets(OBJECT_TOPICS,ordinal,137)
-    items=[OBJECT_TOPICS[a][1][k] for a,k in selectors]
-    theme=" + ".join(OBJECT_TOPICS[a][0] for a in dict.fromkeys(a for a,k in selectors))
+    # Every candidate has its own real topic; the durable history forbids reuse.
+    theme,items=bank[(ordinal+attempt)%len(bank)]
     if kind=="wordlist":
         return [{"wordlist":items,"theme":theme,"reveal":j+1,"voice":word+".","min":2.0}
                 for j,(word,ipa,pid) in enumerate(items)]
     scenes=[]
-    plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears"}
+    plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears","Binoculars","Ski goggles"}
     for number,(word,ipa,pid) in enumerate(items,1):
         question="What are these called?" if word in plurals else "What is this called?"
         common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":number,"rounds":6}
@@ -515,10 +516,11 @@ def unique_photo_lesson(kind, batch):
 def unique_action_lesson(batch):
     selectors=unique_pair_sets(ACTION_TOPICS,batch,137)
     scenes=[]
+    lesson_theme=" + ".join(ACTION_TOPICS[a][0] for a in dict.fromkeys(a for a,k in selectors))
     for n,(a,k) in enumerate(selectors,1):
         theme,items=ACTION_TOPICS[a]
         verb,obj,ipa,tool,subject,motion=items[k]
-        common={"action":motion,"theme":"Everyday actions","tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":n,"rounds":6,"stock_id":STOCK_IDS[theme][k]}
+        common={"action":motion,"theme":lesson_theme,"tool":tool,"subject":subject,"verb":verb,"object":obj,"ipa":ipa,"round":n,"rounds":6,"stock_id":STOCK_IDS[theme][k]}
         scenes.append(dict(common,voice="What am I doing?",min=5.5))
         scenes.append(dict(common,answer=True,voice="I am "+verb+" "+obj+".",min=4.0))
     return scenes
@@ -537,6 +539,31 @@ QUIZ_ACTIONS=[
     ("ride","rides","rode","riding","a bicycle"),("pack","packs","packed","packing","a suitcase"),
     ("learn","learns","learned","learning","a new word"),("fix","fixes","fixed","fixing","a chair"),
     ("watch","watches","watched","watching","a film"),("visit","visits","visited","visiting","a museum"),
+    ("bake","bakes","baked","baking","a cake"),("plant","plants","planted","planting","a tree"),
+    ("fold","folds","folded","folding","a towel"),("sweep","sweeps","swept","sweeping","the floor"),
+    ("brush","brushes","brushed","brushing","the dog’s fur"),("feed","feeds","fed","feeding","the cat"),
+    ("walk","walks","walked","walking","the dog"),("call","calls","called","calling","a friend"),
+    ("catch","catches","caught","catching","a ball"),("throw","throws","threw","throwing","a frisbee"),
+    ("wear","wears","wore","wearing","a jacket"),("tie","ties","tied","tying","a shoelace"),
+    ("paint","paints","painted","painting","a fence"),("build","builds","built","building","a shelf"),
+    ("cut","cuts","cut","cutting","a lemon"),("peel","peels","peeled","peeling","a potato"),
+    ("mix","mixes","mixed","mixing","the dough"),("pour","pours","poured","pouring","some juice"),
+    ("choose","chooses","chose","choosing","a gift"),("wrap","wraps","wrapped","wrapping","a present"),
+    ("check","checks","checked","checking","the weather"),("turn on","turns on","turned on","turning on","the lamp"),
+    ("charge","charges","charged","charging","a phone"),("print","prints","printed","printing","a document"),
+    ("book","books","booked","booking","a hotel room"),("catch","catches","caught","catching","a train"),
+    ("cross","crosses","crossed","crossing","the street"),("climb","climbs","climbed","climbing","a mountain"),
+    ("pitch","pitches","pitched","pitching","a tent"),("collect","collects","collected","collecting","shells"),
+    ("pick","picks","picked","picking","wildflowers"),("observe","observes","observed","observing","a bird"),
+    ("solve","solves","solved","solving","a puzzle"),("practice","practices","practiced","practicing","a new song"),
+    ("study","studies","studied","studying","a map"),("measure","measures","measured","measuring","a table"),
+    ("sharpen","sharpens","sharpened","sharpening","a pencil"),("file","files","filed","filing","the paperwork"),
+    ("order","orders","ordered","ordering","a sandwich"),("taste","tastes","tasted","tasting","the soup"),
+    ("grill","grills","grilled","grilling","a steak"),("freeze","freezes","froze","freezing","some berries"),
+    ("polish","polishes","polished","polishing","a pair of shoes"),("sew","sews","sewed","sewing","a button"),
+    ("knit","knits","knitted","knitting","a scarf"),("hang","hangs","hung","hanging","a coat"),
+    ("pack","packs","packed","packing","a lunchbox"),("unlock","unlocks","unlocked","unlocking","the gate"),
+    ("repair","repairs","repaired","repairing","a bicycle tire"),("inflate","inflates","inflated","inflating","a balloon"),
 ]
 def unique_quiz(batch):
     total=len(QUIZ_NAMES)*len(QUIZ_ACTIONS)*4
@@ -566,16 +593,17 @@ def unique_quiz(batch):
     offset=batch%3
     choices=choices[offset:]+choices[:offset]
     idx=choices.index(correct)
-    return [{"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
+    theme=ing.capitalize()+" "+obj
+    return [{"theme":theme,"quiz_subject":obj,"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"theme":theme,"quiz_subject":obj,"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
 
 def lesson(kind,day,attempt=0):
     # A 02:00 quiz belongs to the preceding morning batch.
     batch=(day-UNIQUE_START).days-(kind=="quiz")
     if batch<0:
         raise ValueError("Old publication date; refusing to regenerate a historical lesson")
-    batch += attempt*2
     if kind in PHOTO_SLOTS:
-        return unique_photo_lesson(kind,batch)
+        return unique_photo_lesson(kind,batch,attempt)
+    batch += attempt*2
     if kind in {"quiz","quiz2"}:
         # One real-action and one grammar quiz in each batch, alternating slots.
         return unique_action_lesson(batch) if attempt < 80 and (batch%2==0)==(kind=="quiz") else unique_quiz(batch + (1 if kind=="quiz" else 0))
@@ -714,8 +742,9 @@ def photo_asset(pid):
     if p and p.is_file():
         raw=p.read_bytes()
     else:
-        url=f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1000"
-        req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+        import theme_bank
+        url=theme_bank.ASSETS[pid]["url"] if pid in theme_bank.ASSETS else f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1000"
+        req=urllib.request.Request(url,headers={"User-Agent":"EnglishRush/1.0 (https://github.com/shahboz1991/EnglishRush-AI)" if pid in theme_bank.ASSETS else "Mozilla/5.0"})
         with urllib.request.urlopen(req,timeout=45) as response:
             raw=response.read(15*1024*1024)
     with Image.open(io.BytesIO(raw)) as source:
@@ -1016,16 +1045,32 @@ def countdown_pcm():
 
 def generate(kind,day,mute=False):
     import history_store as history
+    import theme_bank
     record=None
-    for attempt in range(400):
+    used_topics=history.used_topics() if not mute else set()
+    commons_down=False
+    for attempt in range(len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else 1000):
         scenes=lesson(kind,day,attempt)
-        if mute: break
+        if not mute and history.topic_key({"script":scenes,"theme":scenes[0].get("theme")}) in used_topics: continue
+        if commons_down and "query:" in json.dumps(scenes): continue
         try:
-            record=history.reserve(day,kind,scenes,content_signature(scenes)[1])
+            theme_bank.resolve_scenes(scenes)
+            credit,details=theme_bank.attribution(scenes)
+            if len(credit)>1650: raise theme_bank.PhotoUnavailable("Image credits too long")
+            # Verify downloadability and decoding before consuming the topic in the permanent ledger.
+            try:
+                for asset in details: photo_asset(asset["id"])
+            except (OSError,ValueError) as exc:
+                raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
+            if mute: break
+            record=history.reserve(day,kind,scenes,content_signature(scenes)[1],assets=details)
             break
         except history.Duplicate:
             continue
-    else: raise RuntimeError("Unique content bank exhausted; refusing recycled material")
+        except theme_bank.PhotoUnavailable as exc:
+            if "lookup unavailable" in str(exc) or "could not be downloaded" in str(exc): commons_down=True
+            continue
+    else: raise RuntimeError("Fresh topic or verified photos unavailable; refusing recycled material")
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
@@ -1102,18 +1147,21 @@ def generate(kind,day,mute=False):
     if "object_photo" in scenes[0]: title="What is this called? Six words: "+scenes[0]["theme"]
     elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
-    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels.\n" if "object_photo" in scenes[0] or kind=="wordlist" else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    if "quiz_subject" in scenes[0]: title+=": "+scenes[0]["theme"]
+    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+credit+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind=="wordlist" else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     import hashlib
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "photo_sources":([f"https://www.pexels.com/photo/{pid}/" for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(f"https://www.pexels.com/photo/{s['object_photo']}/" for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":mute,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind=="wordlist" else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist"]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
     if a.preview:
         OUT.mkdir(exist_ok=True)
-        for i,s in enumerate(lesson(a.category,day)):frame(s,i,len(lesson(a.category,day)),0.3).resize((540,960)).save(OUT/f"{a.category}-{i}.png")
+        import theme_bank
+        scenes=theme_bank.resolve_scenes(lesson(a.category,day))
+        for i,s in enumerate(scenes):frame(s,i,len(scenes),0.3).resize((540,960)).save(OUT/f"{a.category}-{i}.png")
     else:
         import history_store as history
         for retry in range(5):
@@ -1122,4 +1170,5 @@ if __name__=="__main__":
                 break
             except history.Duplicate:
                 if retry==4: raise
+
 
