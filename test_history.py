@@ -105,9 +105,33 @@ class HistoryTests(unittest.TestCase):
             valid={"style_policy":d.NEW_STYLE,
                    "lesson_format":"action-v2" if action else "naming-v4" if cat in d.NAMING_SLOTS else "vocabulary-v4",
                    "stock_sources" if action else "photo_sources":[str(i) for i in range(n)],"duration":27}
+            if cat in d.NAMING_SLOTS:
+                with self.assertRaises(ValueError):d.validate_slot_format(valid,cat)
+                valid["first_photo_visible_policy"]=1
             d.validate_slot_format(valid,cat)
             invalid=dict(valid,style_policy=None)
             with self.assertRaises(ValueError):d.validate_slot_format(invalid,cat)
+    def test_naming_first_encoded_photo(self):
+        from unittest.mock import patch
+        from PIL import Image, ImageDraw
+        import shutil
+        if not shutil.which("ffmpeg"):self.skipTest("ffmpeg unavailable")
+        card=Image.new("RGBA",(770,770),(177,92,37,255))
+        draw=ImageDraw.Draw(card)
+        draw.ellipse((100,100,650,650),fill="#216838")
+        draw.rounded_rectangle((0,0,769,769),radius=32,outline="#000000",width=15)
+        scene={"object_photo":1,"question":"What is this called?","theme":"Test","round":1,"rounds":6,"duration":5}
+        with patch.object(d,"object_card",return_value=card):
+            first=d.object_frame(scene,0,12,0)
+            self.assertEqual(first.getpixel((540,895)),(33,104,56))
+            self.assertEqual(d.object_frame(scene,2,12,0).getpixel((540,895)),(245,230,211))
+            for name,img in [("correct",first),("blank",Image.new("RGB",(d.W,d.H),d.LESSON_BG))]:
+                f=Path(self.tmp.name)/(name+".png");v=f.with_suffix(".mp4")
+                img.save(f)
+                subprocess.run(["ffmpeg","-v","error","-y","-loop","1","-i",str(f),"-t","0.2","-r","30","-c:v","libx264","-pix_fmt","yuv420p",str(v)],check=True)
+                if name=="correct":d.verify_naming_cover(v,1)
+                else:
+                    with self.assertRaises(ValueError):d.verify_naming_cover(v,1)
     def test_vocabulary_grid_layout(self):
         from unittest.mock import patch
         from PIL import Image
