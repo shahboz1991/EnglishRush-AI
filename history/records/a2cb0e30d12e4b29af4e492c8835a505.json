@@ -23,7 +23,10 @@
     "photo:6913493",
     "photo:9413772"
   ],
+  "instagram_media_id": "17958782067349469",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-30T16:41:24.064590+00:00",
   "script": [
     {
       "ipa": "ˈwɔtərɪŋ kæn",
@@ -166,7 +169,7 @@
   ],
   "semantic_sha256": "34a73dc817dcd2b91b6cce3a535e234e7e6e033633419e01b6a8ed693f5711ca",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "In the garden",
   "topic_key": "topic:in the garden",
   "topic_reuse": false,
