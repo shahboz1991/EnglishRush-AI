@@ -1,0 +1,178 @@
+{
+  "category": "naming2",
+  "content_sha256": "07a6be7a4436507133697a2e49195fed299a621e4345d9a0fbc259bf38c2df60",
+  "created_at": "2026-12-30T13:53:23.602091+00:00",
+  "day": "2026-12-30",
+  "id": "a2cb0e30d12e4b29af4e492c8835a505",
+  "image_sequence": [
+    "photo:6913493",
+    "photo:37397141",
+    "photo:5218004",
+    "photo:4894631",
+    "photo:9413772",
+    "photo:4270181"
+  ],
+  "images": [
+    "photo:37397141",
+    "photo:4270181",
+    "photo:4894631",
+    "photo:5218004",
+    "photo:6913493",
+    "photo:9413772"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "ipa": "ˈwɔtərɪŋ kæn",
+      "main": "Watering can",
+      "min": 5.0,
+      "object_photo": 6913493,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈwɔtərɪŋ kæn",
+      "main": "Watering can",
+      "min": 2.0,
+      "object_photo": 6913493,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "Watering can."
+    },
+    {
+      "ipa": "ˈflaʊərpɑts",
+      "main": "Flowerpots",
+      "min": 5.0,
+      "object_photo": 37397141,
+      "question": "What are these called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈflaʊərpɑts",
+      "main": "Flowerpots",
+      "min": 2.0,
+      "object_photo": 37397141,
+      "question": "What are these called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "Flowerpots."
+    },
+    {
+      "ipa": "ˈtraʊəl",
+      "main": "Trowel",
+      "min": 5.0,
+      "object_photo": 5218004,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtraʊəl",
+      "main": "Trowel",
+      "min": 2.0,
+      "object_photo": 5218004,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "Trowel."
+    },
+    {
+      "ipa": "reɪk",
+      "main": "Rake",
+      "min": 5.0,
+      "object_photo": 4894631,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "reɪk",
+      "main": "Rake",
+      "min": 2.0,
+      "object_photo": 4894631,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "Rake."
+    },
+    {
+      "ipa": "ˈɡɑrdənɪŋ ɡlʌvz",
+      "main": "Gardening gloves",
+      "min": 5.0,
+      "object_photo": 9413772,
+      "question": "What are these called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡɑrdənɪŋ ɡlʌvz",
+      "main": "Gardening gloves",
+      "min": 2.0,
+      "object_photo": 9413772,
+      "question": "What are these called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "Gardening gloves."
+    },
+    {
+      "ipa": "ˈpruːnɪŋ ʃɪrz",
+      "main": "Pruning shears",
+      "min": 5.0,
+      "object_photo": 4270181,
+      "question": "What are these called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpruːnɪŋ ʃɪrz",
+      "main": "Pruning shears",
+      "min": 2.0,
+      "object_photo": 4270181,
+      "question": "What are these called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "In the garden",
+      "voice": "Pruning shears."
+    }
+  ],
+  "semantic_sha256": "34a73dc817dcd2b91b6cce3a535e234e7e6e033633419e01b6a8ed693f5711ca",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "In the garden",
+  "topic_key": "topic:in the garden",
+  "topic_reuse": false,
+  "words": [
+    "flowerpots",
+    "gardening gloves",
+    "pruning shears",
+    "rake",
+    "trowel",
+    "watering can"
+  ]
+}
