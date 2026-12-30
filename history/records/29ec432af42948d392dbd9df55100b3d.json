@@ -1,5 +1,7 @@
 {
   "category": "action2",
+  "claimed_at": "2026-12-30T20:33:02.479236+00:00",
+  "container_id": "17933014356224192",
   "content_sha256": "fe31aa2f84b9b8a44106a003ab337467ea528818ae90f8e02e41e81afa606f9d",
   "created_at": "2026-12-30T13:53:06.759016+00:00",
   "day": "2026-12-31",
@@ -219,10 +221,11 @@
     "i am stretching my muscles",
     "i am throwing with my hand"
   ],
-  "status": "generated",
+  "status": "publishing",
   "theme": "At the gym",
   "topic_key": "topic:at the gym",
   "topic_reuse": false,
+  "upload_sha256": "c9a9e2fe2429f220e194a954b06ed6d9c7d3343209ba843278e0df2b59e04e3d",
   "video_sha256": "28ca09b8d0c651b65955387d9bbfbff811ace8c211d33863308a429a7b4a7e75",
   "words": [
     "exercising with weights",
