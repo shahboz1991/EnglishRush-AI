@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mirror:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || vars.ENABLE_FACEBOOK_PUBLISH == 'true' }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || vars.ENABLE_FACEBOOK_PUBLISH != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -64,7 +64,7 @@ jobs:
           PY
           elif [ "$EVENT" = workflow_dispatch ] && [ "$PUBLISH" != true ]; then
             python facebook_mirror_queue.py --verify-only
-          elif [ "$ENABLED" = true ]; then
+          elif [ "$ENABLED" != false ]; then
             if [ "$EVENT" = workflow_run ]; then
               python facebook_mirror_queue.py --run "$SOURCE_RUN"
             else
