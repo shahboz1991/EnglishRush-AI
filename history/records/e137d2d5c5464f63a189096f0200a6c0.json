@@ -35,7 +35,10 @@
     "photo:7772534",
     "photo:7917565"
   ],
+  "instagram_media_id": "18134978960488722",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-30T22:39:26.627771+00:00",
   "script": [
     {
       "grid_v4": true,
@@ -868,7 +871,7 @@
   ],
   "semantic_sha256": "1bfd0ace82f48fbfa98637a4690fb000d85330fa2ac71202165696878bdabfc4",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "School supplies + Technology",
   "topic_key": "topic:school supplies+technology",
   "topic_reuse": false,
