@@ -1,5 +1,7 @@
 {
   "category": "action1",
+  "claimed_at": "2026-12-30T14:18:21.968626+00:00",
+  "container_id": "17932932987224192",
   "content_sha256": "b968953d3768218b585cae121bc0842b6d357e0f9dc62ff20db95fda4b60e27c",
   "created_at": "2026-12-30T13:53:09.501509+00:00",
   "day": "2026-12-30",
@@ -219,10 +221,11 @@
     "i am measuring with a ruler",
     "i am writing notes"
   ],
-  "status": "generated",
+  "status": "publishing",
   "theme": "At school",
   "topic_key": "topic:at school",
   "topic_reuse": false,
+  "upload_sha256": "3e3113d796b03f9c06e22fcfc6631e4f975065c1021d0d01b9c3ff48a854b9c0",
   "video_sha256": "a3c8781b916a6e64f25ca75665fe30de14e169f0219075ae9cc6d34c32d3cd05",
   "words": [
     "cutting with scissors",
