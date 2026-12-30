@@ -1,5 +1,8 @@
 name: EnglishRush - Facebook Reels
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/facebook-publication.yml', '.github/facebook-verification-request.json']
   workflow_run:
     workflows: ["EnglishRush - Auto Publication"]
     branches: [main]
@@ -24,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mirror:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_FACEBOOK_PUBLISH == 'true' }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || vars.ENABLE_FACEBOOK_PUBLISH == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -42,7 +45,7 @@ jobs:
           INPUT_RUN: ${{ inputs.source_run_id }}
           SOURCE_RUN: ${{ github.event.workflow_run.id }}
         run: |
-          if [ "$EVENT" = workflow_dispatch ] && [ "$PUBLISH" != true ]; then
+          if [ "$EVENT" = push ] || { [ "$EVENT" = workflow_dispatch ] && [ "$PUBLISH" != true ]; }; then
             python facebook_mirror_queue.py --verify-only
           elif [ "$ENABLED" = true ]; then
             if [ "$EVENT" = workflow_run ]; then
