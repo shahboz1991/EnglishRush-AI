@@ -750,6 +750,8 @@ def validate_slot_format(manifest,category):
         sources=manifest.get("stock_sources" if category in ACTION_SLOTS else "photo_sources",[])
         if len(sources)!=(12 if category=="vocabulary" else 6) or len(set(sources))!=len(sources):
             raise ValueError("Missing distinct real media for new format")
+        if category in NAMING_SLOTS and manifest.get("first_photo_visible_policy")!=1:
+            raise ValueError("Naming Reel must have the first photo visible in the encoded opening frame")
         if category=="vocabulary" and not 24<=manifest.get("duration",0)<=30:
             raise ValueError("Vocabulary must last 24–30 seconds")
         return
@@ -966,6 +968,11 @@ def object_frame(scene,n,total,progress):
     if answer:
         scale=1-.14*ease_out(exit_t)
         alpha=1-ease_out(exit_t)
+    elif n==0:
+        # The cover is the opening video frame: the first object must already
+        # be fully visible, at its final size. Preserve later transitions.
+        scale=1.0
+        alpha=1.0
     else:
         scale=pop_motion(elapsed/.36)
         alpha=ease_out(elapsed/.16)
@@ -992,6 +999,27 @@ def object_frame(scene,n,total,progress):
             d.text((540,1440),str(remaining),font=font(82),fill=NAVY,anchor="mm")
     center(d,f"{scene['round']} / {scene['rounds']}",1610,35,BLUE)
     return im
+
+def verify_naming_cover(video, first_photo):
+    """Reject an encoded first frame that lacks the independently composited photo."""
+    import io
+    from PIL import ImageChops, ImageStat
+    raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(video),"-map","0:v:0",
+                                 "-frames:v","1","-f","image2pipe","-vcodec","png","pipe:1"])
+    with Image.open(io.BytesIO(raw)) as decoded:
+        actual=decoded.convert("RGB")
+    if actual.size!=(W,H):
+        raise ValueError("Invalid naming video dimensions")
+    reference=Image.new("RGB",(W,H),LESSON_BG)
+    paste_animated(reference,object_card(first_photo),540,895,1.0,1.0)
+    region=(155,510,925,1280)
+    a=actual.crop(region).resize((128,128),Image.Resampling.LANCZOS)
+    b=reference.crop(region).resize((128,128),Image.Resampling.LANCZOS)
+    difference=max(ImageStat.Stat(ImageChops.difference(a,b)).mean)
+    border=max(ImageStat.Stat(actual.crop((350,512,730,522))).mean)
+    if difference>12 or border>80:
+        raise ValueError("Naming first frame is missing the complete photo and black border")
+    print(f"Verified first naming photo at frame 0 (difference {difference:.2f})",flush=True)
 
 @lru_cache(maxsize=64)
 def wordlist_card(pid):
@@ -1390,6 +1418,8 @@ def generate(kind,day,mute=False,test_only=False):
             close_stock(stock_proc)
             proc.stdin.close()
             if proc.wait():raise RuntimeError("FFmpeg failed")
+    if kind in NAMING_SLOTS:
+        verify_naming_cover(OUT/"reel.mp4",scenes[0]["object_photo"])
     title={"vocab":"Learn eight English words with pictures","grammar":"Can you fix this English mistake?","phrases":"Sound more natural in English","quiz":"Test your English","grammar2":"Can you fix this English mistake?","quiz2":"Test your English","wordlist":"Six useful English words"}.get(kind,"Learn American English")
     if kind=="vocabulary": title="12 English words: "+scenes[0]["theme"]
     if kind=="wordlist": title="Six useful English words: "+scenes[0]["theme"]
@@ -1402,7 +1432,7 @@ def generate(kind,day,mute=False,test_only=False):
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"first_photo_visible_policy":1 if kind in NAMING_SLOTS else None,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist",*NEW_SLOTS]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true");ap.add_argument("--dry-run",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)
