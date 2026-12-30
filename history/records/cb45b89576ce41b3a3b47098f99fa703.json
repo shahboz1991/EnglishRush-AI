@@ -23,7 +23,10 @@
     "photo:7214922",
     "photo:9822738"
   ],
+  "instagram_media_id": "18371273869218769",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-30T18:18:35.471146+00:00",
   "script": [
     {
       "ipa": "ˈæpəl",
@@ -166,7 +169,7 @@
   ],
   "semantic_sha256": "b58ed5a2ba9c2e5af930a519f4501eb199a6dfd7cc306b532c068da15f0261a0",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Fruit",
   "topic_key": "topic:fruit",
   "topic_reuse": false,
