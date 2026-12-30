@@ -3,6 +3,7 @@
   "content_sha256": "7599707e2298bd50635c9b5d5d946772d46b80167b1895aa9238d6f34fc3cdb6",
   "created_at": "2026-12-30T12:35:13.227038+00:00",
   "day": "2026-12-30",
+  "generated_at": "2026-12-30T12:35:45.849937+00:00",
   "id": "dba5d1673e164504b6ec79eb34b0f6f8",
   "image_sequence": [
     "photo:5514757",
@@ -252,8 +253,9 @@
   ],
   "semantic_sha256": "df1d3271fcd2d4a09c5e5296bbef53e3ae03f892218e82b48969d677ab3b8343",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Kitchen tools + Fruit",
+  "video_sha256": "39d85f49fe6e78e216361c53fe1379473c54030c7b48f36299df0fafe04c181e",
   "words": [
     "kettle",
     "pears",
