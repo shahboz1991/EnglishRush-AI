@@ -3,6 +3,7 @@
   "content_sha256": "0b9d960d6f160cc6cb1a44a18e60e3e485fee74623b9aef568c863ee01cb78cc",
   "created_at": "2026-12-31T11:36:23.642787+00:00",
   "day": "2027-01-02",
+  "generated_at": "2026-12-31T11:37:33.099152+00:00",
   "id": "01cc97a8b8944557b5895de704925432",
   "image_sequence": [
     "stock:8160064",
@@ -218,10 +219,11 @@
     "i am growing a flower",
     "i am sipping some milk"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Morning routine + In the garden",
   "topic_key": "topic:in the garden+morning routine",
   "topic_reuse": false,
+  "video_sha256": "901a41c10bc6a0e473de3dfaec450336d022bcdb2aa9f924282b25c2ddaf3113",
   "visual_fingerprints": {
     "stock:6804280": [
       "9c1c4bd26179e34e",
