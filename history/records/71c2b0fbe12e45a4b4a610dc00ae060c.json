@@ -4,6 +4,7 @@
   "created_at": "2026-12-31T11:41:57.844418+00:00",
   "day": "2027-01-03",
   "fresh_topics_checked": 403,
+  "generated_at": "2026-12-31T11:42:29.562421+00:00",
   "id": "71c2b0fbe12e45a4b4a610dc00ae060c",
   "image_sequence": [
     "photo:commons:2c3b14d3505b3fac8f09008aa76995ea7808c3b3",
@@ -219,11 +220,12 @@
   ],
   "semantic_sha256": "29cdd48ba459544be034757914eee47cabe103c8a98a0949a67e8c450a61865e",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Desserts + Tropical fruit + Berries",
   "topic_key": "topic:berries+desserts+tropical fruit",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "video_sha256": "d5238b6beaf2d7a9778aa136196fc356328093090fef8451648aca41f5f228e5",
   "visual_fingerprints": {
     "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7": [
       "07387c7cfc986766"
