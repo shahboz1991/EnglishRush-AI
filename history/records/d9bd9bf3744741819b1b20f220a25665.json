@@ -1,0 +1,233 @@
+{
+  "category": "naming1",
+  "content_sha256": "2db6e7b52b5d7b99f912c1b8f79e0df0a4086aae59aac443230b059d6cd428d6",
+  "created_at": "2026-12-31T11:35:18.028663+00:00",
+  "day": "2027-01-05",
+  "id": "d9bd9bf3744741819b1b20f220a25665",
+  "image_sequence": [
+    "photo:commons:7f5fefa3bd447f5fa0334181f3d73fd149851ea0",
+    "photo:commons:8da8cbfa37fbfefebf76309253dceb32d1ee426b",
+    "photo:commons:e3628d0a808ef00ce65677b2de02b3a8108b9fda",
+    "photo:commons:34500e7c60934277c2265de9cf349952805f8b0c",
+    "photo:commons:f3180c49f5204ed5ef3660a7bfd9d9fe89d6f8f6",
+    "photo:commons:d84bfd83b20b98c7f399cfeedff5de9d3f07cdae"
+  ],
+  "images": [
+    "photo:commons:34500e7c60934277c2265de9cf349952805f8b0c",
+    "photo:commons:7f5fefa3bd447f5fa0334181f3d73fd149851ea0",
+    "photo:commons:8da8cbfa37fbfefebf76309253dceb32d1ee426b",
+    "photo:commons:d84bfd83b20b98c7f399cfeedff5de9d3f07cdae",
+    "photo:commons:e3628d0a808ef00ce65677b2de02b3a8108b9fda",
+    "photo:commons:f3180c49f5204ed5ef3660a7bfd9d9fe89d6f8f6"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "David Revoy",
+      "id": "commons:7f5fefa3bd447f5fa0334181f3d73fd149851ea0",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carrot_from_Pepper%26Carrot.jpg",
+      "title": "File:Carrot from Pepper&Carrot.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Carrot_from_Pepper%26Carrot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Jon Sullivan",
+      "id": "commons:8da8cbfa37fbfefebf76309253dceb32d1ee426b",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Fractal_Broccoli.jpg",
+      "title": "File:Fractal Broccoli.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Fractal_Broccoli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "User: (WT-shared) Minor traveler at wts wikivoyage",
+      "id": "commons:e3628d0a808ef00ce65677b2de02b3a8108b9fda",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Fairmount-bagel.JPG",
+      "title": "File:Fairmount-bagel.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Fairmount-bagel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Louise Ayres Garnett, Author. Hope Dunlap, Illustrator.",
+      "id": "commons:34500e7c60934277c2265de9cf349952805f8b0c",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Muffin_Shop_1910_71.jpg",
+      "title": "File:The Muffin Shop 1910 71.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/The_Muffin_Shop_1910_71.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "snowpea&bokchoi",
+      "id": "commons:f3180c49f5204ed5ef3660a7bfd9d9fe89d6f8f6",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Charleys_Chocolate_Hazelnut_MilkShake.jpg",
+      "title": "File:Charleys Chocolate Hazelnut MilkShake.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Charleys_Chocolate_Hazelnut_MilkShake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Julian Burgess from New York, United States",
+      "id": "commons:d84bfd83b20b98c7f399cfeedff5de9d3f07cdae",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_sesame_milkshake.jpg",
+      "title": "File:Black sesame milkshake.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Black_sesame_milkshake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈkærət",
+      "main": "Carrot",
+      "min": 5.0,
+      "object_photo": "commons:7f5fefa3bd447f5fa0334181f3d73fd149851ea0",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkærət",
+      "main": "Carrot",
+      "min": 2.0,
+      "object_photo": "commons:7f5fefa3bd447f5fa0334181f3d73fd149851ea0",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "Carrot."
+    },
+    {
+      "ipa": "ˈbrɑkəli",
+      "main": "Broccoli",
+      "min": 5.0,
+      "object_photo": "commons:8da8cbfa37fbfefebf76309253dceb32d1ee426b",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbrɑkəli",
+      "main": "Broccoli",
+      "min": 2.0,
+      "object_photo": "commons:8da8cbfa37fbfefebf76309253dceb32d1ee426b",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "Broccoli."
+    },
+    {
+      "ipa": "ˈbeɪɡəl",
+      "main": "Bagel",
+      "min": 5.0,
+      "object_photo": "commons:e3628d0a808ef00ce65677b2de02b3a8108b9fda",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbeɪɡəl",
+      "main": "Bagel",
+      "min": 2.0,
+      "object_photo": "commons:e3628d0a808ef00ce65677b2de02b3a8108b9fda",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "Bagel."
+    },
+    {
+      "ipa": "ˈmʌfɪn",
+      "main": "Muffin",
+      "min": 5.0,
+      "object_photo": "commons:34500e7c60934277c2265de9cf349952805f8b0c",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈmʌfɪn",
+      "main": "Muffin",
+      "min": 2.0,
+      "object_photo": "commons:34500e7c60934277c2265de9cf349952805f8b0c",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "Muffin."
+    },
+    {
+      "ipa": "ˈheɪzəlnʌt",
+      "main": "Hazelnut",
+      "min": 5.0,
+      "object_photo": "commons:f3180c49f5204ed5ef3660a7bfd9d9fe89d6f8f6",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈheɪzəlnʌt",
+      "main": "Hazelnut",
+      "min": 2.0,
+      "object_photo": "commons:f3180c49f5204ed5ef3660a7bfd9d9fe89d6f8f6",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "Hazelnut."
+    },
+    {
+      "ipa": "ˈsɛsəmi",
+      "main": "Sesame",
+      "min": 5.0,
+      "object_photo": "commons:d84bfd83b20b98c7f399cfeedff5de9d3f07cdae",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈsɛsəmi",
+      "main": "Sesame",
+      "min": 2.0,
+      "object_photo": "commons:d84bfd83b20b98c7f399cfeedff5de9d3f07cdae",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Vegetables + Bakery + Nuts and seeds",
+      "voice": "Sesame."
+    }
+  ],
+  "semantic_sha256": "95f26fd97fd0b510330598df0af8b010dd4b42dffaee095095162e12ef78c1d7",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Vegetables + Bakery + Nuts and seeds",
+  "topic_key": "topic:bakery+nuts and seeds+vegetables",
+  "topic_reuse": false,
+  "words": [
+    "bagel",
+    "broccoli",
+    "carrot",
+    "hazelnut",
+    "muffin",
+    "sesame"
+  ]
+}
