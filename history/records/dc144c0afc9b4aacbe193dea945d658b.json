@@ -222,6 +222,38 @@
   "theme": "At home and on the go",
   "topic_key": "topic:at home and on the go",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:4440704": [
+      "346cc9ceecf9b131",
+      "3c71dfdef3f3f230",
+      "3469d9e3ce93f763"
+    ],
+    "stock:6586059": [
+      "2b1b7862c2985b5a",
+      "235b586be3c8195e",
+      "2b9350c6ca99531a"
+    ],
+    "stock:6651196": [
+      "181801041d89c0e1",
+      "1fc7a6331b1b1b13",
+      "d8b438b999c9e1e1"
+    ],
+    "stock:6872065": [
+      "0679d6cb7b0c0d76",
+      "0d8cce6d3bfcc232",
+      "d964c44b18f8c809"
+    ],
+    "stock:7429828": [
+      "5c3d4d4c6d8d8d3c",
+      "3c3d4d4c4d8d8d2c",
+      "3c3d4d4c4d0d8d2c"
+    ],
+    "stock:7646797": [
+      "97bf79c32fc01214",
+      "96144f6f634c8c16",
+      "020203fff0010120"
+    ]
+  },
   "words": [
     "ironing a shirt",
     "packing a suitcase",
