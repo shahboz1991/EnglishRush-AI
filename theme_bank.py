@@ -48,6 +48,22 @@ BANK = [
 ("places","Construction site","Excavator|ˈɛkskəveɪtər;Bulldozer|ˈbʊlˌdoʊzər;Crane|kreɪn;Cement mixer|səˈmɛnt ˈmɪksər;Wheelbarrow|ˈwilˌbæroʊ;Hard hat|hɑrd hæt"),
 ]
 
+# Extendable subject catalog: each candidate still goes through licensed photo lookup.
+BANK += [
+("tools","Workshop hand tools","Hammer|ˈhæmər;Screwdriver|ˈskruˌdraɪvər;Wrench|rɛntʃ;Chisel|ˈtʃɪzəl;Handsaw|ˈhændˌsɔ;Vise|vaɪs"),
+("tools","Sewing tools","Thimble|ˈθɪmbəl;Needle|ˈnidəl;Spool|spul;Seam ripper|sim ˈrɪpər;Pincushion|ˈpɪnˌkʊʃən;Measuring tape|ˈmɛʒərɪŋ teɪp"),
+("food","Tropical fruit","Pineapple|ˈpaɪnˌæpəl;Papaya|pəˈpaɪə;Guava|ˈɡwɑvə;Passion fruit|ˈpæʃən frut;Dragon fruit|ˈdræɡən frut;Lychee|ˈlitʃi"),
+("food","Berries","Blueberry|ˈbluˌbɛri;Raspberry|ˈræzˌbɛri;Blackberry|ˈblækˌbɛri;Cranberry|ˈkrænˌbɛri;Gooseberry|ˈɡusˌbɛri;Currant|ˈkɜrənt"),
+("animals","Reptiles","Chameleon|kəˈmiliən;Iguana|ɪˈɡwɑnə;Crocodile|ˈkrɑkəˌdaɪl;Gecko|ˈɡɛkoʊ;Tortoise|ˈtɔrtəs;Cobra|ˈkoʊbrə"),
+("animals","Wetland birds","Heron|ˈhɛrən;Pelican|ˈpɛlɪkən;Stork|stɔrk;Swan|swɑn;Kingfisher|ˈkɪŋˌfɪʃər;Cormorant|ˈkɔrmərənt"),
+("places","Architecture details","Balcony|ˈbælkəni;Column|ˈkɑləm;Archway|ˈɑrtʃˌweɪ;Dome|doʊm;Shutter|ˈʃʌtər;Gutter|ˈɡʌtər"),
+("outdoors","Garden tools","Spade|speɪd;Trowel|ˈtraʊəl;Rake|reɪk;Hoe|hoʊ;Watering can|ˈwɔtərɪŋ kæn;Garden hose|ˈɡɑrdən hoʊz"),
+("culture","Orchestra instruments","Cello|ˈtʃɛloʊ;Clarinet|ˌklærəˈnɛt;Oboe|ˈoʊboʊ;Bassoon|bəˈsun;Trombone|trɑmˈboʊn;Tuba|ˈtubə"),
+("culture","Board games","Chessboard|ˈtʃɛsˌbɔrd;Dice|daɪs;Domino|ˈdɑməˌnoʊ;Playing card|ˈpleɪɪŋ kɑrd;Backgammon board|ˈbækˌɡæmən bɔrd;Checker|ˈtʃɛkər"),
+("style","Jewelry","Pendant|ˈpɛndənt;Earring|ˈɪrɪŋ;Ring|rɪŋ;Cufflink|ˈkʌfˌlɪŋk;Anklet|ˈæŋklət;Tiara|tiˈærə"),
+("transport","Vehicle parts","Steering wheel|ˈstɪrɪŋ wil;Windshield|ˈwɪndˌʃild;Headlight|ˈhɛdˌlaɪt;Bumper|ˈbʌmpər;Exhaust pipe|ɪɡˈzɔst paɪp;Hubcap|ˈhʌbˌkæp"),
+]
+
 # Individually checked stock catalogue pages; do not replace with fuzzy searches.
 CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225}
 
