@@ -222,6 +222,26 @@
   "theme": "Desserts + Tropical fruit + Berries",
   "topic_key": "topic:berries+desserts+tropical fruit",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7": [
+      "07387c7cfc986766"
+    ],
+    "photo:commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb": [
+      "3261f1e1e1f051f3"
+    ],
+    "photo:commons:2a81fdb7a3f2f46b4120824f266860d9252e2da4": [
+      "997779f4fc9cb9dc"
+    ],
+    "photo:commons:4ff1382e83fe29d47ef05416d13c735da55f52c8": [
+      "49963e3198ec4b3c"
+    ],
+    "photo:commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446": [
+      "24326361e068c90f"
+    ],
+    "photo:commons:5ed68386d4c3ad10962565b7f3d40283b702693e": [
+      "99d3c34725998cc4"
+    ]
+  },
   "words": [
     "brownie",
     "cheesecake",
