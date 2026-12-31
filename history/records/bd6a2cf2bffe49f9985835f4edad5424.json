@@ -21,6 +21,7 @@
     "stock:8362660"
   ],
   "photo_attribution": [],
+  "reason": "Verified stock clip unavailable: 8362660",
   "script": [
     {
       "action": "real",
@@ -218,7 +219,7 @@
     "i am pouring coffee",
     "i am washing my hands"
   ],
-  "status": "reserved",
+  "status": "asset_unavailable",
   "theme": "Food and care",
   "topic_key": "topic:food and care",
   "topic_reuse": false,
