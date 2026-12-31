@@ -1,0 +1,233 @@
+{
+  "category": "naming1",
+  "content_sha256": "96f45e90ca3be0cbac1c852b7d50c49e02fd9c55d43b8d35540d367a367f3981",
+  "created_at": "2026-12-31T11:34:06.903038+00:00",
+  "day": "2027-01-02",
+  "id": "9a72efa9cef94099b96a0ed6ee6f0b0c",
+  "image_sequence": [
+    "photo:commons:57041bf29b8b739ce1a164fa81bd62448604452e",
+    "photo:commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769",
+    "photo:commons:52f95b7ad77ea8bee4f6fa15f9daf96cfd006759",
+    "photo:commons:d4b93fea7327a7d34bcb31486e04aebd46cbce91",
+    "photo:commons:c95f7b9f9ef442289f1e9e1981b2cd7822f9b80b",
+    "photo:commons:d905162e84bf2430605049cd6bca571d08595b7a"
+  ],
+  "images": [
+    "photo:commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769",
+    "photo:commons:52f95b7ad77ea8bee4f6fa15f9daf96cfd006759",
+    "photo:commons:57041bf29b8b739ce1a164fa81bd62448604452e",
+    "photo:commons:c95f7b9f9ef442289f1e9e1981b2cd7822f9b80b",
+    "photo:commons:d4b93fea7327a7d34bcb31486e04aebd46cbce91",
+    "photo:commons:d905162e84bf2430605049cd6bca571d08595b7a"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "s58y",
+      "id": "commons:57041bf29b8b739ce1a164fa81bd62448604452e",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:M27_--_Dumbbell_Nebula_(100%25_crop)_(4321017774).jpg",
+      "title": "File:M27 -- Dumbbell Nebula (100% crop) (4321017774).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/M27_--_Dumbbell_Nebula_%28100%25_crop%29_%284321017774%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Raybellrich",
+      "id": "commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:A_barbell_navel_jewellery_in_deep_navel.jpg",
+      "title": "File:A barbell navel jewellery in deep navel.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/A_barbell_navel_jewellery_in_deep_navel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Unknown",
+      "id": "commons:52f95b7ad77ea8bee4f6fa15f9daf96cfd006759",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Landy_treadmill_1954_(2).jpg",
+      "title": "File:John Landy treadmill 1954 (2).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/John_Landy_treadmill_1954_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Илья Силивеев",
+      "id": "commons:d4b93fea7327a7d34bcb31486e04aebd46cbce91",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Irkutsk_Region_Open_Championsip_Kettlebell_Sport_2014.jpg",
+      "title": "File:Irkutsk Region Open Championsip Kettlebell Sport 2014.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Irkutsk_Region_Open_Championsip_Kettlebell_Sport_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "JD Lasica from Pleasanton, CA, US",
+      "id": "commons:c95f7b9f9ef442289f1e9e1981b2cd7822f9b80b",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jump_rope_(3627348761).jpg",
+      "title": "File:Jump rope (3627348761).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Jump_rope_%283627348761%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Unknown author Unknown author",
+      "id": "commons:d905162e84bf2430605049cd6bca571d08595b7a",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Joe_Cronin_exercise_bike_1942.jpg",
+      "title": "File:Joe Cronin exercise bike 1942.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Joe_Cronin_exercise_bike_1942.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈdʌmbɛl",
+      "main": "Dumbbell",
+      "min": 5.0,
+      "object_photo": "commons:57041bf29b8b739ce1a164fa81bd62448604452e",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdʌmbɛl",
+      "main": "Dumbbell",
+      "min": 2.0,
+      "object_photo": "commons:57041bf29b8b739ce1a164fa81bd62448604452e",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "Dumbbell."
+    },
+    {
+      "ipa": "ˈbɑrbɛl",
+      "main": "Barbell",
+      "min": 5.0,
+      "object_photo": "commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbɑrbɛl",
+      "main": "Barbell",
+      "min": 2.0,
+      "object_photo": "commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "Barbell."
+    },
+    {
+      "ipa": "ˈtrɛdmɪl",
+      "main": "Treadmill",
+      "min": 5.0,
+      "object_photo": "commons:52f95b7ad77ea8bee4f6fa15f9daf96cfd006759",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtrɛdmɪl",
+      "main": "Treadmill",
+      "min": 2.0,
+      "object_photo": "commons:52f95b7ad77ea8bee4f6fa15f9daf96cfd006759",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "Treadmill."
+    },
+    {
+      "ipa": "ˈkɛtəlbɛl",
+      "main": "Kettlebell",
+      "min": 5.0,
+      "object_photo": "commons:d4b93fea7327a7d34bcb31486e04aebd46cbce91",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɛtəlbɛl",
+      "main": "Kettlebell",
+      "min": 2.0,
+      "object_photo": "commons:d4b93fea7327a7d34bcb31486e04aebd46cbce91",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "Kettlebell."
+    },
+    {
+      "ipa": "dʒʌmp roʊp",
+      "main": "Jump rope",
+      "min": 5.0,
+      "object_photo": "commons:c95f7b9f9ef442289f1e9e1981b2cd7822f9b80b",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "dʒʌmp roʊp",
+      "main": "Jump rope",
+      "min": 2.0,
+      "object_photo": "commons:c95f7b9f9ef442289f1e9e1981b2cd7822f9b80b",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "Jump rope."
+    },
+    {
+      "ipa": "ˈɛksərsaɪz baɪk",
+      "main": "Exercise bike",
+      "min": 5.0,
+      "object_photo": "commons:d905162e84bf2430605049cd6bca571d08595b7a",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɛksərsaɪz baɪk",
+      "main": "Exercise bike",
+      "min": 2.0,
+      "object_photo": "commons:d905162e84bf2430605049cd6bca571d08595b7a",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Gym equipment",
+      "voice": "Exercise bike."
+    }
+  ],
+  "semantic_sha256": "6256a4e4aa65571aa8d5dfdf5aae67c8e4ed7d3cbae4fd70af60e791797b11af",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Gym equipment",
+  "topic_key": "topic:gym equipment",
+  "topic_reuse": false,
+  "words": [
+    "barbell",
+    "dumbbell",
+    "exercise bike",
+    "jump rope",
+    "kettlebell",
+    "treadmill"
+  ]
+}
