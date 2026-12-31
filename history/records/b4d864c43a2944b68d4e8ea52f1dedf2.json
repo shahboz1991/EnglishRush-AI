@@ -1,5 +1,6 @@
 {
-  "approval_pending": true,
+  "approval_pending": false,
+  "approved_video_sha256": "b7e15b5ddff9d88db31be317449f49081a313489feed80f4fbf40002aede568e",
   "category": "naming1",
   "content_sha256": "4435d8e8ade691f218300aef4d8d8f191eea3bda662ee1b355b18871164d43ab",
   "created_at": "2026-12-31T07:36:49.951332+00:00",
@@ -22,7 +23,10 @@
     "photo:5633476",
     "photo:9542225"
   ],
+  "owner_approved_at": "2026-12-31T07:45:16.303400+00:00",
   "photo_attribution": [],
+  "replaced_media_id": "18105474416679230",
+  "replaced_run_id": "52920661936",
   "replaces_history_id": "8b1109ea483a47b28425c3fe6a280b89",
   "script": [
     {
@@ -166,7 +170,7 @@
   ],
   "semantic_sha256": "b412bee216bb2185f5b20b87e11efc6f5591a8571ab40a67b1b834aded0e99a2",
   "sentences": [],
-  "status": "approval_pending",
+  "status": "generated",
   "theme": "Farm animals",
   "topic_key": "topic:farm animals",
   "topic_reuse": false,
