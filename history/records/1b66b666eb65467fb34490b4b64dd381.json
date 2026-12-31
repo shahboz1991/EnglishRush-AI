@@ -4,6 +4,7 @@
   "created_at": "2026-12-31T11:37:36.966395+00:00",
   "day": "2027-01-05",
   "fresh_topics_checked": 78,
+  "generated_at": "2026-12-31T11:38:30.458859+00:00",
   "id": "1b66b666eb65467fb34490b4b64dd381",
   "image_sequence": [
     "stock:6666667",
@@ -219,11 +220,12 @@
     "i am sweeping outside",
     "i am trimming a bush"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Morning routine + In the garden",
   "topic_key": "topic:in the garden+morning routine",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "video_sha256": "2d881b1d0b26b56ab19df64014e37f1983604cf0fef2ab28e5232428adde48dc",
   "visual_fingerprints": {
     "stock:12322696": [
       "c7c0f8f86da5e78f",
