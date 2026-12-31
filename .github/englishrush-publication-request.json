@@ -1,1 +1,29 @@
-{"day":"2026-12-31","category":"naming1","mode":"approved_replacement","reason":"Owner approved new Farm animals video after deleting previous repeated post","approved_history_id":"b4d864c43a2944b68d4e8ea52f1dedf2","approved_video_sha256":"b7e15b5ddff9d88db31be317449f49081a313489feed80f4fbf40002aede568e","preview_run_id":52924590601,"replaces_history_id":"8b1109ea483a47b28425c3fe6a280b89","deleted_media_id":"18105474416679230","replaces_run_id":52920661936}
+{
+  "day": "2026-12-31",
+  "category": "naming1",
+  "mode": "approved_replacement",
+  "reason": "Owner-approved exact replacement; previous attempt failed before any Meta POST; prior logs and permanent records independently audited.",
+  "approved_history_id": "b4d864c43a2944b68d4e8ea52f1dedf2",
+  "approved_video_sha256": "b7e15b5ddff9d88db31be317449f49081a313489feed80f4fbf40002aede568e",
+  "preview_run_id": 52924590601,
+  "replaces_history_id": "8b1109ea483a47b28425c3fe6a280b89",
+  "deleted_media_id": "18105474416679230",
+  "replaces_run_id": 52920661936,
+  "audited_previous_runs": [
+    {
+      "id": 52920661936,
+      "head_sha": "7d0fe5389f2750a80afe661d3bdca890aadf8469",
+      "conclusion": "success",
+      "outcome": "confirmed_owner_deleted",
+      "media_id": "18105474416679230",
+      "job_id": 163839684050
+    },
+    {
+      "id": 52925722104,
+      "head_sha": "328ace4f479f2b47c2bd32f208b430bd476d5d1b",
+      "conclusion": "failure",
+      "outcome": "failed_before_post",
+      "job_id": 163856245303
+    }
+  ]
+}

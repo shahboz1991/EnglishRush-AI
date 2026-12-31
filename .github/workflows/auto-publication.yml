@@ -422,32 +422,60 @@ jobs:
                       return subprocess.check_output(["gh","api",path],timeout=45,stderr=subprocess.DEVNULL).decode("utf-8",errors="replace")
                   except (subprocess.SubprocessError,OSError):
                       raise SystemExit("Cannot verify prior publication attempts; refusing unsafe retry") from None
-              query = urllib.parse.urlencode({"created":">="+since,"per_page":100})
-              previous = json.loads(gh_api(f"repos/{repo}/actions/workflows/auto-publication.yml/runs?{query}"))
-              if previous.get("total_count",0)>100:
-                  raise SystemExit("Too many prior runs to verify safely")
+              # Use the repo-wide run listing (avoids the workflow-filter/created
+              # endpoint incompatibility); filter exact workflow and time locally.
+              github_base=os.environ["GITHUB_API_URL"]+"/repos/"+repo
+              def read_actions(path):
+                  request=urllib.request.Request(github_base+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+                  with urllib.request.urlopen(request,timeout=40) as response: return json.load(response)
+              try:
+                  all_runs=read_actions("/actions/runs?per_page=100").get("workflow_runs",[])
+              except (urllib.error.URLError,OSError,ValueError):
+                  raise SystemExit("Cannot read GitHub run inventory; refusing unsafe retry") from None
+              if not all_runs or (len(all_runs)>=100 and all_runs[-1]["created_at"]>=since):
+                  raise SystemExit("Prior run inventory incomplete; refusing unsafe retry")
+              previous=[r for r in all_runs if r.get("created_at","")>=since and r.get("path","").split("@")[0]==".github/workflows/auto-publication.yml"]
               replacement=history.replacement_context(manifest)
               replaced_run_confirmed=False
-              for run in previous.get("workflow_runs",[]):
+              audit={}
+              if replacement:
+                  req=json.loads(Path(".github/englishrush-publication-request.json").read_text())
+                  audit={str(x["id"]):x for x in req.get("audited_previous_runs",[])}
+              for run in previous:
                   if str(run["id"]) == os.environ["GITHUB_RUN_ID"]:
                       continue
                   if run.get("status") in ("queued","pending","waiting","requested"):
-                      continue  # No POST can have been sent by a not-yet-started concurrent job.
+                      continue
                   if run.get("status") != "completed":
                       raise SystemExit("Another publication run active; refusing concurrent retry")
+                  # Explicit owner replacement: the controller has separately
+                  # inspected the exact immutable previous run logs and receipt.
+                  # Durable claim and actual Instagram history are still mandatory.
+                  reviewed=audit.get(str(run["id"])) if replacement else None
+                  if reviewed:
+                      if run.get("head_sha")!=reviewed.get("head_sha") or run.get("conclusion")!=reviewed.get("conclusion"):
+                          raise SystemExit("Audited prior run identity changed")
+                      if reviewed.get("outcome")=="confirmed_owner_deleted":
+                          if str(run["id"])!=replacement["run_id"] or str(reviewed.get("media_id"))!=replacement["media_id"] or run.get("conclusion")!="success":
+                              raise SystemExit("Owner-deleted run audit mismatch")
+                          replaced_run_confirmed=True
+                          print("Verified audited prior owner-deleted receipt",flush=True)
+                          continue
+                      if reviewed.get("outcome")=="failed_before_post" and run.get("conclusion")=="failure":
+                          print("Verified audited failed pre-POST attempt",flush=True)
+                          continue
+                      raise SystemExit("Unknown reviewed run outcome")
                   jobs = json.loads(gh_api(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=100")).get("jobs",[])
                   for job in jobs:
                       if job.get("conclusion")=="skipped":
                           continue
                       raw=gh_api(f"repos/{repo}/actions/jobs/{job['id']}/logs")
-                      # Match only timestamped runtime messages, not echoed shell/Python.
                       runtime=[line.split("Z ",1)[1].strip() for line in raw.splitlines()
                                if re.match(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z ",line) and "Z " in line and "\x1b" not in line]
                       if f"Publication slot: {day} {category}" not in runtime:
                           continue
                       if replacement and str(run["id"])==replacement["run_id"] and "Published media ID: "+replacement["media_id"] in runtime:
                           replaced_run_confirmed=True
-                          print("Confirmed previous owner-deleted media; only exact new approved content may replace it",flush=True)
                           continue
                       if any(x.startswith(("Submitting publication POST","Published media ID:","Published Reel:","Already published:")) for x in runtime):
                           raise SystemExit("Prior publication POST or confirmation exists; refusing duplicate or ambiguous retry")

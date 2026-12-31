@@ -243,8 +243,13 @@ def approved_replacement(manifest,r,b):
 def approve_preview(manifest,video_sha,request):
     def op(p,rs):
         r=rs.get(manifest.get("history_id")); old=rs.get(request.get("replaces_history_id"))
-        if not r or not old or r.get("status")!="approval_pending" or r.get("approval_pending") is not True:
+        if not r or not old or r.get("status") not in {"approval_pending","generated"}:
             raise Unsafe("No pending owner preview")
+        already_approved=r.get("status")=="generated"
+        if already_approved:
+            if not r.get("owner_approved_at") or r.get("approved_video_sha256")!=video_sha or str(r.get("replaced_run_id"))!=str(request.get("replaces_run_id")) or str(r.get("replaced_media_id"))!=str(request.get("deleted_media_id")):
+                raise Unsafe("Cannot re-authorize a different or unapproved preview")
+        elif r.get("approval_pending") is not True: raise Unsafe("No pending owner approval")
         if request.get("approved_history_id")!=r["id"] or request.get("approved_video_sha256")!=video_sha or r.get("video_sha256")!=video_sha or manifest.get("video_sha256")!=video_sha:
             raise Unsafe("Approved video checksum differs")
         if r.get("replaces_history_id")!=old["id"] or old.get("owner_deleted") is not True or old.get("status")!="published" or str(old.get("instagram_media_id"))!=str(request.get("deleted_media_id")):
@@ -260,7 +265,7 @@ def approve_preview(manifest,video_sha,request):
             if key!=old["id"] and b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}:
                 raise Unsafe("Another slot publication already exists or is uncertain")
             if matching(r,b): raise Duplicate("Owner-approved preview failed current uniqueness check")
-        r.update(status="generated",approval_pending=False,owner_approved_at=now(),
+        r.update(status="generated",approval_pending=False,owner_approved_at=r.get("owner_approved_at") or now(),
                  approved_video_sha256=video_sha,replaced_media_id=str(old["instagram_media_id"]),
                  replaced_run_id=str(request["replaces_run_id"]))
         put(p,r)

@@ -291,6 +291,7 @@ except h.Duplicate: print("duplicate")
              "replaces_history_id":"deleted","deleted_media_id":"123","replaces_run_id":"456"}
         with self.assertRaises(h.Unsafe):h.approve_preview(dict(m),"d"*64,req)
         h.approve_preview(m,"c"*64,req)
+        h.approve_preview(dict(m),"c"*64,req) # identical approved attempt, before claim
         self.assertEqual(h.replacement_context(m),{"run_id":"456","media_id":"123"})
         with self.assertRaises(h.Unsafe):h.verify(dict(m,owner_approved_replacement=False),"c"*64)
         h.verify(m,"c"*64);h.claim(m,"d"*64,"container")
