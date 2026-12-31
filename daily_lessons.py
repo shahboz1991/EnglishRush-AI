@@ -615,6 +615,20 @@ ACTION_ALTERNATIVES = (
         (("moving","a plant","ˈmuːvɪŋ"),("carrying","a potted plant","ˈkæriɪŋ")),
     ),
 )
+# Append-only source-backed catalog: one actual clip, no paraphrase as a new asset.
+EXTRA_ACTIONS=json.loads(Path(__file__).with_name("action_catalog.json").read_text())
+EXTRA_STOCK={}
+for group in EXTRA_ACTIONS:
+    title=group["theme"]
+    items=group["items"]
+    if len(items)!=6 or title in STOCK_IDS: raise ValueError("Invalid action catalog group")
+    ACTION_TOPICS.append((title,[(r["verb"],r["object"],r["ipa"],"","","real") for r in items]))
+    STOCK_IDS[title]=[r["id"] for r in items]
+    ACTION_ALTERNATIVES += (tuple(() for _ in items),)
+    for r in items:
+        if r["id"] in EXTRA_STOCK or not r["source"].startswith("https://www.pexels.com/video/") or not r["source"].endswith(f'-{r["id"]}/'):
+            raise ValueError("Invalid or repeated video source")
+        EXTRA_STOCK[r["id"]]=r
 from itertools import combinations
 ACTION_GROUPS = [(i,) for i in range(len(ACTION_TOPICS))] + list(combinations(range(len(ACTION_TOPICS)),2))
 ACTION_ROUNDS = 160
@@ -1217,6 +1231,10 @@ STOCK_FILES={
     5469862:"uhd_2160_3840_30fps",
     9465791:"uhd_3840_2160_25fps",
 }
+for pid, asset in EXTRA_STOCK.items():
+    w,h=asset["width"],asset["height"]
+    STOCK_FILES[pid]=f'{"uhd" if min(w,h)>1080 else "hd"}_{w}_{h}_{round(float(asset["fps"]))}fps'
+
 def stock_path(stock_id,tmp):
     import os, urllib.request
     cached=os.environ.get("ENGLISHRUSH_STOCK_DIR")
@@ -1225,13 +1243,27 @@ def stock_path(stock_id,tmp):
         if p.is_file() and p.stat().st_size>10000: return p
     p=tmp/f"stock-{stock_id}.mp4"
     if p.exists(): return p
-    request=urllib.request.Request(f"https://videos.pexels.com/video-files/{stock_id}/{stock_id}-{STOCK_FILES[stock_id]}.mp4",headers={"User-Agent":"Mozilla/5.0"})
-    with urllib.request.urlopen(request,timeout=60) as response, p.open("wb") as output:
-        import shutil
-        shutil.copyfileobj(response,output)
-    # Do not silently replace an unavailable video with icons.
-    subprocess.check_call(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=codec_name","-of","csv=p=0",str(p)],stdout=subprocess.DEVNULL)
-    return p
+    suffixes=[STOCK_FILES[stock_id]]
+    if stock_id in EXTRA_STOCK:
+        asset=EXTRA_STOCK[stock_id]
+        w,h=asset["width"],asset["height"]
+        fps=asset["fps"]
+        prefix="uhd" if min(w,h)>1080 else "hd"
+        suffixes.append(f"{prefix}_{w}_{h}_{fps}fps")
+        if min(w,h)>1080:
+            suffixes.append(f"hd_{1080 if w<h else 1920}_{1920 if w<h else 1080}_{round(float(fps))}fps")
+    import shutil
+    for suffix in dict.fromkeys(suffixes):
+        try:
+            request=urllib.request.Request(f"https://videos.pexels.com/video-files/{stock_id}/{stock_id}-{suffix}.mp4",headers={"User-Agent":"Mozilla/5.0"})
+            with urllib.request.urlopen(request,timeout=60) as response, p.open("wb") as output:
+                shutil.copyfileobj(response,output)
+            subprocess.check_call(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=codec_name","-of","csv=p=0",str(p)],stdout=subprocess.DEVNULL)
+            if p.stat().st_size<=10000: raise ValueError("Truncated stock clip")
+            return p
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            p.unlink(missing_ok=True)
+    raise RuntimeError(f"Verified stock clip unavailable: {stock_id}")
 
 STOCK_W,STOCK_H=860,600
 def open_stock(path):
@@ -1342,10 +1374,27 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
         stock={pid:stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
+        from visual_unique import clip_fingerprint, photo_fingerprint
+        visual={}
+        for pid,path in stock.items(): visual[f"stock:{pid}"]=clip_fingerprint(path)
         # Load all six images before rendering; unavailable photos fail rather than substituting drawings.
         for pid in {s["object_photo"] for s in scenes if "object_photo" in s}: photo_asset(pid)
         if kind in WORDLIST_SLOTS:
             for _,_,pid in scenes[0]["wordlist"]: photo_asset(pid)
+        for pid in {s["object_photo"] for s in scenes if "object_photo" in s}: visual[f"photo:{pid}"]=photo_fingerprint(photo_asset(pid))
+        if kind in WORDLIST_SLOTS:
+            for _,_,pid in scenes[0]["wordlist"]: visual[f"photo:{pid}"]=photo_fingerprint(photo_asset(pid))
+        if record: history.attach_visual(record,visual)
+        if kind in NEW_SLOTS:
+            from visual_unique import contact_sheet
+            source_items=[]
+            if stock:
+                source_items=[(s["verb"]+" "+s["object"],stock[s["stock_id"]],True) for s in scenes if s.get("answer")]
+            elif kind in WORDLIST_SLOTS:
+                source_items=[(word,photo_asset(pid),False) for word,_,pid in scenes[0]["wordlist"]]
+            else:
+                source_items=[(s["main"],photo_asset(s["object_photo"]),False) for s in scenes if s.get("answer")]
+            contact_sheet(source_items,OUT/"contact-sheet.jpg")
         for i,scene in enumerate(scenes):
             action="action" in scene or "object_photo" in scene
             if scene["voice"] not in spoken: spoken[scene["voice"]]=speech(scene["voice"],tmp,i,mute,action_voice=action or kind in WORDLIST_SLOTS)
