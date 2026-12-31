@@ -22,6 +22,7 @@
     "stock:9787018"
   ],
   "photo_attribution": [],
+  "reason": "pre-publication duplicate: historical partial image/clip repeat",
   "script": [
     {
       "action": "sweep",
@@ -219,7 +220,7 @@
     "i am vacuuming at home",
     "i am washing up"
   ],
-  "status": "generated",
+  "status": "duplicate_rejected",
   "theme": "Household chores + Morning routine",
   "topic_key": "topic:household chores+morning routine",
   "topic_reuse": false,
