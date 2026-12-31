@@ -222,6 +222,38 @@
   "theme": "Creative skills",
   "topic_key": "topic:creative skills",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:3967186": [
+      "743e0e6c1f773f0f",
+      "683c4c14c37b5f33",
+      "38146f9be3796f1b"
+    ],
+    "stock:6722170": [
+      "4103332104262713",
+      "01416262270b0323",
+      "13072727030b2804"
+    ],
+    "stock:7570283": [
+      "2060e2e00cec68a8",
+      "006060e090cacada",
+      "900881c0c42683f6"
+    ],
+    "stock:7856999": [
+      "d99b8b992303c3a7",
+      "d99b8999ad0383a3",
+      "dd998999a30383e3"
+    ],
+    "stock:8043130": [
+      "cc9e8fa785d29296",
+      "48ee1f1793da999d",
+      "9e0e1a9b973a3a3b"
+    ],
+    "stock:8251954": [
+      "038f9e164e4b6627",
+      "c38f9f154c4f4627",
+      "d68e1f15444d4f4f"
+    ]
+  },
   "words": [
     "dancing in a studio",
     "drawing in a sketchbook",
