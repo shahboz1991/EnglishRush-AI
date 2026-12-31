@@ -1,0 +1,180 @@
+{
+  "approval_pending": true,
+  "category": "naming1",
+  "content_sha256": "4435d8e8ade691f218300aef4d8d8f191eea3bda662ee1b355b18871164d43ab",
+  "created_at": "2026-12-31T07:36:49.951332+00:00",
+  "day": "2026-12-31",
+  "id": "b4d864c43a2944b68d4e8ea52f1dedf2",
+  "image_sequence": [
+    "photo:5633476",
+    "photo:14242981",
+    "photo:23627141",
+    "photo:10030263",
+    "photo:5418627",
+    "photo:9542225"
+  ],
+  "images": [
+    "photo:10030263",
+    "photo:14242981",
+    "photo:23627141",
+    "photo:5418627",
+    "photo:5633476",
+    "photo:9542225"
+  ],
+  "photo_attribution": [],
+  "replaces_history_id": "8b1109ea483a47b28425c3fe6a280b89",
+  "script": [
+    {
+      "ipa": "kaʊ",
+      "main": "Cow",
+      "min": 5.0,
+      "object_photo": 5633476,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "kaʊ",
+      "main": "Cow",
+      "min": 2.0,
+      "object_photo": 5633476,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "Cow."
+    },
+    {
+      "ipa": "hɔrs",
+      "main": "Horse",
+      "min": 5.0,
+      "object_photo": 14242981,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "hɔrs",
+      "main": "Horse",
+      "min": 2.0,
+      "object_photo": 14242981,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "Horse."
+    },
+    {
+      "ipa": "ʃip",
+      "main": "Sheep",
+      "min": 5.0,
+      "object_photo": 23627141,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ʃip",
+      "main": "Sheep",
+      "min": 2.0,
+      "object_photo": 23627141,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "Sheep."
+    },
+    {
+      "ipa": "ɡoʊt",
+      "main": "Goat",
+      "min": 5.0,
+      "object_photo": 10030263,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ɡoʊt",
+      "main": "Goat",
+      "min": 2.0,
+      "object_photo": 10030263,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "Goat."
+    },
+    {
+      "ipa": "pɪɡ",
+      "main": "Pig",
+      "min": 5.0,
+      "object_photo": 5418627,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "pɪɡ",
+      "main": "Pig",
+      "min": 2.0,
+      "object_photo": 5418627,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "Pig."
+    },
+    {
+      "ipa": "ˈdɑŋki",
+      "main": "Donkey",
+      "min": 5.0,
+      "object_photo": 9542225,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdɑŋki",
+      "main": "Donkey",
+      "min": 2.0,
+      "object_photo": 9542225,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Farm animals",
+      "voice": "Donkey."
+    }
+  ],
+  "semantic_sha256": "b412bee216bb2185f5b20b87e11efc6f5591a8571ab40a67b1b834aded0e99a2",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Farm animals",
+  "topic_key": "topic:farm animals",
+  "topic_reuse": false,
+  "words": [
+    "cow",
+    "donkey",
+    "goat",
+    "horse",
+    "pig",
+    "sheep"
+  ]
+}
