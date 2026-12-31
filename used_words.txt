@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 292 entries. Historical records without word metadata: 29
+# 304 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
@@ -7,6 +7,8 @@ armchair
 avocado
 backpack
 bagel
+balancing
+balancing on a tightrope
 bananas
 barbell
 blackberry
@@ -97,6 +99,8 @@ headlight
 headphones
 highlighting
 highlighting a word
+hiking
+hiking with a backpack
 horse
 hubcap
 inflating
@@ -211,12 +215,20 @@ shoveling
 shoveling snow
 sipping
 sipping some milk
+skateboarding
+skateboarding on a ramp
 skating
 skating on ice
+skiing
+skiing down a slope
 skirt
+sledding
+sledding down a hill
 smartwatch
 snorkeling
 snorkeling underwater
+snowboarding
+snowboarding in the mountains
 soap
 sofa
 spatula

@@ -21,6 +21,7 @@
     "stock:5018036"
   ],
   "photo_attribution": [],
+  "reason": "Verified stock clip unavailable: 36517442",
   "script": [
     {
       "action": "real",
@@ -218,7 +219,7 @@
     "i am sledding down a hill",
     "i am snowboarding in the mountains"
   ],
-  "status": "reserved",
+  "status": "asset_unavailable",
   "theme": "Adventure sports",
   "topic_key": "topic:adventure sports",
   "topic_reuse": false,
