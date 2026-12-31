@@ -23,7 +23,10 @@
     "photo:37799573",
     "photo:5105475"
   ],
+  "instagram_media_id": "18019307117763755",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-31T16:43:25.141157+00:00",
   "script": [
     {
       "ipa": "ˈhæmstər",
@@ -166,7 +169,7 @@
   ],
   "semantic_sha256": "b5b39ae7801ed74dc233ebb6c8c076d3230ca339e18f2620642b80f1b7cafa35",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Pocket pets",
   "topic_key": "topic:pocket pets",
   "topic_reuse": false,
