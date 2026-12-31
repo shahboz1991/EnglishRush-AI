@@ -3,6 +3,7 @@
   "content_sha256": "96f45e90ca3be0cbac1c852b7d50c49e02fd9c55d43b8d35540d367a367f3981",
   "created_at": "2026-12-31T11:34:06.903038+00:00",
   "day": "2027-01-02",
+  "generated_at": "2026-12-31T11:34:28.939088+00:00",
   "id": "9a72efa9cef94099b96a0ed6ee6f0b0c",
   "image_sequence": [
     "photo:commons:57041bf29b8b739ce1a164fa81bd62448604452e",
@@ -218,10 +219,11 @@
   ],
   "semantic_sha256": "6256a4e4aa65571aa8d5dfdf5aae67c8e4ed7d3cbae4fd70af60e791797b11af",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Gym equipment",
   "topic_key": "topic:gym equipment",
   "topic_reuse": false,
+  "video_sha256": "9c43ed19807105b0975a78dbcba08f2cd7b6cfded878aebbbb85c969dade5eb2",
   "visual_fingerprints": {
     "photo:commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769": [
       "0000183030301820"
