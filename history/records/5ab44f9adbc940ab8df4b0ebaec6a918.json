@@ -222,6 +222,26 @@
   "theme": "Laundry room",
   "topic_key": "topic:laundry room",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb": [
+      "300422d098949c99"
+    ],
+    "photo:commons:4ac3229ece1a5e6f52d545bdb249e4fd746f0e4c": [
+      "2f2733f1e4f0a6c8"
+    ],
+    "photo:commons:7fe051bad250dd8429221ff4358f36b579340dba": [
+      "f8e0d3eee3a9ac70"
+    ],
+    "photo:commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5": [
+      "4786c3c7baa28220"
+    ],
+    "photo:commons:ccbc051b162836e2733d1fce40a15dcac78b7f89": [
+      "0341cc8ce833236c"
+    ],
+    "photo:commons:f3f2afaf0d7097fae7999892fd80de0bc3ceb123": [
+      "1b39b8a89cc487b4"
+    ]
+  },
   "words": [
     "clothes dryer",
     "clothespin",
