@@ -1,0 +1,32 @@
+import unittest, datetime as dt
+from unittest.mock import patch
+import daily_lessons as d, history_store as h, reserve_plan as r
+from visual_unique import near
+class ReserveTests(unittest.TestCase):
+    def test_exact_42_slots(self):
+        batch=dt.date(2026,12,31)
+        slots=r.slots(batch)
+        self.assertEqual(len(set(slots)),42)
+        self.assertEqual(sum(c.startswith("action") for _,c in slots),14)
+        self.assertIn((batch+dt.timedelta(days=7),"vocabulary"),slots)
+    def test_new_source_ids(self):
+        self.assertEqual(len(d.EXTRA_STOCK),36)
+        self.assertEqual(len(set(sum(d.STOCK_IDS.values(),[]))),72)
+        self.assertTrue(all(x in d.STOCK_FILES for x in d.EXTRA_STOCK))
+    def test_visual_distance(self):
+        self.assertTrue(near(["0000000000000000"],["0000000000000003"]))
+        self.assertFalse(near(["0000000000000000"],["ffffffffffffffff"]))
+        a={"day":"2026-12-31","visual_fingerprints":{"photo:1":["0000000000000000"]}}
+        b={"day":"2027-01-01","visual_fingerprints":{"photo:2":["0000000000000003"]}}
+        self.assertEqual(h.matching(a,b),"recent visual repeat")
+    def test_no_publish_from_reserve(self):
+        with patch.object(h,"content_records",return_value=[{"day":"2026-12-31","category":"action1","status":"publishing","words":["a"]}]):
+            self.assertEqual(r.inventory("2026-12-31","action1"),"closed_or_uncertain")
+    def test_missing_artifact(self):
+        with patch.object(h,"content_records",return_value=[{"day":"2026-12-31","category":"action1","status":"generated","video_sha256":"a","words":["a"]}]),patch.object(r,"get",return_value={"artifacts":[]}):
+            self.assertEqual(r.inventory("2026-12-31","action1"),"missing")
+    def test_semantic_alias(self):
+        a={"day":"2026-12-31","words":["sofa"],"images":["photo:1"]}
+        b={"day":"2027-01-01","words":["couch"],"images":["photo:2"]}
+        self.assertEqual(h.matching(a,b),"recent semantic alias")
+if __name__=="__main__": unittest.main()
