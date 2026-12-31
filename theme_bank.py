@@ -65,7 +65,10 @@ BANK += [
 ]
 
 # Individually checked stock catalogue pages; do not replace with fuzzy searches.
-CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225}
+CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225,
+    # Furniture: verified subject-specific Pexels stock photo pages.
+    "Sofa":19416998,"Armchair":27777820,"Bookshelf":9686088,
+    "Wardrobe":38697208,"Nightstand":4440214,"Rocking chair":26618076}
 
 def catalog(existing):
     rows=[]
