@@ -1,5 +1,7 @@
 {
   "category": "naming3",
+  "claimed_at": "2026-12-31T16:43:13.989957+00:00",
+  "container_id": "17933262111224192",
   "content_sha256": "a26389c29da16370cde8184fbf35f272d5bcfdb27897c77a63ca228d2f1d0364",
   "created_at": "2026-12-31T14:38:57.689895+00:00",
   "day": "2026-12-31",
@@ -164,10 +166,11 @@
   ],
   "semantic_sha256": "b5b39ae7801ed74dc233ebb6c8c076d3230ca339e18f2620642b80f1b7cafa35",
   "sentences": [],
-  "status": "generated",
+  "status": "publishing",
   "theme": "Pocket pets",
   "topic_key": "topic:pocket pets",
   "topic_reuse": false,
+  "upload_sha256": "63681d081bd438880bb7f074e80e74ed255aa53880d15032fe72bf812790cd4d",
   "video_sha256": "ea0c7063b05ab198255634e8ecd6d8fbf7393de393283cd3fd651d0997c08bc9",
   "visual_fingerprints": {
     "photo:12131383": [
