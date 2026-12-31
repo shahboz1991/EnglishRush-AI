@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 316 entries. Historical records without word metadata: 29
+# 328 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
@@ -58,6 +58,7 @@ cycling
 cycling outside
 dancing
 dancing in a studio
+dingo
 diving
 diving into a pool
 doing
@@ -73,6 +74,8 @@ dumbbell
 eating
 eating breakfast
 eating in the morning
+echidna
+emu
 eraser
 exercise bike
 exercising
@@ -87,6 +90,7 @@ folding a paper plane
 folding the clothes
 gardening gloves
 gerbil
+giant panda
 goat
 gooseberry
 grater
@@ -118,6 +122,7 @@ jacket
 jump rope
 jumping
 jumping rope
+kangaroo
 kettle
 kettlebell
 keyboard
@@ -128,6 +133,7 @@ kneading
 kneading dough
 knitting
 knitting with yarn
+koala
 laundry basket
 looking
 looking at a book
@@ -148,6 +154,7 @@ nail file
 nightstand
 oatmeal
 omelet
+orangutan
 packing
 packing a suitcase
 paddling
@@ -191,6 +198,7 @@ razor
 read
 reading
 reading a book
+red panda
 remote control
 riding
 riding a horse
@@ -235,6 +243,7 @@ sledding down a hill
 smartwatch
 snorkeling
 snorkeling underwater
+snow leopard
 snowboarding
 snowboarding in the mountains
 soap
@@ -270,6 +279,7 @@ swimming in a pool
 tape measure
 throwing
 throwing with my hand
+tiger
 tiramisu
 toast
 toothbrush
@@ -310,9 +320,11 @@ weaving
 weaving on a loom
 whisk
 windshield
+wombat
 wrapping
 wrapping a gift
 writing
 writing notes
 wrote
+yak
 yogurt
