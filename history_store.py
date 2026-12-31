@@ -135,6 +135,16 @@ def overlap_reason(a,b):
         return "recent repeated opening image/clip"
     return None
 
+def semantic_aliases(r):
+    aliases={"sofa":"couch","couch":"couch","cell phone":"mobile phone","smartphone":"mobile phone",
+             "bike":"bicycle","sneaker":"sneaker","sneakers":"sneaker","trainers":"sneaker",
+             "trash can":"garbage can","rubbish bin":"garbage can","fridge":"refrigerator",
+             "washing the dishes":"washing dishes","scrubbing the dishes":"washing dishes",
+             "cleaning a dish":"washing dishes","riding a bike":"cycling outside",
+             "pedaling a bicycle":"cycling outside","folding my clothes":"folding clothes",
+             "folding a piece of clothing":"folding clothes","tidying my clothes":"folding clothes"}
+    return {aliases.get(norm(w),norm(w)) for w in r.get("words",[])}
+
 def matching(a,b):
     at,bt=topic_key(a),topic_key(b)
     if at and at==bt and not (a.get("topic_reuse") or b.get("topic_reuse")): return "topic"
@@ -149,6 +159,17 @@ def matching(a,b):
     if set(a.get("sentences",[])) & set(b.get("sentences",[])): return "sentence"
     cause=overlap_reason(a,b)
     if cause:return cause
+    distance=_days_apart(a,b)
+    aa,bb=semantic_aliases(a),semantic_aliases(b)
+    if a.get("images") and b.get("images") and aa&bb:
+        if distance is not None and distance<=1: return "recent semantic alias"
+        if min(len(aa),len(bb))>=4 and 2*len(aa&bb)>=min(len(aa),len(bb)): return "historical semantic overlap"
+    if a.get("visual_fingerprints") and b.get("visual_fingerprints"):
+        from visual_unique import overlap
+        count=max(overlap(a,b),overlap(b,a))
+        smaller=min(len(a["visual_fingerprints"]),len(b["visual_fingerprints"]))
+        if count and distance is not None and distance<=1: return "recent visual repeat"
+        if smaller>=4 and 2*count>=smaller: return "historical visual repeat"
     av,bv=action_words(a),action_words(b)
     if len(av)==6 and av==bv: return "action word set"
     return None
@@ -221,6 +242,24 @@ def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhaus
     reason=transaction(op)
     if reason: raise Duplicate(reason)
     return record
+
+def attach_visual(record, visual):
+    def op(p,rs):
+        r=rs.get(record["id"])
+        if not r or r.get("status")!="reserved": raise Unsafe("Missing generation reservation")
+        if set(visual)!=set(r.get("images",[])) or not all(visual.values()):
+            raise Unsafe("Missing source visual fingerprints")
+        r["visual_fingerprints"]=visual
+        # Reject perceptually similar sources inside a single lesson as well.
+        from visual_unique import near
+        pairs=list(visual.items())
+        repeated=any(k.split(":")[0]==j.split(":")[0] and near(v,w) for i,(k,v) in enumerate(pairs) for j,w in pairs[i+1:])
+        cause="within-lesson visual repeat" if repeated else next((c for i,b in rs.items() if i!=r["id"] and (c:=matching(r,b))),None)
+        if cause:
+            r.update(status="duplicate_rejected", reason=cause);put(p,r);return cause
+        put(p,r)
+    reason=transaction(op)
+    if reason: raise Duplicate(reason)
 
 def finish(record,video_sha):
     def op(p,rs):
