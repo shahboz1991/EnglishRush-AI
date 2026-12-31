@@ -1,0 +1,233 @@
+{
+  "category": "naming1",
+  "content_sha256": "9bdc456e2f69368fe54a256571eefb39c5c663a2cbc913711353d1ce193a65e6",
+  "created_at": "2026-12-31T11:33:53.949838+00:00",
+  "day": "2027-01-01",
+  "id": "22d7f2b40ecb4d4498c4f92c542f67ec",
+  "image_sequence": [
+    "photo:commons:87749070d4ab4a5814c5403611eca10af781984a",
+    "photo:commons:5a140eafd6448ea00485f5ec25c12c866c289447",
+    "photo:commons:87484306d3285ac9ffe9d23fbc4ab26959ad912e",
+    "photo:commons:daaf8afeb55a86a675ae03f906145639458e8a9e",
+    "photo:commons:3c901cf49b12811615ccae6435f6a3fa3009349c",
+    "photo:commons:28827b560e87fd49d2ec96e3af9e7ed721918766"
+  ],
+  "images": [
+    "photo:commons:28827b560e87fd49d2ec96e3af9e7ed721918766",
+    "photo:commons:3c901cf49b12811615ccae6435f6a3fa3009349c",
+    "photo:commons:5a140eafd6448ea00485f5ec25c12c866c289447",
+    "photo:commons:87484306d3285ac9ffe9d23fbc4ab26959ad912e",
+    "photo:commons:87749070d4ab4a5814c5403611eca10af781984a",
+    "photo:commons:daaf8afeb55a86a675ae03f906145639458e8a9e"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "Unknown author Unknown author",
+      "id": "commons:87749070d4ab4a5814c5403611eca10af781984a",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Outlaw_motorcycle_jacket,_showing_%27colors%27,_Mongols_motorcycle_jacket,_showing_colors.jpg",
+      "title": "File:Outlaw motorcycle jacket, showing 'colors', Mongols motorcycle jacket, showing colors.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Outlaw_motorcycle_jacket%2C_showing_%27colors%27%2C_Mongols_motorcycle_jacket%2C_showing_colors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Durene Association of America, New York",
+      "id": "commons:5a140eafd6448ea00485f5ec25c12c866c289447",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Sweater_knit_dress_1967.jpg",
+      "title": "File:Sweater knit dress 1967.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Sweater_knit_dress_1967.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Unknown author Unknown author",
+      "id": "commons:87484306d3285ac9ffe9d23fbc4ab26959ad912e",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Outfit,_bodice_and_skirt_(AM_2000.68.3-4).jpg",
+      "title": "File:Outfit, bodice and skirt (AM 2000.68.3-4).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Outfit%2C_bodice_and_skirt_%28AM_2000.68.3-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "unknown; according to [1] and [2] an official portrait of which b/w copies were distributed by the Ethiopian government",
+      "id": "commons:daaf8afeb55a86a675ae03f906145639458e8a9e",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Haile_Selassie_in_full_dress.jpg",
+      "title": "File:Haile Selassie in full dress.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Haile_Selassie_in_full_dress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "FaceMePLS from The Hague, The Netherlands",
+      "id": "commons:3c901cf49b12811615ccae6435f6a3fa3009349c",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:HMS_Blazer.jpg",
+      "title": "File:HMS Blazer.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/HMS_Blazer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Romanov family or retinue",
+      "id": "commons:28827b560e87fd49d2ec96e3af9e7ed721918766",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Anastasia_raincoat.jpg",
+      "title": "File:Anastasia raincoat.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Anastasia_raincoat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈdʒækət",
+      "main": "Jacket",
+      "min": 5.0,
+      "object_photo": "commons:87749070d4ab4a5814c5403611eca10af781984a",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdʒækət",
+      "main": "Jacket",
+      "min": 2.0,
+      "object_photo": "commons:87749070d4ab4a5814c5403611eca10af781984a",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "Jacket."
+    },
+    {
+      "ipa": "ˈswɛtər",
+      "main": "Sweater",
+      "min": 5.0,
+      "object_photo": "commons:5a140eafd6448ea00485f5ec25c12c866c289447",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈswɛtər",
+      "main": "Sweater",
+      "min": 2.0,
+      "object_photo": "commons:5a140eafd6448ea00485f5ec25c12c866c289447",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "Sweater."
+    },
+    {
+      "ipa": "skɜrt",
+      "main": "Skirt",
+      "min": 5.0,
+      "object_photo": "commons:87484306d3285ac9ffe9d23fbc4ab26959ad912e",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "skɜrt",
+      "main": "Skirt",
+      "min": 2.0,
+      "object_photo": "commons:87484306d3285ac9ffe9d23fbc4ab26959ad912e",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "Skirt."
+    },
+    {
+      "ipa": "drɛs",
+      "main": "Dress",
+      "min": 5.0,
+      "object_photo": "commons:daaf8afeb55a86a675ae03f906145639458e8a9e",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "drɛs",
+      "main": "Dress",
+      "min": 2.0,
+      "object_photo": "commons:daaf8afeb55a86a675ae03f906145639458e8a9e",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "Dress."
+    },
+    {
+      "ipa": "ˈbleɪzər",
+      "main": "Blazer",
+      "min": 5.0,
+      "object_photo": "commons:3c901cf49b12811615ccae6435f6a3fa3009349c",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbleɪzər",
+      "main": "Blazer",
+      "min": 2.0,
+      "object_photo": "commons:3c901cf49b12811615ccae6435f6a3fa3009349c",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "Blazer."
+    },
+    {
+      "ipa": "ˈreɪnkoʊt",
+      "main": "Raincoat",
+      "min": 5.0,
+      "object_photo": "commons:28827b560e87fd49d2ec96e3af9e7ed721918766",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈreɪnkoʊt",
+      "main": "Raincoat",
+      "min": 2.0,
+      "object_photo": "commons:28827b560e87fd49d2ec96e3af9e7ed721918766",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Clothing",
+      "voice": "Raincoat."
+    }
+  ],
+  "semantic_sha256": "71b850a8014fcce28ff9bdc1bcdf72500cb1cbcc64f7722d53c80d78ec1fbe1b",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Clothing",
+  "topic_key": "topic:clothing",
+  "topic_reuse": false,
+  "words": [
+    "blazer",
+    "dress",
+    "jacket",
+    "raincoat",
+    "skirt",
+    "sweater"
+  ]
+}
