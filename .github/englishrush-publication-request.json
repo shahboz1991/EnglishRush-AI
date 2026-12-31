@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
   "category": "naming2",
-  "reason": "scheduled publication absent; verify live slot and uniqueness before safe fallback",
-  "requested_at": "2026-12-31T13:19:47.709Z"
+  "reason": "Previous fallback failed before POST; expanded verified unused photo catalog; recheck uniqueness and regenerate",
+  "requested_at": "2026-12-31T13:24:29.668Z"
 }
