@@ -5,17 +5,17 @@ on:
     branches: [main]
     paths: ['.github/englishrush-publication-request.json']
   schedule:
-    - cron: '0 12 * * *' # 17:00 Dushanbe - naming1
-    - cron: '0 14 * * *' # 19:00 Dushanbe - action1
-    - cron: '0 16 * * *' # 21:00 Dushanbe - naming2
-    - cron: '0 18 * * *' # 23:00 Dushanbe - naming3
-    - cron: '0 20 * * *' # 01:00 Dushanbe - action2
+    - cron: '0 7 * * *' # 12:00 Dushanbe - naming1
+    - cron: '0 10 * * *' # 15:00 Dushanbe - action1
+    - cron: '0 13 * * *' # 18:00 Dushanbe - naming2
+    - cron: '0 16 * * *' # 21:00 Dushanbe - naming3
+    - cron: '0 19 * * *' # 00:00 Dushanbe - action2
     - cron: '0 22 * * *' # 03:00 Dushanbe - vocabulary
-    - cron: '10 12 * * *' # guarded +10 min backup
-    - cron: '10 14 * * *' # guarded +10 min backup
+    - cron: '10 7 * * *' # guarded +10 min backup
+    - cron: '10 10 * * *' # guarded +10 min backup
+    - cron: '10 13 * * *' # guarded +10 min backup
     - cron: '10 16 * * *' # guarded +10 min backup
-    - cron: '10 18 * * *' # guarded +10 min backup
-    - cron: '10 20 * * *' # guarded +10 min backup
+    - cron: '10 19 * * *' # guarded +10 min backup
     - cron: '10 22 * * *' # guarded +10 min backup
   workflow_dispatch:
     inputs:
@@ -63,8 +63,8 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Dushanbe")
           now = dt.datetime.now(dt.timezone.utc)
-          slots = {'0 12 * * *': (12, 0, 'naming1'), '0 14 * * *': (14, 0, 'action1'), '0 16 * * *': (16, 0, 'naming2'), '0 18 * * *': (18, 0, 'naming3'), '0 20 * * *': (20, 0, 'action2'), '0 22 * * *': (22, 0, 'vocabulary')}
-          backup_crons = {'10 12 * * *': '0 12 * * *', '10 14 * * *': '0 14 * * *', '10 16 * * *': '0 16 * * *', '10 18 * * *': '0 18 * * *', '10 20 * * *': '0 20 * * *', '10 22 * * *': '0 22 * * *'}
+          slots = {'0 7 * * *': (7, 0, 'naming1'), '0 10 * * *': (10, 0, 'action1'), '0 13 * * *': (13, 0, 'naming2'), '0 16 * * *': (16, 0, 'naming3'), '0 19 * * *': (19, 0, 'action2'), '0 22 * * *': (22, 0, 'vocabulary')}
+          backup_crons = {'10 7 * * *': '0 7 * * *', '10 10 * * *': '0 10 * * *', '10 13 * * *': '0 13 * * *', '10 16 * * *': '0 16 * * *', '10 19 * * *': '0 19 * * *', '10 22 * * *': '0 22 * * *'}
           is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons
           if os.environ["EVENT"] == "schedule":
               hour, minute, category = slots[backup_crons.get(os.environ["CRON"], os.environ["CRON"])]
@@ -80,7 +80,7 @@ jobs:
                   raise SystemExit("Invalid fallback request")
               day = dt.date.fromisoformat(match.group(1))
               category = match.group(2)
-              h, m = {'naming1': (17, 0), 'action1': (19, 0), 'naming2': (21, 0), 'naming3': (23, 0), 'action2': (1, 0), 'vocabulary': (3, 0)}[category]
+              h, m = {'naming1': (12, 0), 'action1': (15, 0), 'naming2': (18, 0), 'naming3': (21, 0), 'action2': (0, 0), 'vocabulary': (3, 0)}[category]
               slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
               elapsed = now.astimezone(tz)-slot
               if elapsed < dt.timedelta(0) or elapsed > dt.timedelta(hours=3):
@@ -371,7 +371,7 @@ jobs:
           if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push"):
               import datetime as dt, subprocess
               from zoneinfo import ZoneInfo
-              times = {'naming1': (17, 0), 'action1': (19, 0), 'naming2': (21, 0), 'naming3': (23, 0), 'action2': (1, 0), 'vocabulary': (3, 0)}
+              times = {'naming1': (12, 0), 'action1': (15, 0), 'naming2': (18, 0), 'naming3': (21, 0), 'action2': (0, 0), 'vocabulary': (3, 0)}
               h,m = times[category]
               slot = dt.datetime.combine(dt.date.fromisoformat(day),dt.time(h,m),tzinfo=ZoneInfo("Asia/Dushanbe"))
               since = (slot.astimezone(dt.timezone.utc)-dt.timedelta(minutes=5)).isoformat(timespec="seconds").replace("+00:00","Z")
