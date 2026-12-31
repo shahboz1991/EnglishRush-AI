@@ -23,7 +23,10 @@
     "photo:4440214",
     "photo:9686088"
   ],
+  "instagram_media_id": "18114816767363449",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-31T13:27:12.094645+00:00",
   "script": [
     {
       "ipa": "ˈsoʊfə",
@@ -166,7 +169,7 @@
   ],
   "semantic_sha256": "a5069a81cab90d12645be1f72a70908084a0f7388dfac899e47524daebbe3f3d",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Furniture",
   "topic_key": "topic:furniture",
   "topic_reuse": false,
