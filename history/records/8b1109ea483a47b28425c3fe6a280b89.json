@@ -31,7 +31,7 @@
     {
       "ipa": "wɪsk",
       "main": "Whisk",
-      "min": 5.0,
+      "min": 5,
       "object_photo": 5514757,
       "question": "What is this called?",
       "round": 1,
@@ -43,7 +43,7 @@
       "answer": true,
       "ipa": "wɪsk",
       "main": "Whisk",
-      "min": 2.0,
+      "min": 2,
       "object_photo": 5514757,
       "question": "What is this called?",
       "round": 1,
@@ -54,7 +54,7 @@
     {
       "ipa": "ˈspætʃələ",
       "main": "Spatula",
-      "min": 5.0,
+      "min": 5,
       "object_photo": 5514736,
       "question": "What is this called?",
       "round": 2,
@@ -66,7 +66,7 @@
       "answer": true,
       "ipa": "ˈspætʃələ",
       "main": "Spatula",
-      "min": 2.0,
+      "min": 2,
       "object_photo": 5514736,
       "question": "What is this called?",
       "round": 2,
@@ -77,7 +77,7 @@
     {
       "ipa": "ˈroʊlɪŋ pɪn",
       "main": "Rolling pin",
-      "min": 5.0,
+      "min": 5,
       "object_photo": 13649341,
       "question": "What is this called?",
       "round": 3,
@@ -89,7 +89,7 @@
       "answer": true,
       "ipa": "ˈroʊlɪŋ pɪn",
       "main": "Rolling pin",
-      "min": 2.0,
+      "min": 2,
       "object_photo": 13649341,
       "question": "What is this called?",
       "round": 3,
@@ -100,7 +100,7 @@
     {
       "ipa": "ˈpaɪp rɛntʃ",
       "main": "Pipe wrench",
-      "min": 5.0,
+      "min": 5,
       "object_photo": 35869441,
       "question": "What is this called?",
       "round": 4,
@@ -112,7 +112,7 @@
       "answer": true,
       "ipa": "ˈpaɪp rɛntʃ",
       "main": "Pipe wrench",
-      "min": 2.0,
+      "min": 2,
       "object_photo": 35869441,
       "question": "What is this called?",
       "round": 4,
@@ -123,7 +123,7 @@
     {
       "ipa": "ˈteɪp mɛʒər",
       "main": "Tape measure",
-      "min": 5.0,
+      "min": 5,
       "object_photo": 10894942,
       "question": "What is this called?",
       "round": 5,
@@ -135,7 +135,7 @@
       "answer": true,
       "ipa": "ˈteɪp mɛʒər",
       "main": "Tape measure",
-      "min": 2.0,
+      "min": 2,
       "object_photo": 10894942,
       "question": "What is this called?",
       "round": 5,
@@ -146,7 +146,7 @@
     {
       "ipa": "ˈpædlɑk",
       "main": "Padlock",
-      "min": 5.0,
+      "min": 5,
       "object_photo": 16564254,
       "question": "What is this called?",
       "round": 6,
@@ -158,7 +158,7 @@
       "answer": true,
       "ipa": "ˈpædlɑk",
       "main": "Padlock",
-      "min": 2.0,
+      "min": 2,
       "object_photo": 16564254,
       "question": "What is this called?",
       "round": 6,
@@ -182,5 +182,8 @@
     "spatula",
     "tape measure",
     "whisk"
-  ]
+  ],
+  "owner_deleted": true,
+  "owner_deleted_reported_at": "2026-12-31T07:13:58.389Z",
+  "owner_rejection_reason": "Owner removed the Reel after reporting repeat of yesterday's content; do not reuse or mirror."
 }
