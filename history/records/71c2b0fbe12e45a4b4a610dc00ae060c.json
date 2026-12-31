@@ -1,0 +1,235 @@
+{
+  "category": "naming3",
+  "content_sha256": "30983b0a04ef883a9aeb5ab345817122ef2dfaacd1fe7212e4c79b9b0c4f7dca",
+  "created_at": "2026-12-31T11:41:57.844418+00:00",
+  "day": "2027-01-03",
+  "fresh_topics_checked": 403,
+  "id": "71c2b0fbe12e45a4b4a610dc00ae060c",
+  "image_sequence": [
+    "photo:commons:2c3b14d3505b3fac8f09008aa76995ea7808c3b3",
+    "photo:commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+    "photo:commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+    "photo:commons:92e74a3dd120b09c7fe1406b398c1bd90e61ea53",
+    "photo:commons:23ffc30dca491d4b706b4db0513553ad4069da1c"
+  ],
+  "images": [
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+    "photo:commons:23ffc30dca491d4b706b4db0513553ad4069da1c",
+    "photo:commons:2c3b14d3505b3fac8f09008aa76995ea7808c3b3",
+    "photo:commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+    "photo:commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+    "photo:commons:92e74a3dd120b09c7fe1406b398c1bd90e61ea53"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "",
+      "id": "commons:2c3b14d3505b3fac8f09008aa76995ea7808c3b3",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Pineapple_and_Rubber_trees.JPG",
+      "title": "File:Pineapple and Rubber trees.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Pineapple_and_Rubber_trees.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "LEONARDO DASILVA",
+      "id": "commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gooseberry_Island_-_Horseneck_State_Park_-_Westport_MA.jpg",
+      "title": "File:Gooseberry Island - Horseneck State Park - Westport MA.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Gooseberry_Island_-_Horseneck_State_Park_-_Westport_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Janine from Mililani, Hawaii, United States",
+      "id": "commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lychee_sorbet_black_tea.jpg",
+      "title": "File:Lychee sorbet black tea.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Lychee_sorbet_black_tea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Sze Ning from Malaysia",
+      "id": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueberry_cheesecake.jpg",
+      "title": "File:Blueberry cheesecake.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Blueberry_cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "TheCulinaryGeek from Chicago, USA",
+      "id": "commons:92e74a3dd120b09c7fe1406b398c1bd90e61ea53",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Silver_Dollar_Pancakes_with_Blueberry_(5076901336).jpg",
+      "title": "File:Silver Dollar Pancakes with Blueberry (5076901336).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Silver_Dollar_Pancakes_with_Blueberry_%285076901336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Lorena Cupcake",
+      "id": "commons:23ffc30dca491d4b706b4db0513553ad4069da1c",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cupcake_%26_Cupcake_(photo_by_Whateverland).jpg",
+      "title": "File:Cupcake & Cupcake (photo by Whateverland).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Cupcake_%26_Cupcake_%28photo_by_Whateverland%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈpaɪnˌæpəl",
+      "main": "Pineapple",
+      "min": 5.0,
+      "object_photo": "commons:2c3b14d3505b3fac8f09008aa76995ea7808c3b3",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpaɪnˌæpəl",
+      "main": "Pineapple",
+      "min": 2.0,
+      "object_photo": "commons:2c3b14d3505b3fac8f09008aa76995ea7808c3b3",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Pineapple."
+    },
+    {
+      "ipa": "ˈɡusˌbɛri",
+      "main": "Gooseberry",
+      "min": 5.0,
+      "object_photo": "commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡusˌbɛri",
+      "main": "Gooseberry",
+      "min": 2.0,
+      "object_photo": "commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Gooseberry."
+    },
+    {
+      "ipa": "ˈlitʃi",
+      "main": "Lychee",
+      "min": 5.0,
+      "object_photo": "commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈlitʃi",
+      "main": "Lychee",
+      "min": 2.0,
+      "object_photo": "commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Lychee."
+    },
+    {
+      "ipa": "ˈtʃizkeɪk",
+      "main": "Cheesecake",
+      "min": 5.0,
+      "object_photo": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtʃizkeɪk",
+      "main": "Cheesecake",
+      "min": 2.0,
+      "object_photo": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Cheesecake."
+    },
+    {
+      "ipa": "ˈbluˌbɛri",
+      "main": "Blueberry",
+      "min": 5.0,
+      "object_photo": "commons:92e74a3dd120b09c7fe1406b398c1bd90e61ea53",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbluˌbɛri",
+      "main": "Blueberry",
+      "min": 2.0,
+      "object_photo": "commons:92e74a3dd120b09c7fe1406b398c1bd90e61ea53",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Blueberry."
+    },
+    {
+      "ipa": "ˈkʌpkeɪk",
+      "main": "Cupcake",
+      "min": 5.0,
+      "object_photo": "commons:23ffc30dca491d4b706b4db0513553ad4069da1c",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkʌpkeɪk",
+      "main": "Cupcake",
+      "min": 2.0,
+      "object_photo": "commons:23ffc30dca491d4b706b4db0513553ad4069da1c",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Cupcake."
+    }
+  ],
+  "semantic_sha256": "29cdd48ba459544be034757914eee47cabe103c8a98a0949a67e8c450a61865e",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Desserts + Tropical fruit + Berries",
+  "topic_key": "topic:berries+desserts+tropical fruit",
+  "topic_reuse": true,
+  "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "words": [
+    "blueberry",
+    "cheesecake",
+    "cupcake",
+    "gooseberry",
+    "lychee",
+    "pineapple"
+  ]
+}
