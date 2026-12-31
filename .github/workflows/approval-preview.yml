@@ -1,0 +1,52 @@
+name: EnglishRush - Owner approval preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/englishrush-preview-request.json']
+permissions:
+  contents: write
+concurrency:
+  group: englishrush.owner-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
+          fi
+          python -m pip install Pillow edge-tts
+      - name: Generate only, check all permanent history, require owner approval
+        run: |
+          python - <<'PY'
+          import datetime as dt,json
+          from pathlib import Path
+          import daily_lessons as d
+          import history_store as h
+          request=json.loads(Path(".github/englishrush-preview-request.json").read_text())
+          category=request["category"]
+          assert category in d.NAMING_SLOTS
+          d.generate(category,dt.date.fromisoformat(request["day"]),approval_preview=True)
+          m=json.loads(Path("output/manifest.json").read_text())
+          assert m["test_only"] and m["approval_pending"]
+          d.validate_slot_format(m,category)
+          r=h.transaction(lambda p,rs:rs[m["history_id"]])
+          assert r["status"]=="approval_pending" and r["video_sha256"]==h.file_sha("output/reel.mp4")
+          print("Awaiting owner approval:",r["id"],r["theme"],r["words"],r["video_sha256"])
+          PY
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of json output/reel.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-approval-preview
+          path: |
+            output/reel.mp4
+            output/manifest.json
+            output/caption.txt
+          if-no-files-found: error
+          retention-days: 7

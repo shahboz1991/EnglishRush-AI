@@ -119,7 +119,7 @@ def overlap_reason(a,b):
     if not ai or not bi: return None
     aw,bw=set(canon(a.get("words",[]))),set(canon(b.get("words",[])))
     distance=_days_apart(a,b)
-    active={"reserved","generated","publishing","published","instagram_legacy"}
+    active={"reserved","generated","approval_pending","publishing","published","instagram_legacy"}
     recent=distance is not None and distance<=1 and a.get("status","reserved") in active and b.get("status","reserved") in active
     if recent and ai&bi: return "recent repeated image/clip"
     if recent and aw&bw: return "recent repeated word"
@@ -192,7 +192,7 @@ def transaction(fn, retries=12):
 def event(p,kind,day,category,reason):
     put(p,{"id":uuid.uuid4().hex,"status":kind,"day":day,"category":category,"reason":str(reason)[:300],"created_at":now()})
 
-def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhausted_topics=None):
+def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhausted_topics=None,approval_preview=False):
     record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved",photo_attribution=assets or [],topic_reuse=bool(topic_reuse))
     def op(p,rs):
         if not (p/"history/bootstrap.json").exists(): raise Unsafe("Legacy migration not complete")
@@ -204,8 +204,16 @@ def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhaus
             record["topic_reuse_reason"]="No usable new topic after scanning the fresh candidate bank"
             record["fresh_topics_checked"]=len(set(exhausted_topics))
 
+        if approval_preview:
+            deleted=[r for r in rs.values() if r.get("day")==str(day) and r.get("category")==category and r.get("owner_deleted") and r.get("status")=="published"]
+            if len(deleted)!=1: raise Unsafe("Preview replacement requires exactly one owner-deleted publication")
+            record["approval_pending"]=True
+            record["replaces_history_id"]=deleted[0]["id"]
         for r in rs.values():
-            if r.get("day")==str(day) and r.get("category")==category and r.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
+            if r.get("day")==str(day) and r.get("category")==category and r.get("status") in {"publishing","published","instagram_legacy"}:
+                if not (approval_preview and r.get("id")==record.get("replaces_history_id")): raise Unsafe("Slot already published or uncertain")
+            if approval_preview and r.get("replaces_history_id")==record.get("replaces_history_id") and r.get("status") in {"reserved","approval_pending","generated","publishing","published"}:
+                raise Unsafe("Replacement already prepared or published")
             cause=matching(record,r)
             if cause:
                 event(p,"duplicate_rejected",str(day),category,cause); return cause
@@ -221,7 +229,7 @@ def finish(record,video_sha):
         for i,b in rs.items():
             if i!=r["id"] and video_sha in (b.get("video_sha256"),b.get("upload_sha256")):
                 r.update(status="duplicate_rejected",reason="video hash"); put(p,r); return False
-        r.update(status="generated",video_sha256=video_sha,generated_at=now()); put(p,r);return True
+        r.update(status="approval_pending" if r.get("approval_pending") else "generated",video_sha256=video_sha,generated_at=now()); put(p,r);return True
     if not transaction(op): raise Duplicate("video hash")
 
 def verify(manifest,video_sha,upload_sha=None):

@@ -262,6 +262,22 @@ except h.Duplicate: print("duplicate")
         self.assertEqual(h.report("2026-12-31")["duplicates"],1)
         with self.assertRaises(h.Unsafe): h.claim(m,"b"*64,"new-container")
 
+    def test_owner_preview_never_publishable_without_approval(self):
+        old={"id":"deleted","status":"published","owner_deleted":True,"day":"2026-12-31",
+             "category":"naming1","instagram_media_id":"123","words":["unrelated"],"images":["photo:old"]}
+        h.transaction(lambda p,rs:h.put(p,old))
+        scenes=d.new_naming_lesson("naming1",0)
+        r=h.reserve("2026-12-31","naming1",scenes,d.content_signature(scenes)[1],approval_preview=True)
+        h.finish(r,"c"*64)
+        stored=h.transaction(lambda p,rs:rs[r["id"]])
+        self.assertEqual(stored["status"],"approval_pending")
+        self.assertEqual(stored["replaces_history_id"],"deleted")
+        m={"history_id":r["id"],"publish_day":r["day"],"category":r["category"],
+           "content_sha256":r["content_sha256"],"semantic_sha256":r["semantic_sha256"]}
+        with self.assertRaises(h.Unsafe): h.verify(m,"c"*64)
+        with self.assertRaises(h.Unsafe): h.claim(m,"d"*64,"container")
+        with self.assertRaises(h.Unsafe): h.reserve("2026-12-31","naming1",scenes,d.content_signature(scenes)[1],approval_preview=True)
+
     def test_same_sentence(self):
         a={"sentences":["i am reading a book"],"words":["read"],"images":[]}
         b={"sentences":["i am reading a book","another"],"words":["book"],"images":[]}
