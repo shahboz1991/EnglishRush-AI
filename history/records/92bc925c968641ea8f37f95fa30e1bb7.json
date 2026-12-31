@@ -21,6 +21,7 @@
     "stock:8921155"
   ],
   "photo_attribution": [],
+  "reason": "Verified stock clip unavailable: 8207253",
   "script": [
     {
       "action": "real",
@@ -218,7 +219,7 @@
     "i am riding a horse",
     "i am shoveling snow"
   ],
-  "status": "reserved",
+  "status": "asset_unavailable",
   "theme": "Outdoor activities",
   "topic_key": "topic:outdoor activities",
   "topic_reuse": false,
