@@ -222,6 +222,26 @@
   "theme": "Gym equipment",
   "topic_key": "topic:gym equipment",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:4c18a702a44ec7a2f1be1aa74923e6a5937bf769": [
+      "0000183030301820"
+    ],
+    "photo:commons:52f95b7ad77ea8bee4f6fa15f9daf96cfd006759": [
+      "f098cce767c7c7e5"
+    ],
+    "photo:commons:57041bf29b8b739ce1a164fa81bd62448604452e": [
+      "180c704c0d110842"
+    ],
+    "photo:commons:c95f7b9f9ef442289f1e9e1981b2cd7822f9b80b": [
+      "89cccdcda17bda05"
+    ],
+    "photo:commons:d4b93fea7327a7d34bcb31486e04aebd46cbce91": [
+      "4d474fcecccccdcc"
+    ],
+    "photo:commons:d905162e84bf2430605049cd6bca571d08595b7a": [
+      "960f5d3db7b995f5"
+    ]
+  },
   "words": [
     "barbell",
     "dumbbell",
