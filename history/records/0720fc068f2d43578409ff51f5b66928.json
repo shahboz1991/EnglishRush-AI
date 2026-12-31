@@ -224,6 +224,26 @@
   "topic_key": "topic:berries+desserts+tropical fruit",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "visual_fingerprints": {
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7": [
+      "07387c7cfc986766"
+    ],
+    "photo:commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb": [
+      "3261f1e1e1f051f3"
+    ],
+    "photo:commons:670481aeeff8eebbf3956ebf5140267b58d713e1": [
+      "e3181b39190f5c38"
+    ],
+    "photo:commons:6840cd680135756c4c367a5f9692784b01a1342c": [
+      "640c7cc89cc8c00c"
+    ],
+    "photo:commons:75aa0a091cde3a03073cef59af06dd60e477d8f2": [
+      "68ede5271bab3939"
+    ],
+    "photo:commons:fecc2399eb24b2415e8e51e7cfb6835a7210cf7f": [
+      "277068f0f0603204"
+    ]
+  },
   "words": [
     "blackberry",
     "cheesecake",
