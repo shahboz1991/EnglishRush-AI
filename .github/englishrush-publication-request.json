@@ -1,6 +1,13 @@
 {
   "day": "2026-12-31",
   "category": "action1",
-  "reason": "scheduled publication absent or failed before publish; verified prior runs 52949811156, 52951049172, 52957162668 stopped before POST; repaired GitHub log transport",
-  "requested_at": "2026-12-31T11:38:03.677Z"
+  "mode": "exact_prepared",
+  "reason": "New reviewed exact-slot prepared Reel; prior attempts confirmed failed before irreversible POST",
+  "requested_at": "2026-12-31T12:05:35.427Z",
+  "prepared_run_id": 52957001551,
+  "prepared_job_id": 163960569771,
+  "prepared_artifact_id": 18326164316,
+  "prepared_head_sha": "a4845bd5554b3468ebf9f71d17661116d458e9b8",
+  "prepared_history_id": "fe5171d26a3f4475a01f1f85bf74166e",
+  "prepared_video_sha256": "734d337da4305d7d3b908563698528c3b5dc156c4657dfc07569ea64e662dab0"
 }
