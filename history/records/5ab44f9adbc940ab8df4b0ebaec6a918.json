@@ -1,0 +1,233 @@
+{
+  "category": "naming1",
+  "content_sha256": "ef71523d91026b68b1b933fbed84e3ded3f7436e34ff5e57a530baf82077d8a5",
+  "created_at": "2026-12-31T11:33:45.386798+00:00",
+  "day": "2027-01-03",
+  "id": "5ab44f9adbc940ab8df4b0ebaec6a918",
+  "image_sequence": [
+    "photo:commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5",
+    "photo:commons:4ac3229ece1a5e6f52d545bdb249e4fd746f0e4c",
+    "photo:commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb",
+    "photo:commons:ccbc051b162836e2733d1fce40a15dcac78b7f89",
+    "photo:commons:7fe051bad250dd8429221ff4358f36b579340dba",
+    "photo:commons:f3f2afaf0d7097fae7999892fd80de0bc3ceb123"
+  ],
+  "images": [
+    "photo:commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb",
+    "photo:commons:4ac3229ece1a5e6f52d545bdb249e4fd746f0e4c",
+    "photo:commons:7fe051bad250dd8429221ff4358f36b579340dba",
+    "photo:commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5",
+    "photo:commons:ccbc051b162836e2733d1fce40a15dcac78b7f89",
+    "photo:commons:f3f2afaf0d7097fae7999892fd80de0bc3ceb123"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "AdamjVogt ( talk ) ( Uploads )",
+      "id": "commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Antique_Maytag_Washing_Machine.jpg",
+      "title": "File:Antique Maytag Washing Machine.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Antique_Maytag_Washing_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Rick Harpenau",
+      "id": "commons:4ac3229ece1a5e6f52d545bdb249e4fd746f0e4c",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clothes_dryer_flex_hose_kinked.jpg",
+      "title": "File:Clothes dryer flex hose kinked.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Clothes_dryer_flex_hose_kinked.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Sergei Prokudin-Gorskii",
+      "id": "commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:The_iron_bridge_on_stone_pillars._Ural._Trans-Siberian_Railroad.jpg",
+      "title": "File:The iron bridge on stone pillars. Ural. Trans-Siberian Railroad.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/The_iron_bridge_on_stone_pillars._Ural._Trans-Siberian_Railroad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Nina Hale",
+      "id": "commons:ccbc051b162836e2733d1fce40a15dcac78b7f89",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ironing_Board_as_a_Bookshelf_-_Powder_Coat_it_-_Flickr_-_ninahale.jpg",
+      "title": "File:Ironing Board as a Bookshelf - Powder Coat it - Flickr - ninahale.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Ironing_Board_as_a_Bookshelf_-_Powder_Coat_it_-_Flickr_-_ninahale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "State Library and Archives of Florida",
+      "id": "commons:7fe051bad250dd8429221ff4358f36b579340dba",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Composite_photograph_of_Jean_Younkers_holding_an_elephant_in_a_laundry_basket_(9352357240).jpg",
+      "title": "File:Composite photograph of Jean Younkers holding an elephant in a laundry basket (9352357240).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Composite_photograph_of_Jean_Younkers_holding_an_elephant_in_a_laundry_basket_%289352357240%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "David-Birdie-Allen at English Wikipedia",
+      "id": "commons:f3f2afaf0d7097fae7999892fd80de0bc3ceb123",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Caique-chewing-clothespin-headview-cropped.jpg",
+      "title": "File:Caique-chewing-clothespin-headview-cropped.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Caique-chewing-clothespin-headview-cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈwɑʃɪŋ məˈʃin",
+      "main": "Washing machine",
+      "min": 5.0,
+      "object_photo": "commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈwɑʃɪŋ məˈʃin",
+      "main": "Washing machine",
+      "min": 2.0,
+      "object_photo": "commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "Washing machine."
+    },
+    {
+      "ipa": "kloʊðz ˈdraɪər",
+      "main": "Clothes dryer",
+      "min": 5.0,
+      "object_photo": "commons:4ac3229ece1a5e6f52d545bdb249e4fd746f0e4c",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "kloʊðz ˈdraɪər",
+      "main": "Clothes dryer",
+      "min": 2.0,
+      "object_photo": "commons:4ac3229ece1a5e6f52d545bdb249e4fd746f0e4c",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "Clothes dryer."
+    },
+    {
+      "ipa": "ˈaɪərn",
+      "main": "Iron",
+      "min": 5.0,
+      "object_photo": "commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈaɪərn",
+      "main": "Iron",
+      "min": 2.0,
+      "object_photo": "commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "Iron."
+    },
+    {
+      "ipa": "ˈaɪərnɪŋ bɔrd",
+      "main": "Ironing board",
+      "min": 5.0,
+      "object_photo": "commons:ccbc051b162836e2733d1fce40a15dcac78b7f89",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈaɪərnɪŋ bɔrd",
+      "main": "Ironing board",
+      "min": 2.0,
+      "object_photo": "commons:ccbc051b162836e2733d1fce40a15dcac78b7f89",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "Ironing board."
+    },
+    {
+      "ipa": "ˈlɔndri ˈbæskət",
+      "main": "Laundry basket",
+      "min": 5.0,
+      "object_photo": "commons:7fe051bad250dd8429221ff4358f36b579340dba",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈlɔndri ˈbæskət",
+      "main": "Laundry basket",
+      "min": 2.0,
+      "object_photo": "commons:7fe051bad250dd8429221ff4358f36b579340dba",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "Laundry basket."
+    },
+    {
+      "ipa": "ˈkloʊzˌpɪn",
+      "main": "Clothespin",
+      "min": 5.0,
+      "object_photo": "commons:f3f2afaf0d7097fae7999892fd80de0bc3ceb123",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkloʊzˌpɪn",
+      "main": "Clothespin",
+      "min": 2.0,
+      "object_photo": "commons:f3f2afaf0d7097fae7999892fd80de0bc3ceb123",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Laundry room",
+      "voice": "Clothespin."
+    }
+  ],
+  "semantic_sha256": "ca55ec58e1b964e43c85fdf672259f42b67ca22663aa7ef2de186f1e8b15d260",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Laundry room",
+  "topic_key": "topic:laundry room",
+  "topic_reuse": false,
+  "words": [
+    "clothes dryer",
+    "clothespin",
+    "iron",
+    "ironing board",
+    "laundry basket",
+    "washing machine"
+  ]
+}
