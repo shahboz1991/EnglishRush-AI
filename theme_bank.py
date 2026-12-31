@@ -48,13 +48,16 @@ BANK = [
 ("places","Construction site","Excavator|ˈɛkskəveɪtər;Bulldozer|ˈbʊlˌdoʊzər;Crane|kreɪn;Cement mixer|səˈmɛnt ˈmɪksər;Wheelbarrow|ˈwilˌbæroʊ;Hard hat|hɑrd hæt"),
 ]
 
+# Individually checked stock catalogue pages; do not replace with fuzzy searches.
+CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225}
+
 def catalog(existing):
     rows=[]
     for family,topic,raw in BANK:
         items=[]
         for entry in raw.split(";"):
             word,ipa=entry.split("|")
-            items.append((word,ipa,"query:"+word))
+            items.append((word,ipa,CURATED_PHOTOS.get(word,"query:"+word)))
         assert len(items)==6
         rows.append((family,topic,items))
     rows.extend(("household",topic,items) for topic,items in existing)
