@@ -21,6 +21,7 @@
     "stock:8686052"
   ],
   "photo_attribution": [],
+  "reason": "Verified stock clip unavailable: 8050296",
   "script": [
     {
       "action": "real",
@@ -218,7 +219,7 @@
     "i am snorkeling underwater",
     "i am swimming in a pool"
   ],
-  "status": "reserved",
+  "status": "asset_unavailable",
   "theme": "Water activities",
   "topic_key": "topic:water activities",
   "topic_reuse": false,

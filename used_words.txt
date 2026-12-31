@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 280 entries. Historical records without word metadata: 29
+# 292 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
@@ -54,6 +54,8 @@ cutting the paper
 cutting with scissors
 cycling
 cycling outside
+diving
+diving into a pool
 doing
 doing push ups
 donkey
@@ -140,6 +142,8 @@ oatmeal
 omelet
 packing
 packing a suitcase
+paddling
+paddling a canoe
 padlock
 painting
 painting a fence
@@ -184,9 +188,13 @@ riding
 riding a horse
 rocking chair
 rolling pin
+rowing
+rowing a boat
 ruler
 running
 running on the track
+sailing
+sailing at sea
 sawing
 sawing wood
 scissors
@@ -207,6 +215,8 @@ skating
 skating on ice
 skirt
 smartwatch
+snorkeling
+snorkeling underwater
 soap
 sofa
 spatula
@@ -233,6 +243,8 @@ sweater
 sweeping
 sweeping outside
 sweeping the floor
+swimming
+swimming in a pool
 tape measure
 throwing
 throwing with my hand
