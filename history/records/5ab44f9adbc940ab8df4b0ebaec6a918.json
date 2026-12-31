@@ -3,6 +3,7 @@
   "content_sha256": "ef71523d91026b68b1b933fbed84e3ded3f7436e34ff5e57a530baf82077d8a5",
   "created_at": "2026-12-31T11:33:45.386798+00:00",
   "day": "2027-01-03",
+  "generated_at": "2026-12-31T11:34:11.043441+00:00",
   "id": "5ab44f9adbc940ab8df4b0ebaec6a918",
   "image_sequence": [
     "photo:commons:9d25249c7e5cff5368f7c19f92c534936c2a29d5",
@@ -218,10 +219,11 @@
   ],
   "semantic_sha256": "ca55ec58e1b964e43c85fdf672259f42b67ca22663aa7ef2de186f1e8b15d260",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Laundry room",
   "topic_key": "topic:laundry room",
   "topic_reuse": false,
+  "video_sha256": "2cec718edf07f8675f6926e4cc0a4b7cba7001789d55622c8bc4c03034d774fe",
   "visual_fingerprints": {
     "photo:commons:233104954e30fe58b41bf6e0513d485a4c1eb4cb": [
       "300422d098949c99"
