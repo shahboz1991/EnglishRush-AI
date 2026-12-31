@@ -3,6 +3,7 @@
   "content_sha256": "3f0ec36b40276c377e35d0bc13162dfb017750591aea678e644da48ff73cac2b",
   "created_at": "2026-12-31T03:44:15.391406+00:00",
   "day": "2027-01-01",
+  "generated_at": "2026-12-31T03:44:59.839146+00:00",
   "id": "cf02fbf204fd41adb74a993d9c09e50a",
   "image_sequence": [
     "stock:5319101",
@@ -218,10 +219,11 @@
     "i am training with weights",
     "i am watering the plants"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "At the gym + In the garden",
   "topic_key": "topic:at the gym+in the garden",
   "topic_reuse": false,
+  "video_sha256": "f3e69ab3a7c3d09a07901a43d0776e68541d9597babed4f9f0001d49b0be9ffc",
   "words": [
     "collecting strawberries",
     "cutting back a bush",
