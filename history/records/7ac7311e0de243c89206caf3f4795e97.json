@@ -167,6 +167,26 @@
   "theme": "Furniture",
   "topic_key": "topic:furniture",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:19416998": [
+      "968e8f9ad3c6fa41"
+    ],
+    "photo:26618076": [
+      "de7646e7e70fa6e1"
+    ],
+    "photo:27777820": [
+      "8e8999190f4c0240"
+    ],
+    "photo:38697208": [
+      "fbbcbebeaebebfcd"
+    ],
+    "photo:4440214": [
+      "0ab6b3bb62878784"
+    ],
+    "photo:9686088": [
+      "474b6a6646474a5a"
+    ]
+  },
   "words": [
     "armchair",
     "bookshelf",
