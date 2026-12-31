@@ -102,6 +102,39 @@ def action_words(r):
     verbs=[s.get("verb","") for s in script if s.get("answer") and s.get("action")]
     return canon(verbs or [w.split()[0] for w in r.get("words",[]) if w.split()])
 
+def content_records():
+    return transaction(lambda p,rs:[r for r in rs.values() if r.get("words") or r.get("images") or r.get("sentences")])
+
+def owner_deleted_media():
+    return transaction(lambda p,rs:{str(r["instagram_media_id"]) for r in rs.values()
+                                    if r.get("owner_deleted") and r.get("instagram_media_id")})
+
+def _days_apart(a,b):
+    try: return abs((dt.date.fromisoformat(a["day"])-dt.date.fromisoformat(b["day"])).days)
+    except (KeyError,TypeError,ValueError): return None
+
+def overlap_reason(a,b):
+    ai,bi=set(a.get("images",[])),set(b.get("images",[]))
+    # Only compare lesson content, not the recurring instructions, flags or styles.
+    if not ai or not bi: return None
+    aw,bw=set(canon(a.get("words",[]))),set(canon(b.get("words",[])))
+    distance=_days_apart(a,b)
+    active={"reserved","generated","publishing","published","instagram_legacy"}
+    recent=distance is not None and distance<=1 and a.get("status","reserved") in active and b.get("status","reserved") in active
+    if recent and ai&bi: return "recent repeated image/clip"
+    if recent and aw&bw: return "recent repeated word"
+    # For all historical lessons (also deleted or rejected), two clips that
+    # share half of the smaller lesson are not different enough.
+    for x,y,label in ((aw,bw,"word"),(ai,bi,"image/clip")):
+        if min(len(x),len(y))>=4 and 2*len(x&y)>=min(len(x),len(y)):
+            return "historical partial "+label+" repeat"
+    sa,sb=a.get("image_sequence") or [],b.get("image_sequence") or []
+    if len(sa)>=2 and len(sb)>=2 and sa[:2]==sb[:2]:
+        return "same opening two images/clips"
+    if distance is not None and distance<=7 and sa and sb and sa[0]==sb[0]:
+        return "recent repeated opening image/clip"
+    return None
+
 def matching(a,b):
     at,bt=topic_key(a),topic_key(b)
     if at and at==bt and not (a.get("topic_reuse") or b.get("topic_reuse")): return "topic"
@@ -114,6 +147,8 @@ def matching(a,b):
         # A singleton grammar answer is not a vocabulary set.
         if len(a.get(key,[])) >= (2 if key=="words" else 1) and a[key]==b.get(key): return key
     if set(a.get("sentences",[])) & set(b.get("sentences",[])): return "sentence"
+    cause=overlap_reason(a,b)
+    if cause:return cause
     av,bv=action_words(a),action_words(b)
     if len(av)==6 and av==bv: return "action word set"
     return None
@@ -200,7 +235,7 @@ def verify(manifest,video_sha,upload_sha=None):
             if i==r["id"]: continue
             if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
             if matching(r,b) or (upload_sha and upload_sha in (b.get("video_sha256"),b.get("upload_sha256"))):
-                r.update(status="duplicate_rejected",reason="pre-publication duplicate"); put(p,r);return False
+                r.update(status="duplicate_rejected",reason="pre-publication duplicate: "+str(matching(r,b) or "upload hash")); put(p,r);return False
         return True
     if not transaction(op): raise Duplicate("pre-publication duplicate")
 
@@ -252,6 +287,7 @@ def report(day):
 
 def log_error(day,category,reason):
     transaction(lambda p,rs:event(p,"error",day,category,reason))
+
 
 
 

@@ -225,12 +225,50 @@ except h.Duplicate: print("duplicate")
         old={"theme":"QUICK ENGLISH QUIZ","script":[{"main":"Yesterday, Maya ___ a book."}]}
         new={"theme":"Reading a book","script":[{"quiz_subject":"a book"}]}
         self.assertEqual(h.topic_key(old),h.topic_key(new))
+    def test_yesterday_partial_repeat_regression(self):
+        # Exact incident: the first three images are identical, while the
+        # remaining words and the complete video hash are different.
+        yesterday={"day":"2026-12-30","status":"published","theme":"Kitchen tools + School supplies",
+                   "words":["eraser","pencil","rolling pin","ruler","spatula","whisk"],
+                   "images":["photo:"+x for x in ["13579580","13649341","5514736","5514757","6193928","7917565"]],
+                   "image_sequence":["photo:"+x for x in ["5514757","5514736","13649341","13579580","6193928","7917565"]]}
+        today={"day":"2026-12-31","status":"generated","theme":"Kitchen tools + Hand tools","topic_reuse":True,
+               "words":["padlock","pipe wrench","rolling pin","spatula","tape measure","whisk"],
+               "images":["photo:"+x for x in ["10894942","13649341","16564254","35869441","5514736","5514757"]],
+               "image_sequence":["photo:"+x for x in ["5514757","5514736","13649341","35869441","10894942","16564254"]]}
+        self.assertEqual(h.matching(today,yesterday),"recent repeated image/clip")
+        self.assertEqual(h.matching(dict(today,day="2027-02-01"),yesterday),"historical partial word repeat")
+        # Same lesson words with new photos is still a repeat.
+        self.assertEqual(h.matching(dict(today,images=["photo:other"],image_sequence=[]),yesterday),"recent repeated word")
+        # A distant, substantively different remix remains possible.
+        fresh=dict(today,day="2027-02-01",words=["whisk","hammer","file","vise","mallet","drill"],
+                   images=["photo:5514757","photo:a","photo:b","photo:c","photo:d","photo:e"],
+                   image_sequence=["photo:a","photo:b","photo:c","photo:d","photo:e","photo:5514757"])
+        self.assertIsNone(h.matching(fresh,yesterday))
+
+    def test_prepared_artifact_rechecked_and_deleted_media_retained(self):
+        scenes=d.new_naming_lesson("naming1",0)
+        r=self.reserve(scenes,"2026-12-31","naming1");h.finish(r,"a"*64)
+        m={"history_id":r["id"],"publish_day":r["day"],"category":r["category"],
+           "content_sha256":r["content_sha256"],"semantic_sha256":r["semantic_sha256"]}
+        # A pre-existing historical entry, as imported from Instagram.
+        other={"id":"old-deleted","day":"2026-12-30","category":"vocab","status":"published",
+               "words":[r["words"][0],"other word"],"images":[r["images"][0],"photo:other"],
+               "owner_deleted":True,"instagram_media_id":"12345"}
+        h.transaction(lambda p,rs:h.put(p,other))
+        self.assertEqual(h.owner_deleted_media(),{"12345"})
+        with self.assertRaises(h.Unsafe): h.claim(m,"b"*64,"container")
+        with self.assertRaises(h.Duplicate): h.verify(m,"a"*64)
+        self.assertEqual(h.report("2026-12-31")["duplicates"],1)
+        with self.assertRaises(h.Unsafe): h.claim(m,"b"*64,"new-container")
+
     def test_same_sentence(self):
         a={"sentences":["i am reading a book"],"words":["read"],"images":[]}
         b={"sentences":["i am reading a book","another"],"words":["book"],"images":[]}
         self.assertEqual(h.matching(a,b),"sentence")
 
 if __name__=="__main__":unittest.main()
+
 
 
 

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import urllib.request
-from facebook_publish import Meta, Ledger, mirror, SafeError
+from facebook_publish import Meta, Ledger, mirror, SafeError, load_payload
 
 def main():
     p=argparse.ArgumentParser()
@@ -32,6 +32,8 @@ def main():
     else:
         runs=get("/actions/workflows/auto-publication.yml/runs?branch=main&status=completed&per_page=20").get("workflow_runs",[])
     cutoff=dt.datetime.now(dt.timezone.utc)-dt.timedelta(hours=3)
+    import history_store as ig_history
+    excluded=ig_history.owner_deleted_media()
     ledger=Ledger()
     errors=0
     count=0
@@ -50,6 +52,10 @@ def main():
                 with tempfile.TemporaryDirectory(prefix="facebook-mirror-") as d:
                     path=Path(d)
                     subprocess.run(["gh","run","download",rid,"--repo",repo,"--name",name,"--dir",d],check=True,timeout=120)
+                    payload=load_payload(path)
+                    if str(payload["instagram_id"]) in excluded:
+                        print(f"{name}: excluded by owner; no Facebook upload",flush=True)
+                        continue
                     r=mirror(meta,ledger,path)
                     target=Path("facebook-receipts")/(r["id"]+".json")
                     target.parent.mkdir(exist_ok=True)
@@ -68,3 +74,4 @@ if __name__=="__main__":
     except SafeError as e:
         print(str(e),flush=True)
         raise SystemExit(1) from None
+

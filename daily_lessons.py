@@ -491,9 +491,7 @@ def vocabulary_catalog():
     import theme_bank
     bank=theme_bank.catalog(OBJECT_TOPICS)
     singles=dict(bank[:len(theme_bank.BANK)+len(OBJECT_TOPICS)])
-    preferred=["Kitchen tools + Bathroom essentials","School supplies + Technology",
-               "Hand tools + In the garden","Travel essentials + Technology"]
-    titles=preferred+[title for title,_ in bank if " + " in title]
+    titles=[title for title,_ in bank if " + " in title]
     seen=set();out=[]
     for title in titles:
         groups=title.split(" + ")
@@ -525,9 +523,9 @@ def new_vocabulary_lesson(batch,attempt=0,reuse=False):
 def new_naming_lesson(kind,batch,attempt=0,reuse=False):
     import theme_bank
     bank=theme_bank.catalog(OBJECT_TOPICS)
-    preferred=[(title,items) for title,items in bank if all(isinstance(x[2],int) for x in items)]
-    rest=[(title,items) for title,items in bank if not all(isinstance(x[2],int) for x in items)]
-    ordered=preferred+rest
+    # Prefer the expanded bank of distinct subject photographs; old Pexels
+    # combinations are not privileged over genuinely new vocabulary.
+    ordered=bank
     ordinal=batch*3+NAMING_SLOTS.index(kind)
     theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else ordered[(ordinal+attempt)%len(ordered)]
     plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears","Binoculars","Ski goggles"}
@@ -1286,7 +1284,7 @@ def generate(kind,day,mute=False,test_only=False):
     checked=set()
     found=False
     fresh_limit=len(vocabulary_catalog()) if kind=="vocabulary" else len(theme_bank.catalog(OBJECT_TOPICS)) if kind in (*PHOTO_SLOTS,*NAMING_SLOTS) else len(ACTION_GROUPS)*ACTION_ROUNDS if kind in ("quiz",*ACTION_SLOTS) else 1000
-    action_history=history.action_records() if kind in ("quiz",*ACTION_SLOTS) and not dry_run else []
+    recent_history=history.content_records() if not dry_run else []
     for reuse in (False,True):
         if reuse:
             if dry_run: break
@@ -1294,6 +1292,7 @@ def generate(kind,day,mute=False,test_only=False):
             # candidate bank). Re-read history in case another runner won.
             used_topics=history.used_topics()
             used_signatures=history.used_content_signatures()
+            recent_history=history.content_records()
             if not checked or not used_topics: break
         for attempt in range(fresh_limit if not reuse else 3000):
             try:
@@ -1308,9 +1307,9 @@ def generate(kind,day,mute=False,test_only=False):
             if not dry_run and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
             signature=content_signature(scenes)[1]
             if not dry_run and signature in used_signatures: continue
-            if kind in ("quiz",*ACTION_SLOTS) and not dry_run:
-                candidate=dict(history.describe(scenes),content_sha256=signature,topic_reuse=reuse)
-                if any(history.matching(candidate,r) for r in action_history): continue
+            if not dry_run:
+                candidate=dict(history.describe(scenes),day=day.isoformat(),category=kind,status="reserved",content_sha256=signature,topic_reuse=reuse)
+                if any(history.matching(candidate,r) for r in recent_history): continue
             if commons_down and "query:" in json.dumps(scenes): continue
             try:
                 theme_bank.resolve_scenes(scenes)
@@ -1449,6 +1448,7 @@ if __name__=="__main__":
                 break
             except history.Duplicate:
                 if retry==4: raise
+
 
 
 
