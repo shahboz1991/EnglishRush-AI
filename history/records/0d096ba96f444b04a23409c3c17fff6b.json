@@ -869,6 +869,44 @@
   "theme": "Australian animals + Asian wildlife",
   "topic_key": "topic:asian wildlife+australian animals",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:11771672": [
+      "2f9d4c4963331383"
+    ],
+    "photo:11854212": [
+      "34868345c5c3c3f8"
+    ],
+    "photo:13681237": [
+      "66a9030713064f5e"
+    ],
+    "photo:14230884": [
+      "d3d2da2f0dc96d0d"
+    ],
+    "photo:16102315": [
+      "0f0d2d397c647c5b"
+    ],
+    "photo:17927803": [
+      "69b378b03579a95a"
+    ],
+    "photo:27063917": [
+      "724d9b9919022b49"
+    ],
+    "photo:27197906": [
+      "1c5d1ead7d9c9950"
+    ],
+    "photo:34504986": [
+      "638d92886569f2cc"
+    ],
+    "photo:35548607": [
+      "4d54059818c8981b"
+    ],
+    "photo:36076674": [
+      "230c862b26ac1c0b"
+    ],
+    "photo:5967949": [
+      "8ce9f0f0d4746bc8"
+    ]
+  },
   "words": [
     "dingo",
     "echidna",
