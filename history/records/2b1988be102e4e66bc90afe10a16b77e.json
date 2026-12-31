@@ -22,6 +22,7 @@
     "photo:5514757"
   ],
   "photo_attribution": [],
+  "reason": "pre-publication duplicate: recent repeated image/clip",
   "script": [
     {
       "ipa": "wɪsk",
@@ -164,7 +165,7 @@
   ],
   "semantic_sha256": "608bbe87aa22eea0bdc27b7bddb9cae8c723ab3afec335812566abb29f8d79c3",
   "sentences": [],
-  "status": "generated",
+  "status": "duplicate_rejected",
   "theme": "Kitchen tools + Travel essentials",
   "topic_key": "topic:kitchen tools+travel essentials",
   "topic_reuse": false,
