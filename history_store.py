@@ -174,6 +174,73 @@ def matching(a,b):
     if len(av)==6 and av==bv: return "action word set"
     return None
 
+SLOTS=("action2","vocabulary","naming1","action1","naming2","naming3")
+def targets(r):
+    keys=set(canon(r.get("words") or []))
+    keys.update(action_words(r))
+    if r.get("category") in {"action1","action2"}:
+        keys.update(w.split()[0] for w in list(keys) if w)
+    return keys
+
+def inventory(path,rs):
+    # Keep previous entries even when legacy records later lose metadata.
+    dest=path/"used_words.txt"
+    words=set()
+    if dest.exists():
+        words.update(norm(x) for x in dest.read_text().splitlines() if x.strip() and not x.startswith("#"))
+    missing=0
+    for r in rs.values():
+        if r.get("status")=="reserved" and not r.get("video_sha256"): continue
+        keys=targets(r)
+        if not keys and r.get("status") in {"published","instagram_legacy","legacy_generated"}: missing+=1
+        words.update(keys)
+    dest.write_text("# EnglishRush — generated and published learning targets, including archived lessons\n"
+                    +f"# {len(words)} entries. Historical records without word metadata: {missing}\n"
+                    +"".join(w+"\n" for w in sorted(words) if w))
+
+def families(r):
+    key=topic_key(r)
+    if not key or not key.startswith("topic:"): return set()
+    result=set()
+    for part in key[6:].split("+"):
+        if re.search(r"\b(kitchen|cooking|cookware|kitchenware|kitchens)\b",part): part="kitchen"
+        if part in {"school supplies","at school"}: part="school"
+        if part in {"in the garden","garden tools"}: part="garden"
+        result.add(part)
+    return result
+
+def rotation_issue(r,rows,live=False):
+    if r.get("category") not in SLOTS: return
+    themes=families(r)
+    if not themes: return
+    def slot(x):
+        return (x.get("day",""),SLOTS.index(x["category"]))
+    before=[]; after=[]; actual=[]
+    for b in rows:
+        if b.get("id") and b.get("id")==r.get("id"): continue
+        if b.get("status") not in {"published","publishing","instagram_legacy","generated","reserved","approval_pending","legacy_generated"}: continue
+        if b.get("owner_deleted") or not families(b): continue
+        if b.get("status") in {"published","instagram_legacy"} and b.get("published_at"):
+            actual.append(b)
+        if b.get("category") not in SLOTS or not b.get("day"): continue
+        if slot(b)==slot(r): continue
+        if b["day"]==r["day"] and themes & families(b): return "same day theme"
+        (before if slot(b)<slot(r) else after).append(b)
+    neighbors=[]
+    if before: neighbors.append(max(before,key=slot))
+    if after: neighbors.append(min(after,key=slot))
+    if live and actual:
+        neighbors.append(max(actual,key=lambda x:dt.datetime.fromisoformat(x["published_at"].replace("Z","+00:00")).timestamp()))
+    if any(themes & families(b) for b in neighbors): return "adjacent theme"
+
+def word_conflict(r,rows):
+    if r.get("category") not in SLOTS: return
+    keys=targets(r)
+    if not keys: return "missing learning targets"
+    for b in rows:
+        if b.get("id") and b.get("id")==r.get("id"): continue
+        if keys & targets(b): return "previously used learning target"
+
 def git(*args, cwd=None):
     return subprocess.check_output(["git",*args],cwd=cwd or ROOT,stderr=subprocess.PIPE,text=True).strip()
 
@@ -198,7 +265,8 @@ def transaction(fn, retries=12):
             try:
                 recs=load(p)
                 result=fn(p,recs)
-                git("add","history",cwd=p)
+                inventory(p,load(p))
+                git("add","history","used_words.txt",cwd=p)
                 if not git("status","--porcelain",cwd=p): return result
                 git("-c","user.name=EnglishRush history","-c","user.email=englishrush-history@users.noreply.github.com","commit","-m","Append EnglishRush history",cwd=p)
                 try: git("push","origin",f"HEAD:refs/heads/{BRANCH}",cwd=p)
@@ -238,6 +306,8 @@ def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhaus
             cause=matching(record,r)
             if cause:
                 event(p,"duplicate_rejected",str(day),category,cause); return cause
+        cause=word_conflict(record,rs.values()) or rotation_issue(record,rs.values())
+        if cause: return cause
         put(p,record)
     reason=transaction(op)
     if reason: raise Duplicate(reason)
@@ -340,6 +410,9 @@ def verify(manifest,video_sha,upload_sha=None):
             if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"} and not approved_replacement(manifest,r,b): raise Unsafe("Slot already published or uncertain")
             if matching(r,b) or (upload_sha and upload_sha in (b.get("video_sha256"),b.get("upload_sha256"))):
                 r.update(status="duplicate_rejected",reason="pre-publication duplicate: "+str(matching(r,b) or "upload hash")); put(p,r);return False
+        cause=word_conflict(r,rs.values()) or rotation_issue(r,rs.values(),live=True)
+        if cause:
+            r.update(status="duplicate_rejected",reason=cause); put(p,r); return False
         return True
     if not transaction(op): raise Duplicate("pre-publication duplicate")
 
@@ -353,6 +426,8 @@ def claim(manifest,upload_sha,cid):
             if i==r["id"]: continue
             if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"} and not approved_replacement(manifest,r,b): raise Unsafe("Slot already claimed")
             if matching(r,b) or upload_sha in (b.get("video_sha256"),b.get("upload_sha256")): raise Unsafe("Duplicate before POST")
+        cause=word_conflict(r,rs.values()) or rotation_issue(r,rs.values(),live=True)
+        if cause: raise Unsafe(cause)
         r.update(status="publishing",upload_sha256=upload_sha,container_id=cid,claimed_at=now());put(p,r)
     transaction(op)
 
