@@ -222,6 +222,26 @@
   "theme": "Vehicle parts",
   "topic_key": "topic:vehicle parts",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:2aac130c995897b92a0cf8499db4d06130dcb818": [
+      "42833143cc9c33f3"
+    ],
+    "photo:commons:37febf44c55fdec52668bbee61e63a5bd3a3524e": [
+      "bcd6cf8f0f0f0f80"
+    ],
+    "photo:commons:8038672c1420940db9cdb1d7f84587e554e068c4": [
+      "f81ecfe304108161"
+    ],
+    "photo:commons:c69b0d52260c37291a30aa25110f8d14993c2972": [
+      "34ae174564645c4b"
+    ],
+    "photo:commons:dd930d36069d791472ab5fe75c963503cb559d2c": [
+      "e6da5a36373743f2"
+    ],
+    "photo:commons:e48e9f2b9871902f8ecf7f4a5c8a9c149332dc08": [
+      "3f2f8fcdcd2d2d0d"
+    ]
+  },
   "words": [
     "bumper",
     "exhaust pipe",
