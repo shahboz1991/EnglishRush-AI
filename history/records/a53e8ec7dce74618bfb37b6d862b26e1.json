@@ -1,0 +1,178 @@
+{
+  "category": "naming2",
+  "content_sha256": "91b0ee45345a793e931cfa177c8deedba7fdb9f88c7b22302d783f94fc0d2534",
+  "created_at": "2026-12-31T03:44:28.238319+00:00",
+  "day": "2026-12-31",
+  "id": "a53e8ec7dce74618bfb37b6d862b26e1",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:5514736",
+    "photo:13649341",
+    "photo:4792750",
+    "photo:7772534",
+    "photo:31406908"
+  ],
+  "images": [
+    "photo:13649341",
+    "photo:31406908",
+    "photo:4792750",
+    "photo:5514736",
+    "photo:5514757",
+    "photo:7772534"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 5.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 2.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "Whisk."
+    },
+    {
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 5.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 2.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "Spatula."
+    },
+    {
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 5.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 2.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "Rolling pin."
+    },
+    {
+      "ipa": "ˌjuː ɛs ˈbiː flæʃ draɪv",
+      "main": "USB flash drive",
+      "min": 5.0,
+      "object_photo": 4792750,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˌjuː ɛs ˈbiː flæʃ draɪv",
+      "main": "USB flash drive",
+      "min": 2.0,
+      "object_photo": 4792750,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "USB flash drive."
+    },
+    {
+      "ipa": "rɪˈmoʊt kənˈtroʊl",
+      "main": "Remote control",
+      "min": 5.0,
+      "object_photo": 7772534,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "rɪˈmoʊt kənˈtroʊl",
+      "main": "Remote control",
+      "min": 2.0,
+      "object_photo": 7772534,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "Remote control."
+    },
+    {
+      "ipa": "ˈsmɑrtwɑtʃ",
+      "main": "Smartwatch",
+      "min": 5.0,
+      "object_photo": 31406908,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈsmɑrtwɑtʃ",
+      "main": "Smartwatch",
+      "min": 2.0,
+      "object_photo": 31406908,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Technology",
+      "voice": "Smartwatch."
+    }
+  ],
+  "semantic_sha256": "c922a4b842ff9ef90a349ea38ae600ed459fd497812cd0181b32025aca1c5577",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Kitchen tools + Technology",
+  "topic_key": "topic:kitchen tools+technology",
+  "topic_reuse": false,
+  "words": [
+    "remote control",
+    "rolling pin",
+    "smartwatch",
+    "spatula",
+    "usb flash drive",
+    "whisk"
+  ]
+}
