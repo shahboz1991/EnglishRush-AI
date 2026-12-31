@@ -1,0 +1,233 @@
+{
+  "category": "naming1",
+  "content_sha256": "e3d796f231b5724290b9b65644550d89c269f9a4a0c726b56157ee8b7ec2b719",
+  "created_at": "2026-12-31T11:34:20.532722+00:00",
+  "day": "2027-01-04",
+  "id": "ce4662f90b4441e1ba408c5ca1ddb1f9",
+  "image_sequence": [
+    "photo:commons:dd930d36069d791472ab5fe75c963503cb559d2c",
+    "photo:commons:8038672c1420940db9cdb1d7f84587e554e068c4",
+    "photo:commons:c69b0d52260c37291a30aa25110f8d14993c2972",
+    "photo:commons:2aac130c995897b92a0cf8499db4d06130dcb818",
+    "photo:commons:e48e9f2b9871902f8ecf7f4a5c8a9c149332dc08",
+    "photo:commons:37febf44c55fdec52668bbee61e63a5bd3a3524e"
+  ],
+  "images": [
+    "photo:commons:2aac130c995897b92a0cf8499db4d06130dcb818",
+    "photo:commons:37febf44c55fdec52668bbee61e63a5bd3a3524e",
+    "photo:commons:8038672c1420940db9cdb1d7f84587e554e068c4",
+    "photo:commons:c69b0d52260c37291a30aa25110f8d14993c2972",
+    "photo:commons:dd930d36069d791472ab5fe75c963503cb559d2c",
+    "photo:commons:e48e9f2b9871902f8ecf7f4a5c8a9c149332dc08"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "Michael Sheehan",
+      "id": "commons:dd930d36069d791472ab5fe75c963503cb559d2c",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Steering_Wheel_(6545518519).jpg",
+      "title": "File:Steering Wheel (6545518519).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Steering_Wheel_%286545518519%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Sofar 2 at English Wikipedia",
+      "id": "commons:8038672c1420940db9cdb1d7f84587e554e068c4",
+      "license": "Public domain",
+      "license_url": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Raked_windshield_1952_DeSoto.jpg",
+      "title": "File:Raked windshield 1952 DeSoto.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Raked_windshield_1952_DeSoto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Michael Sheehan",
+      "id": "commons:c69b0d52260c37291a30aa25110f8d14993c2972",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Front_Headlight_-_2012_Nissan_Juke_(7414528640).jpg",
+      "title": "File:Front Headlight - 2012 Nissan Juke (7414528640).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Front_Headlight_-_2012_Nissan_Juke_%287414528640%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "FDB",
+      "id": "commons:2aac130c995897b92a0cf8499db4d06130dcb818",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Bumper_Billiard_table.jpg",
+      "title": "File:Bumper Billiard table.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Bumper_Billiard_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "SuSanA Secretariat",
+      "id": "commons:e48e9f2b9871902f8ecf7f4a5c8a9c149332dc08",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Toilet_and_exhaust_pipe_(3044633066).jpg",
+      "title": "File:Toilet and exhaust pipe (3044633066).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Toilet_and_exhaust_pipe_%283044633066%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Alessandro Antonelli",
+      "id": "commons:37febf44c55fdec52668bbee61e63a5bd3a3524e",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rover_100_Cabriolet_1.1_hubcap.jpg",
+      "title": "File:Rover 100 Cabriolet 1.1 hubcap.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Rover_100_Cabriolet_1.1_hubcap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈstɪrɪŋ wil",
+      "main": "Steering wheel",
+      "min": 5.0,
+      "object_photo": "commons:dd930d36069d791472ab5fe75c963503cb559d2c",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈstɪrɪŋ wil",
+      "main": "Steering wheel",
+      "min": 2.0,
+      "object_photo": "commons:dd930d36069d791472ab5fe75c963503cb559d2c",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "Steering wheel."
+    },
+    {
+      "ipa": "ˈwɪndˌʃild",
+      "main": "Windshield",
+      "min": 5.0,
+      "object_photo": "commons:8038672c1420940db9cdb1d7f84587e554e068c4",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈwɪndˌʃild",
+      "main": "Windshield",
+      "min": 2.0,
+      "object_photo": "commons:8038672c1420940db9cdb1d7f84587e554e068c4",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "Windshield."
+    },
+    {
+      "ipa": "ˈhɛdˌlaɪt",
+      "main": "Headlight",
+      "min": 5.0,
+      "object_photo": "commons:c69b0d52260c37291a30aa25110f8d14993c2972",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈhɛdˌlaɪt",
+      "main": "Headlight",
+      "min": 2.0,
+      "object_photo": "commons:c69b0d52260c37291a30aa25110f8d14993c2972",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "Headlight."
+    },
+    {
+      "ipa": "ˈbʌmpər",
+      "main": "Bumper",
+      "min": 5.0,
+      "object_photo": "commons:2aac130c995897b92a0cf8499db4d06130dcb818",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbʌmpər",
+      "main": "Bumper",
+      "min": 2.0,
+      "object_photo": "commons:2aac130c995897b92a0cf8499db4d06130dcb818",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "Bumper."
+    },
+    {
+      "ipa": "ɪɡˈzɔst paɪp",
+      "main": "Exhaust pipe",
+      "min": 5.0,
+      "object_photo": "commons:e48e9f2b9871902f8ecf7f4a5c8a9c149332dc08",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ɪɡˈzɔst paɪp",
+      "main": "Exhaust pipe",
+      "min": 2.0,
+      "object_photo": "commons:e48e9f2b9871902f8ecf7f4a5c8a9c149332dc08",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "Exhaust pipe."
+    },
+    {
+      "ipa": "ˈhʌbˌkæp",
+      "main": "Hubcap",
+      "min": 5.0,
+      "object_photo": "commons:37febf44c55fdec52668bbee61e63a5bd3a3524e",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈhʌbˌkæp",
+      "main": "Hubcap",
+      "min": 2.0,
+      "object_photo": "commons:37febf44c55fdec52668bbee61e63a5bd3a3524e",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Vehicle parts",
+      "voice": "Hubcap."
+    }
+  ],
+  "semantic_sha256": "cfd363227b5ab4b640946abba0b0f1889937b2d2182ceeec4b48a0fcd360d334",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Vehicle parts",
+  "topic_key": "topic:vehicle parts",
+  "topic_reuse": false,
+  "words": [
+    "bumper",
+    "exhaust pipe",
+    "headlight",
+    "hubcap",
+    "steering wheel",
+    "windshield"
+  ]
+}
