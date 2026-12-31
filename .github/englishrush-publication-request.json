@@ -1,6 +1,6 @@
 {
   "day": "2026-12-31",
   "category": "action1",
-  "reason": "scheduled publication absent or failed before publish",
-  "requested_at": "2026-12-31T11:33:45.255Z"
+  "reason": "scheduled publication absent or failed before publish; verified prior runs 52949811156, 52951049172, 52957162668 stopped before POST; repaired GitHub log transport",
+  "requested_at": "2026-12-31T11:38:03.677Z"
 }
