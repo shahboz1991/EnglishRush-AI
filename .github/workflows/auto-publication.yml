@@ -67,6 +67,7 @@ jobs:
           backup_crons = {'10 7 * * *': '0 7 * * *', '10 10 * * *': '0 10 * * *', '10 13 * * *': '0 13 * * *', '10 16 * * *': '0 16 * * *', '10 19 * * *': '0 19 * * *', '10 22 * * *': '0 22 * * *'}
           is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons
           approved_request = None
+          prepared_request = None
           if os.environ["EVENT"] == "schedule":
               hour, minute, category = slots[backup_crons.get(os.environ["CRON"], os.environ["CRON"])]
               slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
@@ -88,6 +89,12 @@ jobs:
                   if not re.fullmatch(r"[0-9]+",str(request.get("preview_run_id",""))) or not re.fullmatch(r"[0-9a-f]{32}",str(request.get("approved_history_id",""))) or not re.fullmatch(r"[0-9a-f]{64}",str(request.get("approved_video_sha256",""))):
                       raise SystemExit("Invalid exact approval request")
                   approved_request=request
+              if request.get("mode")=="exact_prepared":
+                  if request.get("day")!=day.isoformat() or request.get("category")!=category:
+                      raise SystemExit("Exact prepared request slot mismatch")
+                  if not all(re.fullmatch(r"[0-9]+",str(request.get(k,""))) for k in ("prepared_run_id","prepared_job_id","prepared_artifact_id")) or not re.fullmatch(r"[0-9a-f]{32}",str(request.get("prepared_history_id",""))) or not re.fullmatch(r"[0-9a-f]{64}",str(request.get("prepared_video_sha256",""))):
+                      raise SystemExit("Invalid exact prepared request")
+                  prepared_request=request
               h, m = {'naming1': (12, 0), 'action1': (15, 0), 'naming2': (18, 0), 'naming3': (21, 0), 'action2': (0, 0), 'vocabulary': (3, 0)}[category]
               slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
               elapsed = now.astimezone(tz)-slot
@@ -120,6 +127,24 @@ jobs:
               with open(os.environ["GITHUB_ENV"],"a") as f:
                   f.write(f"CATEGORY={category}\nRUN_DAY={day.isoformat()}\nARTIFACT_NAME={name}\nGENERATION_RUN={rid}\nIS_BACKUP=1\nOWNER_APPROVED_REPLACEMENT=1\n")
               print("Using exact owner-approved preview",rid,flush=True)
+              raise SystemExit(0)
+          if prepared_request:
+              rid=int(prepared_request["prepared_run_id"])
+              run=get(f"/actions/runs/{rid}")
+              if run.get("head_branch")!="main" or run.get("path","").split("@")[0]!=".github/workflows/daily-reels.yml" or run.get("head_sha")!=prepared_request["prepared_head_sha"]:
+                  raise SystemExit("Exact prepared generation run not trusted")
+              jobs=get(f"/actions/runs/{rid}/jobs?per_page=100").get("jobs",[])
+              matches=[j for j in jobs if str(j.get("id"))==str(prepared_request["prepared_job_id"])]
+              if len(matches)!=1: raise SystemExit("Exact prepared generation job not found")
+              job=matches[0]
+              if str(job.get("run_id"))!=str(rid) or job.get("status")!="completed" or job.get("conclusion")!="success" or not job.get("name","").startswith("generate ("+category+","):
+                  raise SystemExit("Exact prepared generation job not confirmed")
+              items=get(f"/actions/runs/{rid}/artifacts?per_page=100").get("artifacts",[])
+              if len([a for a in items if a.get("name")==name and not a.get("expired") and str(a.get("id"))==str(prepared_request["prepared_artifact_id"])])!=1:
+                  raise SystemExit("Exact prepared artifact not available")
+              with open(os.environ["GITHUB_ENV"],"a") as f:
+                  f.write(f"CATEGORY={category}\nRUN_DAY={day.isoformat()}\nARTIFACT_NAME={name}\nGENERATION_RUN={rid}\nIS_BACKUP=1\nEXACT_PREPARED=1\n")
+              print("Using exact reviewed prepared artifact",rid,flush=True)
               raise SystemExit(0)
           artifacts = get("/actions/artifacts?" + urllib.parse.urlencode({"name":name,"per_page":100})).get("artifacts", [])
           candidates = []
@@ -186,11 +211,16 @@ jobs:
           import history_store as h
           m=json.loads(Path("output/manifest.json").read_text())
           if m.get("uniqueness_policy")!=3: raise ValueError("Legacy artifact")
+          if os.environ.get("EXACT_PREPARED")=="1":
+              req=json.loads(Path(".github/englishrush-publication-request.json").read_text())
+              if m.get("history_id")!=req["prepared_history_id"] or m.get("video_sha256")!=req["prepared_video_sha256"] or h.file_sha("output/reel.mp4")!=req["prepared_video_sha256"]:
+                  raise ValueError("Exact prepared hash or history mismatch")
           from daily_lessons import validate_slot_format
           validate_slot_format(m,os.environ["CATEGORY"])
           h.verify(m,h.file_sha("output/reel.mp4"))
           PY
           then
+            if test "${EXACT_PREPARED:-}" = 1; then echo "Exact prepared artifact failed validation; refusing substitution"; exit 1; fi
             rm -rf output
             python daily_lessons.py --category "$CATEGORY" --day "$RUN_DAY"
           fi
