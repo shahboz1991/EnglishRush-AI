@@ -1,0 +1,178 @@
+{
+  "category": "naming1",
+  "content_sha256": "15f27b8d7e8eedec353e769964c618cb4c52a5fc2db330adef037f1a699a27eb",
+  "created_at": "2026-12-31T03:44:14.439329+00:00",
+  "day": "2026-12-31",
+  "id": "8b1109ea483a47b28425c3fe6a280b89",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:5514736",
+    "photo:13649341",
+    "photo:35869441",
+    "photo:10894942",
+    "photo:16564254"
+  ],
+  "images": [
+    "photo:10894942",
+    "photo:13649341",
+    "photo:16564254",
+    "photo:35869441",
+    "photo:5514736",
+    "photo:5514757"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 5.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 2.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "Whisk."
+    },
+    {
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 5.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 2.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "Spatula."
+    },
+    {
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 5.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 2.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "Rolling pin."
+    },
+    {
+      "ipa": "ˈpaɪp rɛntʃ",
+      "main": "Pipe wrench",
+      "min": 5.0,
+      "object_photo": 35869441,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpaɪp rɛntʃ",
+      "main": "Pipe wrench",
+      "min": 2.0,
+      "object_photo": 35869441,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "Pipe wrench."
+    },
+    {
+      "ipa": "ˈteɪp mɛʒər",
+      "main": "Tape measure",
+      "min": 5.0,
+      "object_photo": 10894942,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈteɪp mɛʒər",
+      "main": "Tape measure",
+      "min": 2.0,
+      "object_photo": 10894942,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "Tape measure."
+    },
+    {
+      "ipa": "ˈpædlɑk",
+      "main": "Padlock",
+      "min": 5.0,
+      "object_photo": 16564254,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpædlɑk",
+      "main": "Padlock",
+      "min": 2.0,
+      "object_photo": 16564254,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Hand tools",
+      "voice": "Padlock."
+    }
+  ],
+  "semantic_sha256": "a3e3921c57f6920cd85dde56c2a0079cd0aedccbed4d1d8023bfff86702f3729",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Kitchen tools + Hand tools",
+  "topic_key": "topic:hand tools+kitchen tools",
+  "topic_reuse": false,
+  "words": [
+    "padlock",
+    "pipe wrench",
+    "rolling pin",
+    "spatula",
+    "tape measure",
+    "whisk"
+  ]
+}
