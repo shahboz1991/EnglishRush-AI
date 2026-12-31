@@ -222,6 +222,26 @@
   "theme": "Vegetables + Bakery + Nuts and seeds",
   "topic_key": "topic:bakery+nuts and seeds+vegetables",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:34500e7c60934277c2265de9cf349952805f8b0c": [
+      "b62b2b73596932b6"
+    ],
+    "photo:commons:7f5fefa3bd447f5fa0334181f3d73fd149851ea0": [
+      "f29f9717170d0a4b"
+    ],
+    "photo:commons:8da8cbfa37fbfefebf76309253dceb32d1ee426b": [
+      "0e2f373f3d3f3f96"
+    ],
+    "photo:commons:d84bfd83b20b98c7f399cfeedff5de9d3f07cdae": [
+      "81936f61f1b3166d"
+    ],
+    "photo:commons:e3628d0a808ef00ce65677b2de02b3a8108b9fda": [
+      "f8eeeea6dc6974da"
+    ],
+    "photo:commons:f3180c49f5204ed5ef3660a7bfd9d9fe89d6f8f6": [
+      "383b2703874f2df0"
+    ]
+  },
   "words": [
     "bagel",
     "broccoli",
