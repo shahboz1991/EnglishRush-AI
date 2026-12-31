@@ -4,6 +4,7 @@
   "content_sha256": "4435d8e8ade691f218300aef4d8d8f191eea3bda662ee1b355b18871164d43ab",
   "created_at": "2026-12-31T07:36:49.951332+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-31T07:37:10.210281+00:00",
   "id": "b4d864c43a2944b68d4e8ea52f1dedf2",
   "image_sequence": [
     "photo:5633476",
@@ -165,10 +166,11 @@
   ],
   "semantic_sha256": "b412bee216bb2185f5b20b87e11efc6f5591a8571ab40a67b1b834aded0e99a2",
   "sentences": [],
-  "status": "reserved",
+  "status": "approval_pending",
   "theme": "Farm animals",
   "topic_key": "topic:farm animals",
   "topic_reuse": false,
+  "video_sha256": "b7e15b5ddff9d88db31be317449f49081a313489feed80f4fbf40002aede568e",
   "words": [
     "cow",
     "donkey",
