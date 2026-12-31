@@ -1,0 +1,428 @@
+[
+  {
+    "theme": "Crafts and repairs",
+    "items": [
+      {
+        "id": 5787916,
+        "source": "https://www.pexels.com/video/a-person-knitting-5787916/",
+        "verb": "knitting",
+        "object": "with yarn",
+        "ipa": "ˈnɪtɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "50",
+        "description": "Hands knitting a wool piece on a cozy couch indoors."
+      },
+      {
+        "id": 7998309,
+        "source": "https://www.pexels.com/video/person-using-a-sewing-machine-7998309/",
+        "verb": "sewing",
+        "object": "fabric",
+        "ipa": "ˈsoʊɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "23.98",
+        "description": "Close-up of a seamstress skillfully using a sewing machine indoors."
+      },
+      {
+        "id": 8447829,
+        "source": "https://www.pexels.com/video/a-person-hammering-a-nail-8447829/",
+        "verb": "hammering",
+        "object": "a nail",
+        "ipa": "ˈhæmərɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "59.94",
+        "description": "Close-up of an artisan using a hammer to nail wood outdoors."
+      },
+      {
+        "id": 10517204,
+        "source": "https://www.pexels.com/video/a-person-sawing-the-wood-10517204/",
+        "verb": "sawing",
+        "object": "wood",
+        "ipa": "ˈsɔɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Close-up view of a carpenter hand sawing a wooden plank, showcasing craftsmanship."
+      },
+      {
+        "id": 31583449,
+        "source": "https://www.pexels.com/video/man-painting-a-wooden-fence-outdoors-31583449/",
+        "verb": "painting",
+        "object": "a fence",
+        "ipa": "ˈpeɪntɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "29.97",
+        "description": "Adult painting fence with brush and paint outdoors on a sunny day."
+      },
+      {
+        "id": 5564565,
+        "source": "https://www.pexels.com/video/person-making-a-pot-5564565/",
+        "verb": "shaping",
+        "object": "a clay pot",
+        "ipa": "ˈʃeɪpɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "24",
+        "description": "Craftswoman shaping clay pottery on a wheel indoors."
+      }
+    ]
+  },
+  {
+    "theme": "At home and on the go",
+    "items": [
+      {
+        "id": 7429828,
+        "source": "https://www.pexels.com/video/a-person-packing-7429828/",
+        "verb": "packing",
+        "object": "a suitcase",
+        "ipa": "ˈpækɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "A person packing clothes into suitcases in a cozy room with plants."
+      },
+      {
+        "id": 6872065,
+        "source": "https://www.pexels.com/video/a-person-car-washing-6872065/",
+        "verb": "washing",
+        "object": "a car",
+        "ipa": "ˈwɑʃɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Detailed shot of car washing with brush and foam in action."
+      },
+      {
+        "id": 4440704,
+        "source": "https://www.pexels.com/video/a-person-ironing-the-shirt-4440704/",
+        "verb": "ironing",
+        "object": "a shirt",
+        "ipa": "ˈaɪərnɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Hand ironing a black t-shirt indoors with an iron."
+      },
+      {
+        "id": 7646797,
+        "source": "https://www.pexels.com/video/person-opening-the-door-7646797/",
+        "verb": "unlocking",
+        "object": "a door",
+        "ipa": "ʌnˈlɑkɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "25",
+        "description": "Close-up of hands using keys to unlock a door handle inside."
+      },
+      {
+        "id": 6651196,
+        "source": "https://www.pexels.com/video/person-wrapping-gift-6651196/",
+        "verb": "wrapping",
+        "object": "a gift",
+        "ipa": "ˈræpɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "25",
+        "description": "Hands wrapping polka-dot paper around wallets for Christmas."
+      },
+      {
+        "id": 6586059,
+        "source": "https://www.pexels.com/video/person-typing-on-the-laptop-6586059/",
+        "verb": "typing",
+        "object": "on a laptop",
+        "ipa": "ˈtaɪpɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "30",
+        "description": "Hands typing on a laptop with a green screen, surrounded by candles on a table."
+      }
+    ]
+  },
+  {
+    "theme": "Outdoor activities",
+    "items": [
+      {
+        "id": 4566161,
+        "source": "https://www.pexels.com/video/person-fishing-4566161/",
+        "verb": "fishing",
+        "object": "in the ocean",
+        "ipa": "ˈfɪʃɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "23.98",
+        "description": "Detailed shot of a fisherman handling a rod while fishing in the ocean."
+      },
+      {
+        "id": 6399894,
+        "source": "https://www.pexels.com/video/person-chopping-wood-6399894/",
+        "verb": "chopping",
+        "object": "wood",
+        "ipa": "ˈtʃɑpɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "24",
+        "description": "Close-up of a man chopping wood into firewood pieces outdoors in daylight."
+      },
+      {
+        "id": 8921155,
+        "source": "https://www.pexels.com/video/person-riding-a-horse-8921155/",
+        "verb": "riding",
+        "object": "a horse",
+        "ipa": "ˈraɪdɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "25",
+        "description": "Woman in traditional attire rides a horse through lush greenery."
+      },
+      {
+        "id": 6969072,
+        "source": "https://www.pexels.com/video/a-person-shoveling-snow-6969072/",
+        "verb": "shoveling",
+        "object": "snow",
+        "ipa": "ˈʃʌvəlɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "25",
+        "description": "A person shovels snow from a driveway surrounded by trees."
+      },
+      {
+        "id": 29103645,
+        "source": "https://www.pexels.com/video/man-raking-autumn-leaves-on-suburban-street-29103645/",
+        "verb": "raking",
+        "object": "leaves",
+        "ipa": "ˈreɪkɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "23.98",
+        "description": "A man rakes fall leaves in a suburban neighborhood, organizing colorful foliage."
+      },
+      {
+        "id": 8207253,
+        "source": "https://www.pexels.com/video/a-person-taking-a-photo-8207253/",
+        "verb": "photographing",
+        "object": "a landscape",
+        "ipa": "ˈfoʊtəɡræfɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "59.94",
+        "description": "Close-up of hands photographing a landscape on a smartphone during sunset."
+      }
+    ]
+  },
+  {
+    "theme": "Games and hobbies",
+    "items": [
+      {
+        "id": 4451463,
+        "source": "https://www.pexels.com/video/person-playing-guitar-4451463/",
+        "verb": "strumming",
+        "object": "a guitar",
+        "ipa": "ˈstrʌmɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "23.98",
+        "description": "Intimate view of a musician's hands strumming guitar strings during a live performance."
+      },
+      {
+        "id": 6919509,
+        "source": "https://www.pexels.com/video/a-person-playing-piano-6919509/",
+        "verb": "playing",
+        "object": "the piano",
+        "ipa": "ˈpleɪɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "50",
+        "description": "Close-up video of hands playing piano in moody studio lighting."
+      },
+      {
+        "id": 6689582,
+        "source": "https://www.pexels.com/video/people-playing-chess-6689582/",
+        "verb": "moving",
+        "object": "a chess piece",
+        "ipa": "ˈmuvɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Close-up of hands making strategic chess moves on a chessboard."
+      },
+      {
+        "id": 9731848,
+        "source": "https://www.pexels.com/video/a-man-blowing-bubbles-9731848/",
+        "verb": "blowing",
+        "object": "bubbles",
+        "ipa": "ˈbloʊɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "A stylish individual with blue eye shadow blows bubbles in a denim outfit."
+      },
+      {
+        "id": 8034274,
+        "source": "https://www.pexels.com/video/person-doing-paper-origami-8034274/",
+        "verb": "folding",
+        "object": "a paper plane",
+        "ipa": "ˈfoʊldɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30",
+        "description": "A child folding an origami paper plane with green leaves outdoors."
+      },
+      {
+        "id": 4586438,
+        "source": "https://www.pexels.com/video/a-person-inflating-a-balloon-4586438/",
+        "verb": "inflating",
+        "object": "a balloon",
+        "ipa": "ɪnˈfleɪtɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Bald man inflating a blue balloon on pink background, medium shot."
+      }
+    ]
+  },
+  {
+    "theme": "Food and care",
+    "items": [
+      {
+        "id": 4061839,
+        "source": "https://www.pexels.com/video/a-person-using-a-peeler-to-make-a-sweet-potato-chips-4061839/",
+        "verb": "peeling",
+        "object": "a sweet potato",
+        "ipa": "ˈpilɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "24",
+        "description": "A focused close-up view of hands peeling a sweet potato using a peeler."
+      },
+      {
+        "id": 6092039,
+        "source": "https://www.pexels.com/video/person-kneading-a-dough-6092039/",
+        "verb": "kneading",
+        "object": "dough",
+        "ipa": "ˈnidɪŋ",
+        "width": 2160,
+        "height": 4096,
+        "fps": "29.97",
+        "description": "Close-up of hands kneading dough in a glass bowl for baking."
+      },
+      {
+        "id": 6608215,
+        "source": "https://www.pexels.com/video/crop-person-pouring-coffee-6608215/",
+        "verb": "pouring",
+        "object": "coffee",
+        "ipa": "ˈpɔrɪŋ",
+        "width": 2160,
+        "height": 4096,
+        "fps": "24",
+        "description": "A person pours coffee into a mug from a glass pot in a minimalist indoor setting."
+      },
+      {
+        "id": 8064137,
+        "source": "https://www.pexels.com/video/a-man-milking-a-cow-8064137/",
+        "verb": "milking",
+        "object": "a cow",
+        "ipa": "ˈmɪlkɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "23.98",
+        "description": "A farmer skillfully hand-milks a cow into a mug in a barn setting."
+      },
+      {
+        "id": 8362660,
+        "source": "https://www.pexels.com/video/person-petting-a-cat-8362660/",
+        "verb": "petting",
+        "object": "a cat",
+        "ipa": "ˈpɛtɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "50",
+        "description": "A Bengal cat being gently stroked indoors on a wooden table."
+      },
+      {
+        "id": 4122937,
+        "source": "https://www.pexels.com/video/person-washing-hands-4122937/",
+        "verb": "washing",
+        "object": "my hands",
+        "ipa": "ˈwɑʃɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "50",
+        "description": "Close-up video of a person washing hands with soap and water at a sink."
+      }
+    ]
+  },
+  {
+    "theme": "Sports and practice",
+    "items": [
+      {
+        "id": 4760765,
+        "source": "https://www.pexels.com/video/person-doing-a-jumping-rope-on-the-outdoor-4760765/",
+        "verb": "jumping",
+        "object": "rope",
+        "ipa": "ˈdʒʌmpɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "29.97",
+        "description": "Woman practicing workout routine by jumping rope in a park."
+      },
+      {
+        "id": 6022674,
+        "source": "https://www.pexels.com/video/person-doing-a-push-up-6022674/",
+        "verb": "doing",
+        "object": "push-ups",
+        "ipa": "ˈduɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Man with prosthetic leg doing push ups outdoors. Inspiring fitness video."
+      },
+      {
+        "id": 7425577,
+        "source": "https://www.pexels.com/video/people-surfing-with-waves-7425577/",
+        "verb": "surfing",
+        "object": "a wave",
+        "ipa": "ˈsɜrfɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "30",
+        "description": "Experience the thrill of surfing on vibrant ocean waves."
+      },
+      {
+        "id": 6444100,
+        "source": "https://www.pexels.com/video/people-skating-on-outdoor-ice-rink-6444100/",
+        "verb": "skating",
+        "object": "on ice",
+        "ipa": "ˈskeɪtɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "23.98",
+        "description": "People enjoy ice skating during a festive winter night in Tokyo outdoor rink."
+      },
+      {
+        "id": 4880287,
+        "source": "https://www.pexels.com/video/faceless-person-climbing-a-bunk-bed-4880287/",
+        "verb": "climbing",
+        "object": "a ladder",
+        "ipa": "ˈklaɪmɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Person in socks climbing ladder to bunk bed in a comfortable hostel room."
+      },
+      {
+        "id": 7055342,
+        "source": "https://www.pexels.com/video/a-person-sharpening-a-pencil-7055342/",
+        "verb": "sharpening",
+        "object": "a pencil",
+        "ipa": "ˈʃɑrpənɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "30",
+        "description": "Close-up of hands sharpening a blue colored pencil with a sharpener."
+      }
+    ]
+  }
+]
