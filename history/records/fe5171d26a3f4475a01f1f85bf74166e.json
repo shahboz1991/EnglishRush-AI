@@ -222,6 +222,38 @@
   "theme": "Sports and practice",
   "topic_key": "topic:sports and practice",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:4760765": [
+      "4d17131313123313",
+      "4d17333313123317",
+      "4d37333333323317"
+    ],
+    "stock:4880287": [
+      "949e9eb4f1ab9aca",
+      "444cc4cc4c464642",
+      "834c44c684298262"
+    ],
+    "stock:6022674": [
+      "8e3cf48486068617",
+      "83938cbd3b5f3f1f",
+      "87978fbfb3533d3f"
+    ],
+    "stock:6444100": [
+      "5343085842c2c66c",
+      "d15379e1e1e4343c",
+      "d34b48ad83825415"
+    ],
+    "stock:7055342": [
+      "1f5c382b1b37375d",
+      "1f3f360e4d5fb656",
+      "3f3e97afd858ce97"
+    ],
+    "stock:7425577": [
+      "0f0f0f01111b0f3d",
+      "0f0f1b47df1b2707",
+      "0f0f0f0f1f136fc7"
+    ]
+  },
   "words": [
     "climbing a ladder",
     "doing push ups",
