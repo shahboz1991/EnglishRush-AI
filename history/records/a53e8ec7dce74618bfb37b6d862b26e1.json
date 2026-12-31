@@ -3,6 +3,7 @@
   "content_sha256": "91b0ee45345a793e931cfa177c8deedba7fdb9f88c7b22302d783f94fc0d2534",
   "created_at": "2026-12-31T03:44:28.238319+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-31T03:44:50.428183+00:00",
   "id": "a53e8ec7dce74618bfb37b6d862b26e1",
   "image_sequence": [
     "photo:5514757",
@@ -163,10 +164,11 @@
   ],
   "semantic_sha256": "c922a4b842ff9ef90a349ea38ae600ed459fd497812cd0181b32025aca1c5577",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Kitchen tools + Technology",
   "topic_key": "topic:kitchen tools+technology",
   "topic_reuse": false,
+  "video_sha256": "6e32174e8bb5de947ee114cff065194763a035a65ab366b7b328d99a7941eda3",
   "words": [
     "remote control",
     "rolling pin",
