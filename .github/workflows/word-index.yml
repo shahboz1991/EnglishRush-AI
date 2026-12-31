@@ -1,0 +1,19 @@
+name: EnglishRush vocabulary index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/word-index.yml', 'history_store.py']
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check rotation rules and refresh the permanent vocabulary index
+        run: |
+          python -m unittest -v test_rotation
+          python -c 'import history_store as h; print("History records", h.transaction(lambda p, rows: len(rows)))'
+          git fetch --no-tags origin englishrush-history
+          git show FETCH_HEAD:used_words.txt | head -2
