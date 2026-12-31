@@ -1330,6 +1330,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
             used_signatures=history.used_content_signatures()
             recent_history=history.content_records()
             if not checked or not used_topics: break
+        blocked=set().union(*(history.targets(r) for r in recent_history))
         for attempt in range(fresh_limit if not reuse else 3000):
             try:
                 scenes=lesson(kind,day,attempt,reuse)
@@ -1346,6 +1347,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
             if not dry_run and signature in used_signatures: continue
             if not dry_run:
                 candidate=dict(history.describe(scenes),day=day.isoformat(),category=kind,status="reserved",content_sha256=signature,topic_reuse=reuse)
+                if kind in NEW_SLOTS and (history.targets(candidate)&blocked or history.rotation_issue(candidate,recent_history)): continue
                 if any(history.matching(candidate,r) for r in recent_history): continue
             if commons_down and "query:" in json.dumps(scenes): continue
             try:
