@@ -278,6 +278,27 @@ except h.Duplicate: print("duplicate")
         with self.assertRaises(h.Unsafe): h.claim(m,"d"*64,"container")
         with self.assertRaises(h.Unsafe): h.reserve("2026-12-31","naming1",scenes,d.content_signature(scenes)[1],approval_preview=True)
 
+    def test_owner_approved_exact_replacement_one_post_only(self):
+        old={"id":"deleted","status":"published","owner_deleted":True,"day":"2026-12-31",
+             "category":"naming1","instagram_media_id":"123","words":["unrelated"],"images":["photo:old"]}
+        h.transaction(lambda p,rs:h.put(p,old))
+        scenes=d.new_naming_lesson("naming1",0)
+        r=h.reserve("2026-12-31","naming1",scenes,d.content_signature(scenes)[1],approval_preview=True)
+        h.finish(r,"c"*64)
+        m={"history_id":r["id"],"publish_day":r["day"],"category":r["category"],"video_sha256":"c"*64,
+           "content_sha256":r["content_sha256"],"semantic_sha256":r["semantic_sha256"]}
+        req={"day":r["day"],"category":r["category"],"approved_history_id":r["id"],"approved_video_sha256":"c"*64,
+             "replaces_history_id":"deleted","deleted_media_id":"123","replaces_run_id":"456"}
+        with self.assertRaises(h.Unsafe):h.approve_preview(dict(m),"d"*64,req)
+        h.approve_preview(m,"c"*64,req)
+        self.assertEqual(h.replacement_context(m),{"run_id":"456","media_id":"123"})
+        with self.assertRaises(h.Unsafe):h.verify(dict(m,owner_approved_replacement=False),"c"*64)
+        h.verify(m,"c"*64);h.claim(m,"d"*64,"container")
+        with self.assertRaises(h.Unsafe):h.claim(m,"d"*64,"container2")
+        h.published(m,"789")
+        self.assertEqual(h.owner_deleted_media(),{"123"})
+        with self.assertRaises(h.Unsafe):h.approve_preview(m,"c"*64,req)
+
     def test_same_sentence(self):
         a={"sentences":["i am reading a book"],"words":["read"],"images":[]}
         b={"sentences":["i am reading a book","another"],"words":["book"],"images":[]}

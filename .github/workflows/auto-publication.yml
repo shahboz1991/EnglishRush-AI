@@ -66,6 +66,7 @@ jobs:
           slots = {'0 7 * * *': (7, 0, 'naming1'), '0 10 * * *': (10, 0, 'action1'), '0 13 * * *': (13, 0, 'naming2'), '0 16 * * *': (16, 0, 'naming3'), '0 19 * * *': (19, 0, 'action2'), '0 22 * * *': (22, 0, 'vocabulary')}
           backup_crons = {'10 7 * * *': '0 7 * * *', '10 10 * * *': '0 10 * * *', '10 13 * * *': '0 13 * * *', '10 16 * * *': '0 16 * * *', '10 19 * * *': '0 19 * * *', '10 22 * * *': '0 22 * * *'}
           is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons
+          approved_request = None
           if os.environ["EVENT"] == "schedule":
               hour, minute, category = slots[backup_crons.get(os.environ["CRON"], os.environ["CRON"])]
               slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
@@ -80,6 +81,13 @@ jobs:
                   raise SystemExit("Invalid fallback request")
               day = dt.date.fromisoformat(match.group(1))
               category = match.group(2)
+              request=json.load(open(".github/englishrush-publication-request.json"))
+              if request.get("mode")=="approved_replacement":
+                  if request.get("day")!=day.isoformat() or request.get("category")!=category:
+                      raise SystemExit("Approved replacement request slot mismatch")
+                  if not re.fullmatch(r"[0-9]+",str(request.get("preview_run_id",""))) or not re.fullmatch(r"[0-9a-f]{32}",str(request.get("approved_history_id",""))) or not re.fullmatch(r"[0-9a-f]{64}",str(request.get("approved_video_sha256",""))):
+                      raise SystemExit("Invalid exact approval request")
+                  approved_request=request
               h, m = {'naming1': (12, 0), 'action1': (15, 0), 'naming2': (18, 0), 'naming3': (21, 0), 'action2': (0, 0), 'vocabulary': (3, 0)}[category]
               slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
               elapsed = now.astimezone(tz)-slot
@@ -100,6 +108,19 @@ jobs:
           def get(path):
               with urllib.request.urlopen(urllib.request.Request(base+path, headers=headers),timeout=30) as r:
                   return json.load(r)
+          if approved_request:
+              rid=int(approved_request["preview_run_id"])
+              run=get(f"/actions/runs/{rid}")
+              name="owner-approval-preview"
+              if run.get("head_branch")!="main" or run.get("path","").split("@")[0]!=".github/workflows/approval-preview.yml" or run.get("status")!="completed" or run.get("conclusion")!="success":
+                  raise SystemExit("Owner-approved preview run not trusted")
+              approved_artifacts=get(f"/actions/runs/{rid}/artifacts?per_page=100").get("artifacts",[])
+              if len([a for a in approved_artifacts if a.get("name")==name and not a.get("expired")])!=1:
+                  raise SystemExit("Owner-approved preview artifact not available")
+              with open(os.environ["GITHUB_ENV"],"a") as f:
+                  f.write(f"CATEGORY={category}\nRUN_DAY={day.isoformat()}\nARTIFACT_NAME={name}\nGENERATION_RUN={rid}\nIS_BACKUP=1\nOWNER_APPROVED_REPLACEMENT=1\n")
+              print("Using exact owner-approved preview",rid,flush=True)
+              raise SystemExit(0)
           artifacts = get("/actions/artifacts?" + urllib.parse.urlencode({"name":name,"per_page":100})).get("artifacts", [])
           candidates = []
           for a in artifacts:
@@ -135,8 +156,28 @@ jobs:
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf; then
             sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
           fi
+      - name: Validate and authorize only the exact owner-approved preview
+        if: ${{ env.SKIP_SLOT != '1' && env.OWNER_APPROVED_REPLACEMENT == '1' }}
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          import history_store as h
+          from daily_lessons import validate_slot_format
+          p=Path("output/manifest.json")
+          m=json.loads(p.read_text())
+          if m.get("approval_pending") is not True or m.get("test_only") is not True:
+              raise SystemExit("Not the pending approved preview")
+          req=json.loads(Path(".github/englishrush-publication-request.json").read_text())
+          validate_slot_format(m,os.environ["CATEGORY"])
+          h.approve_preview(m,h.file_sha("output/reel.mp4"),req)
+          h.verify(m,h.file_sha("output/reel.mp4"))
+          p.write_text(json.dumps(m))
+          print("Exact preview approved; no substitute generation allowed",flush=True)
+          PY
       - name: Prepare a fresh replacement if artifact missing, legacy or duplicate
-        if: ${{ env.SKIP_SLOT != '1' }}
+        if: ${{ env.SKIP_SLOT != '1' && env.OWNER_APPROVED_REPLACEMENT != '1' }}
         run: |
           python -m pip install Pillow edge-tts
           if ! python - <<'PY'
@@ -385,6 +426,8 @@ jobs:
               previous = json.loads(gh_api(f"repos/{repo}/actions/workflows/auto-publication.yml/runs?{query}"))
               if previous.get("total_count",0)>100:
                   raise SystemExit("Too many prior runs to verify safely")
+              replacement=history.replacement_context(manifest)
+              replaced_run_confirmed=False
               for run in previous.get("workflow_runs",[]):
                   if str(run["id"]) == os.environ["GITHUB_RUN_ID"]:
                       continue
@@ -402,9 +445,13 @@ jobs:
                                if re.match(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z ",line) and "Z " in line and "\x1b" not in line]
                       if f"Publication slot: {day} {category}" not in runtime:
                           continue
+                      if replacement and str(run["id"])==replacement["run_id"] and "Published media ID: "+replacement["media_id"] in runtime:
+                          replaced_run_confirmed=True
+                          print("Confirmed previous owner-deleted media; only exact new approved content may replace it",flush=True)
+                          continue
                       if any(x.startswith(("Submitting publication POST","Published media ID:","Published Reel:","Already published:")) for x in runtime):
                           raise SystemExit("Prior publication POST or confirmation exists; refusing duplicate or ambiguous retry")
-                      if run.get("event")=="push" or "Publication trigger: fallback" in runtime:
+                      if not replacement and (run.get("event")=="push" or "Publication trigger: fallback" in runtime):
                           raise SystemExit("One fallback has already been attempted for this slot")
                       for line in runtime:
                           if line.startswith("Meta diagnostics: "):
@@ -413,6 +460,7 @@ jobs:
                               if (status in (401,403,429) or code in (4,10,17,32,190,200,368,613)
                                   or details.get("retriable") is False):
                                   raise SystemExit("Meta rejected retry or permissions; refusing another attempt")
+              if replacement and not replaced_run_confirmed: raise SystemExit("Could not confirm exact prior owner-deleted publication run")
               print("Prior publication attempts checked; no unsafe retry found",flush=True)
 
           video = Path("output/reel.mp4")
@@ -536,6 +584,7 @@ jobs:
       - name: Update permanent daily report
         if: ${{ always() && env.RUN_DAY != '' }}
         run: python -c 'import os,json,history_store as h;print(json.dumps(h.report(os.environ["RUN_DAY"])))' >> "$GITHUB_STEP_SUMMARY"
+
 
 
 

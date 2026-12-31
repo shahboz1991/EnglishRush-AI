@@ -119,7 +119,7 @@ def overlap_reason(a,b):
     if not ai or not bi: return None
     aw,bw=set(canon(a.get("words",[]))),set(canon(b.get("words",[])))
     distance=_days_apart(a,b)
-    active={"reserved","generated","approval_pending","publishing","published","instagram_legacy"}
+    active={"reserved","generated","approval_pending","publishing","published","instagram_legacy","legacy_generated","preview_rejected","duplicate_rejected"}
     recent=distance is not None and distance<=1 and a.get("status","reserved") in active and b.get("status","reserved") in active
     if recent and ai&bi: return "recent repeated image/clip"
     if recent and aw&bw: return "recent repeated word"
@@ -232,6 +232,51 @@ def finish(record,video_sha):
         r.update(status="approval_pending" if r.get("approval_pending") else "generated",video_sha256=video_sha,generated_at=now()); put(p,r);return True
     if not transaction(op): raise Duplicate("video hash")
 
+def approved_replacement(manifest,r,b):
+    # One specifically approved new video may replace an owner-deleted post.
+    # The old content remains in the ledger and is still compared for duplicates.
+    return bool(manifest.get("owner_approved_replacement") is True and r.get("owner_approved_at")
+                and r.get("approved_video_sha256")==manifest.get("video_sha256")==r.get("video_sha256")
+                and r.get("replaces_history_id")==b.get("id") and b.get("owner_deleted") is True
+                and b.get("status")=="published" and str(b.get("instagram_media_id"))==r.get("replaced_media_id"))
+
+def approve_preview(manifest,video_sha,request):
+    def op(p,rs):
+        r=rs.get(manifest.get("history_id")); old=rs.get(request.get("replaces_history_id"))
+        if not r or not old or r.get("status")!="approval_pending" or r.get("approval_pending") is not True:
+            raise Unsafe("No pending owner preview")
+        if request.get("approved_history_id")!=r["id"] or request.get("approved_video_sha256")!=video_sha or r.get("video_sha256")!=video_sha or manifest.get("video_sha256")!=video_sha:
+            raise Unsafe("Approved video checksum differs")
+        if r.get("replaces_history_id")!=old["id"] or old.get("owner_deleted") is not True or old.get("status")!="published" or str(old.get("instagram_media_id"))!=str(request.get("deleted_media_id")):
+            raise Unsafe("Original owner-deleted publication not verified")
+        if any(r.get(k)!=request.get(k) or r.get(k)!=old.get(k) for k in ("day","category")):
+            raise Unsafe("Replacement slot differs")
+        if manifest.get("publish_day")!=r["day"] or manifest.get("category")!=r["category"] or manifest.get("content_sha256")!=r["content_sha256"] or manifest.get("semantic_sha256")!=r["semantic_sha256"]:
+            raise Unsafe("Owner preview manifest differs")
+        if not re.fullmatch(r"[0-9]+",str(request.get("replaces_run_id",""))):
+            raise Unsafe("Missing confirmed previous publication run")
+        for key,b in rs.items():
+            if key==r["id"]:continue
+            if key!=old["id"] and b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}:
+                raise Unsafe("Another slot publication already exists or is uncertain")
+            if matching(r,b): raise Duplicate("Owner-approved preview failed current uniqueness check")
+        r.update(status="generated",approval_pending=False,owner_approved_at=now(),
+                 approved_video_sha256=video_sha,replaced_media_id=str(old["instagram_media_id"]),
+                 replaced_run_id=str(request["replaces_run_id"]))
+        put(p,r)
+    transaction(op)
+    manifest.update(approval_pending=False,test_only=False,owner_approved_replacement=True)
+    return manifest
+
+def replacement_context(manifest):
+    if manifest.get("owner_approved_replacement") is not True: return None
+    def op(p,rs):
+        r=rs.get(manifest.get("history_id"),{})
+        b=rs.get(r.get("replaces_history_id"),{})
+        if not approved_replacement(manifest,r,b): raise Unsafe("No exact owner-approved replacement")
+        return {"run_id":r["replaced_run_id"],"media_id":r["replaced_media_id"]}
+    return transaction(op)
+
 def verify(manifest,video_sha,upload_sha=None):
     def op(p,rs):
         r=rs.get(manifest.get("history_id"))
@@ -241,7 +286,7 @@ def verify(manifest,video_sha,upload_sha=None):
         if describe(r["script"])["semantic_sha256"]!=r["semantic_sha256"]: raise Unsafe("Invalid stored scenario")
         for i,b in rs.items():
             if i==r["id"]: continue
-            if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already published or uncertain")
+            if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"} and not approved_replacement(manifest,r,b): raise Unsafe("Slot already published or uncertain")
             if matching(r,b) or (upload_sha and upload_sha in (b.get("video_sha256"),b.get("upload_sha256"))):
                 r.update(status="duplicate_rejected",reason="pre-publication duplicate: "+str(matching(r,b) or "upload hash")); put(p,r);return False
         return True
@@ -252,9 +297,10 @@ def claim(manifest,upload_sha,cid):
     def op(p,rs):
         r=rs.get(manifest["history_id"])
         if not r or r["status"]!="generated": raise Unsafe("Already claimed or missing")
+        if r.get("owner_approved_at") and not approved_replacement(manifest,r,rs.get(r.get("replaces_history_id"),{})): raise Unsafe("Approval missing from exact manifest")
         for i,b in rs.items():
             if i==r["id"]: continue
-            if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"}: raise Unsafe("Slot already claimed")
+            if b.get("day")==r["day"] and b.get("category")==r["category"] and b.get("status") in {"publishing","published","instagram_legacy"} and not approved_replacement(manifest,r,b): raise Unsafe("Slot already claimed")
             if matching(r,b) or upload_sha in (b.get("video_sha256"),b.get("upload_sha256")): raise Unsafe("Duplicate before POST")
         r.update(status="publishing",upload_sha256=upload_sha,container_id=cid,claimed_at=now());put(p,r)
     transaction(op)
