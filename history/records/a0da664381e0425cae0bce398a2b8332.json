@@ -3,6 +3,7 @@
   "content_sha256": "e4fd8741c952b93c3f3de8f60e5f4ee8a861daee61aea4e2192d807c38afa0dd",
   "created_at": "2026-12-31T03:44:20.548739+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-31T03:45:13.273904+00:00",
   "id": "a0da664381e0425cae0bce398a2b8332",
   "image_sequence": [
     "stock:5592520",
@@ -218,10 +219,11 @@
     "i am vacuuming at home",
     "i am washing up"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Household chores + Morning routine",
   "topic_key": "topic:household chores+morning routine",
   "topic_reuse": false,
+  "video_sha256": "d045dce4f991b13a94a462450c4817fb1ac0e2dec589876904b64f5f1fc3cb3d",
   "words": [
     "cleaning the floor",
     "eating in the morning",
