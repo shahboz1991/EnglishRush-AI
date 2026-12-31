@@ -23,7 +23,10 @@
     "stock:8043130",
     "stock:8251954"
   ],
+  "instagram_media_id": "18107555012551239",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-31T19:42:50.384528+00:00",
   "script": [
     {
       "action": "real",
@@ -221,7 +224,7 @@
     "i am spraying paint on a canvas",
     "i am weaving on a loom"
   ],
-  "status": "publishing",
+  "status": "published",
   "theme": "Creative skills",
   "topic_key": "topic:creative skills",
   "topic_reuse": false,
