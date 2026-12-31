@@ -1,0 +1,235 @@
+{
+  "category": "naming2",
+  "content_sha256": "9db285404536a4001d240f514f4266b24518caeae0fd4b132afc4367abdf9e2d",
+  "created_at": "2026-12-31T11:39:44.708784+00:00",
+  "day": "2027-01-01",
+  "fresh_topics_checked": 403,
+  "id": "0720fc068f2d43578409ff51f5b66928",
+  "image_sequence": [
+    "photo:commons:670481aeeff8eebbf3956ebf5140267b58d713e1",
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+    "photo:commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+    "photo:commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+    "photo:commons:fecc2399eb24b2415e8e51e7cfb6835a7210cf7f",
+    "photo:commons:6840cd680135756c4c367a5f9692784b01a1342c"
+  ],
+  "images": [
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+    "photo:commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+    "photo:commons:670481aeeff8eebbf3956ebf5140267b58d713e1",
+    "photo:commons:6840cd680135756c4c367a5f9692784b01a1342c",
+    "photo:commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+    "photo:commons:fecc2399eb24b2415e8e51e7cfb6835a7210cf7f"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "Roberta",
+      "id": "commons:670481aeeff8eebbf3956ebf5140267b58d713e1",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blackberry_Smoke-8_(46484201782).jpg",
+      "title": "File:Blackberry Smoke-8 (46484201782).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Blackberry_Smoke-8_%2846484201782%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Sze Ning from Malaysia",
+      "id": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueberry_cheesecake.jpg",
+      "title": "File:Blueberry cheesecake.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Blueberry_cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Challiyan at Malayalam Wikipedia",
+      "id": "commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Passion_fruit.jpg",
+      "title": "File:Passion fruit.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Passion_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Janine from Mililani, Hawaii, United States",
+      "id": "commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lychee_sorbet_black_tea.jpg",
+      "title": "File:Lychee sorbet black tea.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Lychee_sorbet_black_tea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Javier Lastras",
+      "id": "commons:fecc2399eb24b2415e8e51e7cfb6835a7210cf7f",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dessert_Tiramisu.jpg",
+      "title": "File:Dessert Tiramisu.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Dessert_Tiramisu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "SparkFun Electronics",
+      "id": "commons:6840cd680135756c4c367a5f9692784b01a1342c",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:23551-Raspberry-Pi-5-8G-feature.jpg",
+      "title": "File:23551-Raspberry-Pi-5-8G-feature.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/23551-Raspberry-Pi-5-8G-feature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈblækˌbɛri",
+      "main": "Blackberry",
+      "min": 5.0,
+      "object_photo": "commons:670481aeeff8eebbf3956ebf5140267b58d713e1",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈblækˌbɛri",
+      "main": "Blackberry",
+      "min": 2.0,
+      "object_photo": "commons:670481aeeff8eebbf3956ebf5140267b58d713e1",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Blackberry."
+    },
+    {
+      "ipa": "ˈtʃizkeɪk",
+      "main": "Cheesecake",
+      "min": 5.0,
+      "object_photo": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtʃizkeɪk",
+      "main": "Cheesecake",
+      "min": 2.0,
+      "object_photo": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Cheesecake."
+    },
+    {
+      "ipa": "ˈpæʃən frut",
+      "main": "Passion fruit",
+      "min": 5.0,
+      "object_photo": "commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpæʃən frut",
+      "main": "Passion fruit",
+      "min": 2.0,
+      "object_photo": "commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Passion fruit."
+    },
+    {
+      "ipa": "ˈlitʃi",
+      "main": "Lychee",
+      "min": 5.0,
+      "object_photo": "commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈlitʃi",
+      "main": "Lychee",
+      "min": 2.0,
+      "object_photo": "commons:75aa0a091cde3a03073cef59af06dd60e477d8f2",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Lychee."
+    },
+    {
+      "ipa": "ˌtɪrəmiˈsu",
+      "main": "Tiramisu",
+      "min": 5.0,
+      "object_photo": "commons:fecc2399eb24b2415e8e51e7cfb6835a7210cf7f",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˌtɪrəmiˈsu",
+      "main": "Tiramisu",
+      "min": 2.0,
+      "object_photo": "commons:fecc2399eb24b2415e8e51e7cfb6835a7210cf7f",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Tiramisu."
+    },
+    {
+      "ipa": "ˈræzˌbɛri",
+      "main": "Raspberry",
+      "min": 5.0,
+      "object_photo": "commons:6840cd680135756c4c367a5f9692784b01a1342c",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈræzˌbɛri",
+      "main": "Raspberry",
+      "min": 2.0,
+      "object_photo": "commons:6840cd680135756c4c367a5f9692784b01a1342c",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Raspberry."
+    }
+  ],
+  "semantic_sha256": "7018265e07634be12790e7f658ebea70c7eb61ed91a37b40e1919eada5faf16e",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Desserts + Tropical fruit + Berries",
+  "topic_key": "topic:berries+desserts+tropical fruit",
+  "topic_reuse": true,
+  "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "words": [
+    "blackberry",
+    "cheesecake",
+    "lychee",
+    "passion fruit",
+    "raspberry",
+    "tiramisu"
+  ]
+}
