@@ -167,6 +167,26 @@
   "theme": "Pocket pets",
   "topic_key": "topic:pocket pets",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:12131383": [
+      "97ef24b1f9fca41c"
+    ],
+    "photo:26423743": [
+      "f3491b0e0f074717"
+    ],
+    "photo:28749492": [
+      "0f334d8f96961b0f"
+    ],
+    "photo:37774947": [
+      "331b27f3b3b0a207"
+    ],
+    "photo:37799573": [
+      "0e064a69645cd0e1"
+    ],
+    "photo:5105475": [
+      "68203c3cb3b0040a"
+    ]
+  },
   "words": [
     "chinchilla",
     "ferret",
