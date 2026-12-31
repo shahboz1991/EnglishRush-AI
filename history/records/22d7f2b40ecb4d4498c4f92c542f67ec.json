@@ -222,6 +222,26 @@
   "theme": "Clothing",
   "topic_key": "topic:clothing",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:28827b560e87fd49d2ec96e3af9e7ed721918766": [
+      "f0c98984c60808a0"
+    ],
+    "photo:commons:3c901cf49b12811615ccae6435f6a3fa3009349c": [
+      "8f63638ce43a4ec2"
+    ],
+    "photo:commons:5a140eafd6448ea00485f5ec25c12c866c289447": [
+      "f7edcd9b963a7afb"
+    ],
+    "photo:commons:87484306d3285ac9ffe9d23fbc4ab26959ad912e": [
+      "1616272307070507"
+    ],
+    "photo:commons:87749070d4ab4a5814c5403611eca10af781984a": [
+      "121326163119191b"
+    ],
+    "photo:commons:daaf8afeb55a86a675ae03f906145639458e8a9e": [
+      "e8f2fc6ccececcb1"
+    ]
+  },
   "words": [
     "blazer",
     "dress",
