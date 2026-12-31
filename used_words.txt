@@ -1,8 +1,9 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 268 entries. Historical records without word metadata: 29
+# 274 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
+armchair
 avocado
 backpack
 bagel
@@ -13,6 +14,7 @@ blazer
 blowing
 blowing bubbles
 blueberry
+bookshelf
 broccoli
 brownie
 brushing
@@ -128,6 +130,7 @@ moving
 moving a chess piece
 muffin
 nail file
+nightstand
 oatmeal
 omelet
 packing
@@ -173,6 +176,7 @@ reading a book
 remote control
 riding
 riding a horse
+rocking chair
 rolling pin
 ruler
 running
@@ -198,6 +202,7 @@ skating on ice
 skirt
 smartwatch
 soap
+sofa
 spatula
 spoon
 squeezing
@@ -250,6 +255,7 @@ vacuuming at home
 vacuuming the floor
 waffle
 wallet
+wardrobe
 washing
 washing a car
 washing machine
