@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 274 entries. Historical records without word metadata: 29
+# 280 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
@@ -24,6 +24,7 @@ carrot
 carrying
 carrying a potted plant
 cheesecake
+chinchilla
 chopping
 chopping wood
 cleaning
@@ -69,6 +70,7 @@ exercise bike
 exercising
 exercising with weights
 exhaust pipe
+ferret
 fishing
 fishing in the ocean
 flowerpots
@@ -76,15 +78,18 @@ folding
 folding a paper plane
 folding the clothes
 gardening gloves
+gerbil
 goat
 gooseberry
 grater
 growing
 growing a flower
 guava
+guinea pig
 hammer
 hammering
 hammering a nail
+hamster
 hazelnut
 headlight
 headphones
@@ -164,6 +169,7 @@ pouring coffee
 pouring the tea
 pouring water on flowers
 pruning shears
+rabbit
 raincoat
 rake
 raking
