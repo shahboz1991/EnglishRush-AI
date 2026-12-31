@@ -1,5 +1,5 @@
 {
-  "approval_pending": true,
+  "approval_pending": false,
   "category": "naming1",
   "content_sha256": "53c74385934d078ecbe98df130bda739a0125b0b56216f6881e841d1fc6491d5",
   "created_at": "2026-12-31T07:31:38.256671+00:00",
@@ -83,7 +83,7 @@
     {
       "ipa": "ˈpænkeɪk",
       "main": "Pancake",
-      "min": 5.0,
+      "min": 5,
       "object_photo": "commons:2589c46410759d6a8c5a611a21e0f2016f05573b",
       "question": "What is this called?",
       "round": 1,
@@ -95,7 +95,7 @@
       "answer": true,
       "ipa": "ˈpænkeɪk",
       "main": "Pancake",
-      "min": 2.0,
+      "min": 2,
       "object_photo": "commons:2589c46410759d6a8c5a611a21e0f2016f05573b",
       "question": "What is this called?",
       "round": 1,
@@ -106,7 +106,7 @@
     {
       "ipa": "ˈɑmlət",
       "main": "Omelet",
-      "min": 5.0,
+      "min": 5,
       "object_photo": "commons:ea3f04482bb5e93c5656e5e08544a3e86d081072",
       "question": "What is this called?",
       "round": 2,
@@ -118,7 +118,7 @@
       "answer": true,
       "ipa": "ˈɑmlət",
       "main": "Omelet",
-      "min": 2.0,
+      "min": 2,
       "object_photo": "commons:ea3f04482bb5e93c5656e5e08544a3e86d081072",
       "question": "What is this called?",
       "round": 2,
@@ -129,7 +129,7 @@
     {
       "ipa": "ˈoʊtˌmil",
       "main": "Oatmeal",
-      "min": 5.0,
+      "min": 5,
       "object_photo": "commons:75ec6a6f23293a00b969b3a49751c38a8c8a2943",
       "question": "What is this called?",
       "round": 3,
@@ -141,7 +141,7 @@
       "answer": true,
       "ipa": "ˈoʊtˌmil",
       "main": "Oatmeal",
-      "min": 2.0,
+      "min": 2,
       "object_photo": "commons:75ec6a6f23293a00b969b3a49751c38a8c8a2943",
       "question": "What is this called?",
       "round": 3,
@@ -152,7 +152,7 @@
     {
       "ipa": "ˈwɑfəl",
       "main": "Waffle",
-      "min": 5.0,
+      "min": 5,
       "object_photo": "commons:e7255cbaa0077dd1abb23d653acd4c36f3300a79",
       "question": "What is this called?",
       "round": 4,
@@ -164,7 +164,7 @@
       "answer": true,
       "ipa": "ˈwɑfəl",
       "main": "Waffle",
-      "min": 2.0,
+      "min": 2,
       "object_photo": "commons:e7255cbaa0077dd1abb23d653acd4c36f3300a79",
       "question": "What is this called?",
       "round": 4,
@@ -175,7 +175,7 @@
     {
       "ipa": "toʊst",
       "main": "Toast",
-      "min": 5.0,
+      "min": 5,
       "object_photo": "commons:c87403e805312649ddea8cd6c27e7c65f32dfd26",
       "question": "What is this called?",
       "round": 5,
@@ -187,7 +187,7 @@
       "answer": true,
       "ipa": "toʊst",
       "main": "Toast",
-      "min": 2.0,
+      "min": 2,
       "object_photo": "commons:c87403e805312649ddea8cd6c27e7c65f32dfd26",
       "question": "What is this called?",
       "round": 5,
@@ -198,7 +198,7 @@
     {
       "ipa": "ˈjoʊɡərt",
       "main": "Yogurt",
-      "min": 5.0,
+      "min": 5,
       "object_photo": "commons:9c588985d6a17139bac304fae400a9a1467fd947",
       "question": "What is this called?",
       "round": 6,
@@ -210,7 +210,7 @@
       "answer": true,
       "ipa": "ˈjoʊɡərt",
       "main": "Yogurt",
-      "min": 2.0,
+      "min": 2,
       "object_photo": "commons:9c588985d6a17139bac304fae400a9a1467fd947",
       "question": "What is this called?",
       "round": 6,
@@ -221,7 +221,7 @@
   ],
   "semantic_sha256": "56b5b5b4e2c7b7e01098b2810efbd64e2b542f774de81f9a0dc72d926506da60",
   "sentences": [],
-  "status": "approval_pending",
+  "status": "preview_rejected",
   "theme": "Breakfast",
   "topic_key": "topic:breakfast",
   "topic_reuse": false,
@@ -233,5 +233,6 @@
     "toast",
     "waffle",
     "yogurt"
-  ]
+  ],
+  "reason": "Visual QA: illustration and inaccurate subject photos; never publish this preview."
 }
