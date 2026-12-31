@@ -1,0 +1,886 @@
+{
+  "category": "vocabulary",
+  "content_sha256": "5a5fd1c9d8097bccf6a7d77d832b1f411208c4ad124d0c0e04a68df6486696b8",
+  "created_at": "2026-12-31T21:22:05.640506+00:00",
+  "day": "2027-01-01",
+  "id": "0d096ba96f444b04a23409c3c17fff6b",
+  "image_sequence": [
+    "photo:5967949",
+    "photo:11854212",
+    "photo:36076674",
+    "photo:16102315",
+    "photo:17927803",
+    "photo:14230884",
+    "photo:35548607",
+    "photo:13681237",
+    "photo:11771672",
+    "photo:27063917",
+    "photo:27197906",
+    "photo:34504986"
+  ],
+  "images": [
+    "photo:11771672",
+    "photo:11854212",
+    "photo:13681237",
+    "photo:14230884",
+    "photo:16102315",
+    "photo:17927803",
+    "photo:27063917",
+    "photo:27197906",
+    "photo:34504986",
+    "photo:35548607",
+    "photo:36076674",
+    "photo:5967949"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 1,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Kangaroo.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 2,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Koala.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 3,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Wombat.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 4,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Dingo.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 5,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Echidna.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 6,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Emu.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 7,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Giant panda.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 8,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Tiger.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 9,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Orangutan.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 10,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Yak.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 11,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Red panda.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 12,
+      "theme": "Australian animals + Asian wildlife",
+      "voice": "Snow leopard.",
+      "wordlist": [
+        [
+          "Kangaroo",
+          "ˌkæŋɡəˈru",
+          5967949
+        ],
+        [
+          "Koala",
+          "koʊˈɑlə",
+          11854212
+        ],
+        [
+          "Wombat",
+          "ˈwɑmbæt",
+          36076674
+        ],
+        [
+          "Dingo",
+          "ˈdɪŋɡoʊ",
+          16102315
+        ],
+        [
+          "Echidna",
+          "ɪˈkɪdnə",
+          17927803
+        ],
+        [
+          "Emu",
+          "ˈimju",
+          14230884
+        ],
+        [
+          "Giant panda",
+          "ˈdʒaɪənt ˈpændə",
+          35548607
+        ],
+        [
+          "Tiger",
+          "ˈtaɪɡər",
+          13681237
+        ],
+        [
+          "Orangutan",
+          "ɔˈræŋətæn",
+          11771672
+        ],
+        [
+          "Yak",
+          "jæk",
+          27063917
+        ],
+        [
+          "Red panda",
+          "rɛd ˈpændə",
+          27197906
+        ],
+        [
+          "Snow leopard",
+          "snoʊ ˈlɛpərd",
+          34504986
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "9cf2d22499dd7dd3bc7406a38f0e2a3e2fe133f9b2494ef51527651d2660052e",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Australian animals + Asian wildlife",
+  "topic_key": "topic:asian wildlife+australian animals",
+  "topic_reuse": false,
+  "words": [
+    "dingo",
+    "echidna",
+    "emu",
+    "giant panda",
+    "kangaroo",
+    "koala",
+    "orangutan",
+    "red panda",
+    "snow leopard",
+    "tiger",
+    "wombat",
+    "yak"
+  ]
+}
