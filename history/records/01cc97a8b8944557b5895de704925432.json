@@ -222,6 +222,38 @@
   "theme": "Morning routine + In the garden",
   "topic_key": "topic:in the garden+morning routine",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:6804280": [
+      "9c1c4bd26179e34e",
+      "0d0918070939f366",
+      "e61c4c130179d963"
+    ],
+    "stock:7421675": [
+      "696bbda87ab6a6e7",
+      "696bbd981a96b7e7",
+      "6d2b9d9836b6a5e3"
+    ],
+    "stock:8125970": [
+      "31810c8703010008",
+      "31834c8603010020",
+      "9193949613310020"
+    ],
+    "stock:8160064": [
+      "dc8d8fa5937373c2",
+      "cc8d9789991b8b8e",
+      "cc8dafa5931393b6"
+    ],
+    "stock:9465791": [
+      "0301030101010303",
+      "0305212321252725",
+      "0303030303030303"
+    ],
+    "stock:9787018": [
+      "9e989c0c1fd9e0d9",
+      "1e98f01c1ed9e088",
+      "7d3860191fbff180"
+    ]
+  },
   "words": [
     "brushing with a toothbrush",
     "carrying a potted plant",
