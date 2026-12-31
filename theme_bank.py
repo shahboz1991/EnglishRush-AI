@@ -64,11 +64,87 @@ BANK += [
 ("transport","Vehicle parts","Steering wheel|ˈstɪrɪŋ wil;Windshield|ˈwɪndˌʃild;Headlight|ˈhɛdˌlaɪt;Bumper|ˈbʌmpər;Exhaust pipe|ɪɡˈzɔst paɪp;Hubcap|ˈhʌbˌkæp"),
 ]
 
+BANK += [
+("small pets","Pocket pets","Hamster|ˈhæmstər;Guinea pig|ˈɡɪni pɪɡ;Gerbil|ˈdʒɜrbəl;Chinchilla|tʃɪnˈtʃɪlə;Ferret|ˈfɛrət;Rabbit|ˈræbɪt"),
+("small pets","Colorful fish","Goldfish|ˈɡoʊldfɪʃ;Koi|kɔɪ;Angelfish|ˈeɪndʒəlfɪʃ;Clownfish|ˈklaʊnfɪʃ;Neon tetra|ˈniɑn ˈtɛtrə;Betta|ˈbɛtə"),
+("wild","Australian animals","Kangaroo|ˌkæŋɡəˈru;Koala|koʊˈɑlə;Wombat|ˈwɑmbæt;Dingo|ˈdɪŋɡoʊ;Echidna|ɪˈkɪdnə;Emu|ˈimju"),
+("wild","Asian wildlife","Giant panda|ˈdʒaɪənt ˈpændə;Tiger|ˈtaɪɡər;Orangutan|ɔˈræŋətæn;Yak|jæk;Red panda|rɛd ˈpændə;Snow leopard|snoʊ ˈlɛpərd"),
+("wild","Polar wildlife","Polar bear|ˈpoʊlər bɛr;Walrus|ˈwɔlrəs;Arctic fox|ˈɑrktɪk fɑks;Reindeer|ˈreɪndɪr;Musk ox|mʌsk ɑks;Snowy owl|ˈsnoʊi aʊl"),
+("wild","North American animals","Raccoon|ræˈkun;Moose|mus;Beaver|ˈbivər;Bobcat|ˈbɑbkæt;Porcupine|ˈpɔrkjəpaɪn;Bison|ˈbaɪsən"),
+("sky","Weather","Rainbow|ˈreɪnboʊ;Lightning|ˈlaɪtnɪŋ;Tornado|tɔrˈneɪdoʊ;Hailstones|ˈheɪlstoʊnz;Fog|fɑɡ;Frost|frɔst"),
+("sky","Night sky","Full moon|fʊl mun;Milky Way|ˈmɪlki weɪ;Comet|ˈkɑmət;Northern lights|ˈnɔrðərn laɪts;Lunar eclipse|ˈlunər ɪˈklɪps;Star trails|stɑr treɪlz"),
+("coast","At the harbor","Lighthouse|ˈlaɪthaʊs;Anchor|ˈæŋkər;Buoy|ˈbui;Pier|pɪr;Fishing net|ˈfɪʃɪŋ nɛt;Life ring|laɪf rɪŋ"),
+("coast","Beach day","Sandcastle|ˈsændkæsəl;Beach umbrella|bitʃ ʌmˈbrɛlə;Beach ball|bitʃ bɔl;Seashell|ˈsiʃɛl;Deck chair|dɛk tʃɛr;Beach towel|bitʃ ˈtaʊəl"),
+]
+
 # Individually checked stock catalogue pages; do not replace with fuzzy searches.
 CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225,
     # Furniture: verified subject-specific Pexels stock photo pages.
     "Sofa":19416998,"Armchair":27777820,"Bookshelf":9686088,
     "Wardrobe":38697208,"Nightstand":4440214,"Rocking chair":26618076}
+
+CURATED_PHOTOS.update({
+    "Hamster": 28749492,
+    "Guinea pig": 5105475,
+    "Gerbil": 37774947,
+    "Chinchilla": 37799573,
+    "Ferret": 12131383,
+    "Rabbit": 26423743,
+    "Goldfish": 15418519,
+    "Koi": 12243570,
+    "Angelfish": 1739809,
+    "Clownfish": 27033498,
+    "Neon tetra": 36851956,
+    "Betta": 29704985,
+    "Kangaroo": 5967949,
+    "Koala": 11854212,
+    "Wombat": 36076674,
+    "Dingo": 16102315,
+    "Echidna": 17927803,
+    "Emu": 14230884,
+    "Giant panda": 35548607,
+    "Tiger": 13681237,
+    "Orangutan": 11771672,
+    "Yak": 27063917,
+    "Red panda": 27197906,
+    "Snow leopard": 34504986,
+    "Polar bear": 5745447,
+    "Walrus": 27047487,
+    "Arctic fox": 29526909,
+    "Reindeer": 7177195,
+    "Musk ox": 34958243,
+    "Snowy owl": 18529618,
+    "Raccoon": 15989759,
+    "Moose": 31705363,
+    "Beaver": 6920878,
+    "Bobcat": 27394974,
+    "Porcupine": 23511061,
+    "Bison": 27824482,
+    "Rainbow": 830829,
+    "Lightning": 2226190,
+    "Tornado": 9345986,
+    "Hailstones": 34429004,
+    "Fog": 14925676,
+    "Frost": 14731535,
+    "Full moon": 821718,
+    "Milky Way": 2312040,
+    "Comet": 5086477,
+    "Northern lights": 1938353,
+    "Lunar eclipse": 566169,
+    "Star trails": 35462229,
+    "Lighthouse": 2268744,
+    "Anchor": 14827359,
+    "Buoy": 10409442,
+    "Pier": 2526036,
+    "Fishing net": 8352381,
+    "Life ring": 33856334,
+    "Sandcastle": 5217072,
+    "Beach umbrella": 12621552,
+    "Beach ball": 17312338,
+    "Seashell": 19693219,
+    "Deck chair": 15713768,
+    "Beach towel": 13288698
+})
 
 def catalog(existing):
     rows=[]
@@ -179,6 +255,3 @@ def attribution(scenes):
     return ("Photos: "+("\n".join(lines))+"\n" if lines else ""), details
 
 STOCK_THEME = {'5592520': 'Household chores', '8550690': 'Household chores', '9472817': 'Household chores', '7640956': 'Household chores', '7308230': 'Household chores', '7351719': 'Household chores', '8803781': 'Cooking', '5644950': 'Cooking', '8507800': 'Cooking', '7673957': 'Cooking', '9332705': 'Cooking', '10431976': 'Cooking', '8500515': 'At school', '7301070': 'At school', '4965979': 'At school', '6957408': 'At school', '5815531': 'At school', '7710590': 'At school', '8160064': 'Morning routine', '6666667': 'Morning routine', '6804280': 'Morning routine', '12322696': 'Morning routine', '8995265': 'Morning routine', '9787018': 'Morning routine', '5319101': 'At the gym', '8533913': 'At the gym', '5789986': 'At the gym', '4367439': 'At the gym', '8979089': 'At the gym', '9502511': 'At the gym', '7782517': 'In the garden', '7421675': 'In the garden', '8125970': 'In the garden', '7456892': 'In the garden', '5469862': 'In the garden', '9465791': 'In the garden'}
-
-
-

@@ -10,9 +10,19 @@ class ReserveTests(unittest.TestCase):
         self.assertEqual(sum(c.startswith("action") for _,c in slots),14)
         self.assertIn((batch+dt.timedelta(days=7),"vocabulary"),slots)
     def test_new_source_ids(self):
-        self.assertEqual(len(d.EXTRA_STOCK),36)
-        self.assertEqual(len(set(sum(d.STOCK_IDS.values(),[]))),72)
+        self.assertEqual(len(d.EXTRA_STOCK),60)
+        self.assertEqual(len(set(sum(d.STOCK_IDS.values(),[]))),96)
         self.assertTrue(all(x in d.STOCK_FILES for x in d.EXTRA_STOCK))
+    def test_catalog_expansion(self):
+        import theme_bank as t
+        rows=t.catalog(d.OBJECT_TOPICS)[:len(t.BANK)+len(d.OBJECT_TOPICS)]
+        names={title for _,title,_ in t.BANK[48:58]}
+        fresh=[(w.lower(),pid) for title,items in rows if title in names for w,_,pid in items]
+        self.assertEqual(len(set(w for w,_ in fresh)),60)
+        self.assertEqual(len(set(pid for _,pid in fresh)),60)
+        self.assertTrue(all(isinstance(pid,int) for _,pid in fresh))
+        self.assertFalse({w for w,_ in fresh} & {w.lower() for title,items in rows if title not in names for w,_,_ in items})
+        self.assertEqual(len({x["verb"] for g in d.EXTRA_ACTIONS[6:10] for x in g["items"]}),24)
     def test_visual_distance(self):
         self.assertTrue(near(["0000000000000000"],["0000000000000003"]))
         self.assertFalse(near(["0000000000000000"],["ffffffffffffffff"]))

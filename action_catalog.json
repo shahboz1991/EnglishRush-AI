@@ -424,5 +424,289 @@
         "description": "Close-up of hands sharpening a blue colored pencil with a sharpener."
       }
     ]
+  },
+  {
+    "theme": "Water activities",
+    "items": [
+      {
+        "id": 8050296,
+        "source": "https://www.pexels.com/video/person-swimming-in-a-pool-8050296/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "50",
+        "verb": "swimming",
+        "object": "in a pool",
+        "ipa": "ˈswɪmɪŋ",
+        "description": "swimming in a pool"
+      },
+      {
+        "id": 8686052,
+        "source": "https://www.pexels.com/video/a-man-diving-on-the-swimming-pool-8686052/",
+        "width": 2160,
+        "height": 3840,
+        "fps": "30",
+        "verb": "diving",
+        "object": "into a pool",
+        "ipa": "ˈdaɪvɪŋ",
+        "description": "diving into a pool"
+      },
+      {
+        "id": 5910819,
+        "source": "https://www.pexels.com/video/a-man-rowing-a-boat-5910819/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "24",
+        "verb": "rowing",
+        "object": "a boat",
+        "ipa": "ˈroʊɪŋ",
+        "description": "rowing a boat"
+      },
+      {
+        "id": 3997687,
+        "source": "https://www.pexels.com/video/a-single-man-paddling-a-canoe-in-the-sea-3997687/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "verb": "paddling",
+        "object": "a canoe",
+        "ipa": "ˈpædəlɪŋ",
+        "description": "paddling a canoe"
+      },
+      {
+        "id": 7318633,
+        "source": "https://www.pexels.com/video/man-snorkeling-7318633/",
+        "width": 1920,
+        "height": 1080,
+        "fps": "29.97",
+        "verb": "snorkeling",
+        "object": "underwater",
+        "ipa": "ˈsnɔrkəlɪŋ",
+        "description": "snorkeling underwater"
+      },
+      {
+        "id": 1520310,
+        "source": "https://www.pexels.com/video/boat-sailing-across-the-sea-1520310/",
+        "width": 1920,
+        "height": 1080,
+        "fps": "29.97",
+        "verb": "sailing",
+        "object": "at sea",
+        "ipa": "ˈseɪlɪŋ",
+        "description": "sailing at sea"
+      }
+    ]
+  },
+  {
+    "theme": "Adventure sports",
+    "items": [
+      {
+        "id": 36517442,
+        "source": "https://www.pexels.com/video/first-person-skiing-in-snowy-mountain-landscape-36517442/",
+        "width": 2160,
+        "height": 3840,
+        "fps": "59.94",
+        "verb": "skiing",
+        "object": "down a slope",
+        "ipa": "ˈskiɪŋ",
+        "description": "skiing down a slope"
+      },
+      {
+        "id": 20659480,
+        "source": "https://www.pexels.com/video/winter-snowboarding-in-the-mountains-1-20659480/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "24",
+        "verb": "snowboarding",
+        "object": "in the mountains",
+        "ipa": "ˈsnoʊbɔrdɪŋ",
+        "description": "snowboarding in the mountains"
+      },
+      {
+        "id": 30242862,
+        "source": "https://www.pexels.com/video/snowy-hill-sledding-in-winter-cityscape-30242862/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "23.98",
+        "verb": "sledding",
+        "object": "down a hill",
+        "ipa": "ˈslɛdɪŋ",
+        "description": "sledding down a hill"
+      },
+      {
+        "id": 27117747,
+        "source": "https://www.pexels.com/video/a-person-hiking-in-the-mountains-with-a-backpack-27117747/",
+        "width": 2160,
+        "height": 3840,
+        "fps": "59.94",
+        "verb": "hiking",
+        "object": "with a backpack",
+        "ipa": "ˈhaɪkɪŋ",
+        "description": "hiking with a backpack"
+      },
+      {
+        "id": 10321195,
+        "source": "https://www.pexels.com/video/person-skateboarding-on-ramp-10321195/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "50",
+        "verb": "skateboarding",
+        "object": "on a ramp",
+        "ipa": "ˈskeɪtbɔrdɪŋ",
+        "description": "skateboarding on a ramp"
+      },
+      {
+        "id": 5018036,
+        "source": "https://www.pexels.com/video/men-balancing-on-a-tightrope-5018036/",
+        "width": 2560,
+        "height": 1440,
+        "fps": "29.97",
+        "verb": "balancing",
+        "object": "on a tightrope",
+        "ipa": "ˈbælənsɪŋ",
+        "description": "balancing on a tightrope"
+      }
+    ]
+  },
+  {
+    "theme": "Creative skills",
+    "items": [
+      {
+        "id": 7570283,
+        "source": "https://www.pexels.com/video/man-dancing-in-studio-7570283/",
+        "width": 2160,
+        "height": 4096,
+        "fps": "25",
+        "verb": "dancing",
+        "object": "in a studio",
+        "ipa": "ˈdænsɪŋ",
+        "description": "dancing in a studio"
+      },
+      {
+        "id": 8043130,
+        "source": "https://www.pexels.com/video/a-man-singing-into-a-microphone-8043130/",
+        "width": 4096,
+        "height": 2160,
+        "fps": "25",
+        "verb": "singing",
+        "object": "into a microphone",
+        "ipa": "ˈsɪŋɪŋ",
+        "description": "singing into a microphone"
+      },
+      {
+        "id": 7856999,
+        "source": "https://www.pexels.com/video/woman-drawing-in-sketchbook-7856999/",
+        "width": 2160,
+        "height": 3840,
+        "fps": "23.98",
+        "verb": "drawing",
+        "object": "in a sketchbook",
+        "ipa": "ˈdrɔɪŋ",
+        "description": "drawing in a sketchbook"
+      },
+      {
+        "id": 6722170,
+        "source": "https://www.pexels.com/video/a-man-sculpting-a-clay-6722170/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "verb": "sculpting",
+        "object": "with clay",
+        "ipa": "ˈskʌlptɪŋ",
+        "description": "sculpting with clay"
+      },
+      {
+        "id": 3967186,
+        "source": "https://www.pexels.com/video/a-person-weaving-using-hand-loom-3967186/",
+        "width": 4096,
+        "height": 2160,
+        "fps": "24",
+        "verb": "weaving",
+        "object": "on a loom",
+        "ipa": "ˈwivɪŋ",
+        "description": "weaving on a loom"
+      },
+      {
+        "id": 8251954,
+        "source": "https://www.pexels.com/video/a-woman-spraying-paint-on-a-canvas-8251954/",
+        "width": 3840,
+        "height": 2160,
+        "fps": "24",
+        "verb": "spraying",
+        "object": "paint on a canvas",
+        "ipa": "ˈspreɪɪŋ",
+        "description": "spraying paint on a canvas"
+      }
+    ]
+  },
+  {
+    "theme": "Workshop tasks",
+    "items": [
+      {
+        "id": 6789576,
+        "source": "https://www.pexels.com/video/a-person-drilling-wood-6789576/",
+        "width": 2160,
+        "height": 3840,
+        "fps": "25",
+        "verb": "drilling",
+        "object": "into wood",
+        "ipa": "ˈdrɪlɪŋ",
+        "description": "drilling into wood"
+      },
+      {
+        "id": 5058605,
+        "source": "https://www.pexels.com/video/person-sanding-a-wood-5058605/",
+        "width": 2160,
+        "height": 3840,
+        "fps": "25",
+        "verb": "sanding",
+        "object": "a piece of wood",
+        "ipa": "ˈsændɪŋ",
+        "description": "sanding a piece of wood"
+      },
+      {
+        "id": 5790196,
+        "source": "https://www.pexels.com/video/cyclist-repairing-bike-5790196/",
+        "width": 1920,
+        "height": 1080,
+        "fps": "29.97",
+        "verb": "repairing",
+        "object": "a bike",
+        "ipa": "rɪˈpɛrɪŋ",
+        "description": "repairing a bike"
+      },
+      {
+        "id": 40318168,
+        "source": "https://www.pexels.com/video/expert-shoe-polishing-with-machine-40318168/",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "verb": "polishing",
+        "object": "a shoe",
+        "ipa": "ˈpɑlɪʃɪŋ",
+        "description": "polishing a shoe"
+      },
+      {
+        "id": 6136370,
+        "source": "https://www.pexels.com/video/person-assembling-furniture-6136370/",
+        "width": 2560,
+        "height": 1440,
+        "fps": "29.97",
+        "verb": "assembling",
+        "object": "furniture",
+        "ipa": "əˈsɛmblɪŋ",
+        "description": "assembling furniture"
+      },
+      {
+        "id": 11903824,
+        "source": "https://www.pexels.com/video/carving-in-wood-11903824/",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "verb": "carving",
+        "object": "wood",
+        "ipa": "ˈkɑrvɪŋ",
+        "description": "carving wood"
+      }
+    ]
   }
 ]
