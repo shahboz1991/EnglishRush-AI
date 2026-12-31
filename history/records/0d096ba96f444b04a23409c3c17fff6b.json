@@ -1,5 +1,7 @@
 {
   "category": "vocabulary",
+  "claimed_at": "2026-12-31T22:38:09.393959+00:00",
+  "container_id": "17933344572224192",
   "content_sha256": "5a5fd1c9d8097bccf6a7d77d832b1f411208c4ad124d0c0e04a68df6486696b8",
   "created_at": "2026-12-31T21:22:05.640506+00:00",
   "day": "2027-01-01",
@@ -866,10 +868,11 @@
   ],
   "semantic_sha256": "9cf2d22499dd7dd3bc7406a38f0e2a3e2fe133f9b2494ef51527651d2660052e",
   "sentences": [],
-  "status": "generated",
+  "status": "publishing",
   "theme": "Australian animals + Asian wildlife",
   "topic_key": "topic:asian wildlife+australian animals",
   "topic_reuse": false,
+  "upload_sha256": "3334504854c9eae6c22ab7c8fb78fb119b30bb2ca97bf20ea061fece027be8c6",
   "video_sha256": "2dd14807f1fea8190af8899fd0dcf32657700dd6faaf1fa5d5c67d5df5facb29",
   "visual_fingerprints": {
     "photo:11771672": [
