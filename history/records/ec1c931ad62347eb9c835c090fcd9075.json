@@ -1,0 +1,886 @@
+{
+  "category": "vocabulary",
+  "content_sha256": "ea39c0f32c3f9a68c275fe610b619ea5f975dfa9242d1ffa42db5f7c01f4f693",
+  "created_at": "2026-12-31T03:44:19.423903+00:00",
+  "day": "2027-01-01",
+  "id": "ec1c931ad62347eb9c835c090fcd9075",
+  "image_sequence": [
+    "photo:8488057",
+    "photo:8478365",
+    "photo:6318023",
+    "photo:35869441",
+    "photo:10894942",
+    "photo:16564254",
+    "photo:6913493",
+    "photo:37397141",
+    "photo:5218004",
+    "photo:4894631",
+    "photo:9413772",
+    "photo:4270181"
+  ],
+  "images": [
+    "photo:10894942",
+    "photo:16564254",
+    "photo:35869441",
+    "photo:37397141",
+    "photo:4270181",
+    "photo:4894631",
+    "photo:5218004",
+    "photo:6318023",
+    "photo:6913493",
+    "photo:8478365",
+    "photo:8488057",
+    "photo:9413772"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 1,
+      "theme": "Hand tools + In the garden",
+      "voice": "Hammer.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 2,
+      "theme": "Hand tools + In the garden",
+      "voice": "Screwdriver.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 3,
+      "theme": "Hand tools + In the garden",
+      "voice": "Pliers.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 4,
+      "theme": "Hand tools + In the garden",
+      "voice": "Pipe wrench.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 5,
+      "theme": "Hand tools + In the garden",
+      "voice": "Tape measure.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 6,
+      "theme": "Hand tools + In the garden",
+      "voice": "Padlock.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 7,
+      "theme": "Hand tools + In the garden",
+      "voice": "Watering can.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 8,
+      "theme": "Hand tools + In the garden",
+      "voice": "Flowerpots.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 9,
+      "theme": "Hand tools + In the garden",
+      "voice": "Trowel.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 10,
+      "theme": "Hand tools + In the garden",
+      "voice": "Rake.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 11,
+      "theme": "Hand tools + In the garden",
+      "voice": "Gardening gloves.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 12,
+      "theme": "Hand tools + In the garden",
+      "voice": "Pruning shears.",
+      "wordlist": [
+        [
+          "Hammer",
+          "ˈhæmər",
+          8488057
+        ],
+        [
+          "Screwdriver",
+          "ˈskruːdraɪvər",
+          8478365
+        ],
+        [
+          "Pliers",
+          "ˈplaɪərz",
+          6318023
+        ],
+        [
+          "Pipe wrench",
+          "ˈpaɪp rɛntʃ",
+          35869441
+        ],
+        [
+          "Tape measure",
+          "ˈteɪp mɛʒər",
+          10894942
+        ],
+        [
+          "Padlock",
+          "ˈpædlɑk",
+          16564254
+        ],
+        [
+          "Watering can",
+          "ˈwɔtərɪŋ kæn",
+          6913493
+        ],
+        [
+          "Flowerpots",
+          "ˈflaʊərpɑts",
+          37397141
+        ],
+        [
+          "Trowel",
+          "ˈtraʊəl",
+          5218004
+        ],
+        [
+          "Rake",
+          "reɪk",
+          4894631
+        ],
+        [
+          "Gardening gloves",
+          "ˈɡɑrdənɪŋ ɡlʌvz",
+          9413772
+        ],
+        [
+          "Pruning shears",
+          "ˈpruːnɪŋ ʃɪrz",
+          4270181
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "d759c74feb0e4cdddc13b0727ea624dcbf703782dada1a40ba04441662a87dbb",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Hand tools + In the garden",
+  "topic_key": "topic:hand tools+in the garden",
+  "topic_reuse": false,
+  "words": [
+    "flowerpots",
+    "gardening gloves",
+    "hammer",
+    "padlock",
+    "pipe wrench",
+    "pliers",
+    "pruning shears",
+    "rake",
+    "screwdriver",
+    "tape measure",
+    "trowel",
+    "watering can"
+  ]
+}
