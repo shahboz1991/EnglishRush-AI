@@ -117,10 +117,12 @@ def resolve(word):
     for page in data.get("query",{}).get("pages",[]):
         title=page.get("title","")
         if not title.lower().endswith((".jpg",".jpeg")) or not tokens(word)<=tokens(title): continue
-        if tokens(title)&{"logo","diagram","illustration","drawing","map","icon","poster","stamp","label","collage","screenshot"}:continue
+        nonphoto={"logo","diagram","illustration","illustrations","drawing","drawings","map","icon","poster","stamp","label","collage","screenshot","engraving","engravings","etching","lithograph","painting","paintings","woodcut","caricature","cartoon","sketch","sculpture","statue","toy","figurine","blurred"}
+        if tokens(title)&nonphoto:continue
         info=(page.get("imageinfo") or [{}])[0]
         if info.get("mime")!="image/jpeg" or min(info.get("width",0),info.get("height",0))<500:continue
         def meta(k):return plain(info.get("extmetadata",{}).get(k,{}).get("value",""))
+        if tokens(meta("Categories"))&nonphoto or tokens(meta("ImageDescription"))&nonphoto:continue
         license=meta("LicenseShortName"); license_url=meta("LicenseUrl"); artist=meta("Artist")
         public=license.casefold() in {"public domain","cc0","cc0 1.0","pd"}
         ccby=license.casefold().startswith("cc by ") and "sa" not in license.casefold()
@@ -155,5 +157,6 @@ def attribution(scenes):
     return ("Photos: "+("\n".join(lines))+"\n" if lines else ""), details
 
 STOCK_THEME = {'5592520': 'Household chores', '8550690': 'Household chores', '9472817': 'Household chores', '7640956': 'Household chores', '7308230': 'Household chores', '7351719': 'Household chores', '8803781': 'Cooking', '5644950': 'Cooking', '8507800': 'Cooking', '7673957': 'Cooking', '9332705': 'Cooking', '10431976': 'Cooking', '8500515': 'At school', '7301070': 'At school', '4965979': 'At school', '6957408': 'At school', '5815531': 'At school', '7710590': 'At school', '8160064': 'Morning routine', '6666667': 'Morning routine', '6804280': 'Morning routine', '12322696': 'Morning routine', '8995265': 'Morning routine', '9787018': 'Morning routine', '5319101': 'At the gym', '8533913': 'At the gym', '5789986': 'At the gym', '4367439': 'At the gym', '8979089': 'At the gym', '9502511': 'At the gym', '7782517': 'In the garden', '7421675': 'In the garden', '8125970': 'In the garden', '7456892': 'In the garden', '5469862': 'In the garden', '9465791': 'In the garden'}
+
 
 

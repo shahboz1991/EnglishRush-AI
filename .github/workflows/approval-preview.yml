@@ -32,7 +32,7 @@ jobs:
           request=json.loads(Path(".github/englishrush-preview-request.json").read_text())
           category=request["category"]
           assert category in d.NAMING_SLOTS
-          d.generate(category,dt.date.fromisoformat(request["day"]),approval_preview=True)
+          d.generate(category,dt.date.fromisoformat(request["day"]),approval_preview=True,preview_theme=request.get("theme"))
           m=json.loads(Path("output/manifest.json").read_text())
           assert m["test_only"] and m["approval_pending"]
           d.validate_slot_format(m,category)

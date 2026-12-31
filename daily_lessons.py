@@ -1273,9 +1273,10 @@ def countdown_pcm():
         beat[i]=round(6800*envelope*math.sin(2*math.pi*1050*t))
     return beat.tobytes()*3
 
-def generate(kind,day,mute=False,test_only=False,approval_preview=False):
+def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_theme=None):
     dry_run=mute or test_only
     if approval_preview and dry_run: raise ValueError("Approval preview requires actual voice and history")
+    if preview_theme and not approval_preview: raise ValueError("Theme override is for owner preview only")
     import history_store as history
     import theme_bank
     record=None
@@ -1301,6 +1302,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False):
             except theme_bank.PhotoUnavailable:
                 continue
             if scenes is None: continue
+            if preview_theme and scenes[0].get("theme")!=preview_theme: continue
             key=history.topic_key({"script":scenes,"theme":scenes[0].get("theme")})
             if not reuse: checked.add(key)
             # No repeated themes during first pass. A second pass may reuse
