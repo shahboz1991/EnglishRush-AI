@@ -1235,6 +1235,8 @@ for pid, asset in EXTRA_STOCK.items():
     w,h=asset["width"],asset["height"]
     STOCK_FILES[pid]=f'{"uhd" if min(w,h)>1080 else "hd"}_{w}_{h}_{round(float(asset["fps"]))}fps'
 
+class StockUnavailable(RuntimeError): pass
+
 def stock_path(stock_id,tmp):
     import os, urllib.request
     cached=os.environ.get("ENGLISHRUSH_STOCK_DIR")
@@ -1263,7 +1265,7 @@ def stock_path(stock_id,tmp):
             return p
         except (OSError, ValueError, subprocess.CalledProcessError):
             p.unlink(missing_ok=True)
-    raise RuntimeError(f"Verified stock clip unavailable: {stock_id}")
+    raise StockUnavailable(f"Verified stock clip unavailable: {stock_id}")
 
 STOCK_W,STOCK_H=860,600
 def open_stock(path):
@@ -1373,7 +1375,11 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
-        stock={pid:stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
+        try:
+            stock={pid:stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
+        except StockUnavailable as exc:
+            if record: history.reject_asset(record,str(exc))
+            raise
         from visual_unique import clip_fingerprint, photo_fingerprint
         visual={}
         for pid,path in stock.items(): visual[f"stock:{pid}"]=clip_fingerprint(path)
@@ -1498,7 +1504,7 @@ if __name__=="__main__":
             try:
                 generate(a.category,day,a.mute_test,a.dry_run)
                 break
-            except history.Duplicate:
+            except (history.Duplicate, StockUnavailable):
                 if retry==4: raise
 
 
