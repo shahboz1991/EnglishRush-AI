@@ -21,6 +21,7 @@
     "stock:9731848"
   ],
   "photo_attribution": [],
+  "reason": "Verified stock clip unavailable: 6919509",
   "script": [
     {
       "action": "real",
@@ -218,7 +219,7 @@
     "i am playing the piano",
     "i am strumming a guitar"
   ],
-  "status": "reserved",
+  "status": "asset_unavailable",
   "theme": "Games and hobbies",
   "topic_key": "topic:games and hobbies",
   "topic_reuse": false,
