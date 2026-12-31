@@ -1,0 +1,178 @@
+{
+  "category": "naming3",
+  "content_sha256": "a3bdb0a6ba967c6e914b96df109ee0b33b3c019d6c69fdea72aff3b32b885658",
+  "created_at": "2026-12-31T03:44:18.253998+00:00",
+  "day": "2026-12-31",
+  "id": "2b1988be102e4e66bc90afe10a16b77e",
+  "image_sequence": [
+    "photo:5514757",
+    "photo:5514736",
+    "photo:13649341",
+    "photo:27111647",
+    "photo:37326681",
+    "photo:16329481"
+  ],
+  "images": [
+    "photo:13649341",
+    "photo:16329481",
+    "photo:27111647",
+    "photo:37326681",
+    "photo:5514736",
+    "photo:5514757"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 5.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "wɪsk",
+      "main": "Whisk",
+      "min": 2.0,
+      "object_photo": 5514757,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "Whisk."
+    },
+    {
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 5.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈspætʃələ",
+      "main": "Spatula",
+      "min": 2.0,
+      "object_photo": 5514736,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "Spatula."
+    },
+    {
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 5.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈroʊlɪŋ pɪn",
+      "main": "Rolling pin",
+      "min": 2.0,
+      "object_photo": 13649341,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "Rolling pin."
+    },
+    {
+      "ipa": "ˈsʌnɡlæsɪz",
+      "main": "Sunglasses",
+      "min": 5.0,
+      "object_photo": 27111647,
+      "question": "What are these called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "What are these called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈsʌnɡlæsɪz",
+      "main": "Sunglasses",
+      "min": 2.0,
+      "object_photo": 27111647,
+      "question": "What are these called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "Sunglasses."
+    },
+    {
+      "ipa": "ˈwɑlət",
+      "main": "Wallet",
+      "min": 5.0,
+      "object_photo": 37326681,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈwɑlət",
+      "main": "Wallet",
+      "min": 2.0,
+      "object_photo": 37326681,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "Wallet."
+    },
+    {
+      "ipa": "ˈkiːtʃeɪn",
+      "main": "Keychain",
+      "min": 5.0,
+      "object_photo": 16329481,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkiːtʃeɪn",
+      "main": "Keychain",
+      "min": 2.0,
+      "object_photo": 16329481,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Kitchen tools + Travel essentials",
+      "voice": "Keychain."
+    }
+  ],
+  "semantic_sha256": "608bbe87aa22eea0bdc27b7bddb9cae8c723ab3afec335812566abb29f8d79c3",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Kitchen tools + Travel essentials",
+  "topic_key": "topic:kitchen tools+travel essentials",
+  "topic_reuse": false,
+  "words": [
+    "keychain",
+    "rolling pin",
+    "spatula",
+    "sunglasses",
+    "wallet",
+    "whisk"
+  ]
+}
