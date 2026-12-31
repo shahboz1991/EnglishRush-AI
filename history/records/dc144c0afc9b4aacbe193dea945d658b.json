@@ -3,6 +3,7 @@
   "content_sha256": "c596b0ed5fc0367a730b9cd504f9014c4e4cce7d974a9b8da3d59be45b60b590",
   "created_at": "2026-12-31T11:34:51.767633+00:00",
   "day": "2026-12-31",
+  "generated_at": "2026-12-31T11:35:52.385058+00:00",
   "id": "dc144c0afc9b4aacbe193dea945d658b",
   "image_sequence": [
     "stock:7429828",
@@ -218,10 +219,11 @@
     "i am washing a car",
     "i am wrapping a gift"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "At home and on the go",
   "topic_key": "topic:at home and on the go",
   "topic_reuse": false,
+  "video_sha256": "8c4e3a98817603b0f9b18fa345e5b7814584816535164bad9377ccd2b51a57da",
   "visual_fingerprints": {
     "stock:4440704": [
       "346cc9ceecf9b131",
