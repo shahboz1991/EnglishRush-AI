@@ -224,6 +224,38 @@
   "topic_key": "topic:in the garden+morning routine",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "visual_fingerprints": {
+    "stock:12322696": [
+      "c7c0f8f86da5e78f",
+      "c7c0fce46ca5e78f",
+      "c5c0f2e26ca4e7af"
+    ],
+    "stock:5469862": [
+      "9b26cdab4783e4d8",
+      "b61ad6974fc76458",
+      "bc1cd69757c76458"
+    ],
+    "stock:6666667": [
+      "c0a0c0e06061c0e0",
+      "f8e0c4c1d84070d0",
+      "f0d0c0e4a0e00020"
+    ],
+    "stock:6804280": [
+      "9c1c4bd26179e34e",
+      "0d0918070939f366",
+      "e61c4c130179d963"
+    ],
+    "stock:7782517": [
+      "dbdbd66333b3d773",
+      "c9dfd22333b25773",
+      "d3dbd76723329657"
+    ],
+    "stock:8125970": [
+      "31810c8703010008",
+      "31834c8603010020",
+      "9193949613310020"
+    ]
+  },
   "words": [
     "cleaning my face",
     "drinking a glass of milk",
