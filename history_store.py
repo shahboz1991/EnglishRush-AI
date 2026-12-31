@@ -119,7 +119,7 @@ def overlap_reason(a,b):
     if not ai or not bi: return None
     aw,bw=set(canon(a.get("words",[]))),set(canon(b.get("words",[])))
     distance=_days_apart(a,b)
-    active={"reserved","generated","approval_pending","publishing","published","instagram_legacy","legacy_generated","preview_rejected","duplicate_rejected"}
+    active={"reserved","generated","approval_pending","publishing","published","instagram_legacy","legacy_generated","preview_rejected","duplicate_rejected","asset_unavailable"}
     recent=distance is not None and distance<=1 and a.get("status","reserved") in active and b.get("status","reserved") in active
     if recent and ai&bi: return "recent repeated image/clip"
     if recent and aw&bw: return "recent repeated word"
@@ -242,6 +242,13 @@ def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhaus
     reason=transaction(op)
     if reason: raise Duplicate(reason)
     return record
+
+def reject_asset(record,reason):
+    def op(p,rs):
+        r=rs.get(record["id"])
+        if not r or r.get("status")!="reserved": raise Unsafe("Cannot change publication state for failed source")
+        r.update(status="asset_unavailable",reason=reason[:300]);put(p,r)
+    transaction(op)
 
 def attach_visual(record, visual):
     def op(p,rs):
