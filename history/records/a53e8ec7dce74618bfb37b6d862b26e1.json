@@ -22,6 +22,7 @@
     "photo:7772534"
   ],
   "photo_attribution": [],
+  "reason": "pre-publication duplicate: historical partial word repeat",
   "script": [
     {
       "ipa": "wɪsk",
@@ -164,7 +165,7 @@
   ],
   "semantic_sha256": "c922a4b842ff9ef90a349ea38ae600ed459fd497812cd0181b32025aca1c5577",
   "sentences": [],
-  "status": "generated",
+  "status": "duplicate_rejected",
   "theme": "Kitchen tools + Technology",
   "topic_key": "topic:kitchen tools+technology",
   "topic_reuse": false,
