@@ -1,1 +1,270 @@
-# EnglishRush used vocabulary — one normalized word or phrase per line
+# EnglishRush — generated and published learning targets, including archived lessons
+# 268 entries. Historical records without word metadata: 29
+adding
+adding salt
+apple
+avocado
+backpack
+bagel
+bananas
+barbell
+blackberry
+blazer
+blowing
+blowing bubbles
+blueberry
+broccoli
+brownie
+brushing
+brushing with a toothbrush
+bumper
+carrot
+carrying
+carrying a potted plant
+cheesecake
+chopping
+chopping wood
+cleaning
+cleaning my face
+cleaning the floor
+cleaning the patio
+cleaning the window
+climbing
+climbing a ladder
+clothes dryer
+clothespin
+collecting
+collecting strawberries
+comb
+combing
+combing my hair
+computer mouse
+cow
+cracking
+cracking an egg
+cupcake
+currant
+cutting
+cutting a carrot
+cutting back a bush
+cutting the paper
+cutting with scissors
+cycling
+cycling outside
+doing
+doing push ups
+donkey
+dress
+drink
+drinking
+drinking a glass of milk
+dumbbell
+eating
+eating breakfast
+eating in the morning
+eraser
+exercise bike
+exercising
+exercising with weights
+exhaust pipe
+fishing
+fishing in the ocean
+flowerpots
+folding
+folding a paper plane
+folding the clothes
+gardening gloves
+goat
+gooseberry
+grater
+growing
+growing a flower
+guava
+hammer
+hammering
+hammering a nail
+hazelnut
+headlight
+headphones
+highlighting
+highlighting a word
+horse
+hubcap
+inflating
+inflating a balloon
+iron
+ironing
+ironing a shirt
+ironing board
+is
+jacket
+jump rope
+jumping
+jumping rope
+kettle
+kettlebell
+keyboard
+keychain
+kicking
+kicking the ball
+kneading
+kneading dough
+knitting
+knitting with yarn
+laundry basket
+looking
+looking at a book
+lychee
+making
+making a painting
+making the bed
+marking
+marking a word
+measuring
+measuring with a ruler
+milking
+milking a cow
+moving
+moving a chess piece
+muffin
+nail file
+oatmeal
+omelet
+packing
+packing a suitcase
+padlock
+painting
+painting a fence
+pancake
+paper clip
+passion fruit
+passport
+pears
+pedaling
+pedaling a bicycle
+peeling
+peeling a sweet potato
+pencil
+pencil sharpener
+petting
+petting a cat
+photographing
+photographing a landscape
+pig
+pineapple
+pipe wrench
+playing
+playing the piano
+pliers
+pouring
+pouring coffee
+pouring the tea
+pouring water on flowers
+pruning shears
+raincoat
+rake
+raking
+raking leaves
+raspberry
+razor
+read
+reading
+reading a book
+remote control
+riding
+riding a horse
+rolling pin
+ruler
+running
+running on the track
+sawing
+sawing wood
+scissors
+screwdriver
+sesame
+sewing
+sewing fabric
+shaping
+shaping a clay pot
+sharpening
+sharpening a pencil
+sheep
+shoveling
+shoveling snow
+sipping
+sipping some milk
+skating
+skating on ice
+skirt
+smartwatch
+soap
+spatula
+spoon
+squeezing
+squeezing a lemon
+steering wheel
+stirring
+stirring the soup
+straightening
+straightening the bedding
+strawberry
+stretching
+stretching my muscles
+strumming
+strumming a guitar
+styling
+styling my hair
+suitcases
+sunglasses
+surfing
+surfing a wave
+sweater
+sweeping
+sweeping outside
+sweeping the floor
+tape measure
+throwing
+throwing with my hand
+tiramisu
+toast
+toothbrush
+tossing
+tossing a ball
+training
+training with weights
+treadmill
+trimming
+trimming a bush
+trowel
+tweezers
+tying
+tying my shoelaces
+tying my shoes
+typing
+typing on a laptop
+unlocking
+unlocking a door
+usb flash drive
+vacuuming
+vacuuming at home
+vacuuming the floor
+waffle
+wallet
+washing
+washing a car
+washing machine
+washing my face
+washing my hands
+washing the dishes
+washing up
+watering
+watering can
+watering the plants
+whisk
+windshield
+wrapping
+wrapping a gift
+writing
+writing notes
+wrote
+yogurt
