@@ -1,5 +1,7 @@
 {
   "category": "action2",
+  "claimed_at": "2026-12-31T19:42:41.016403+00:00",
+  "container_id": "17933315085224192",
   "content_sha256": "bc196a5227c3d26e5d5c84d27533c61ec06b84330ee0078d497ba336975bd9d3",
   "created_at": "2026-12-31T18:24:36.440936+00:00",
   "day": "2027-01-01",
@@ -219,10 +221,11 @@
     "i am spraying paint on a canvas",
     "i am weaving on a loom"
   ],
-  "status": "generated",
+  "status": "publishing",
   "theme": "Creative skills",
   "topic_key": "topic:creative skills",
   "topic_reuse": false,
+  "upload_sha256": "e46e760ebf5152c859b57e0fb126b0f4ccf5190ede06677c9af3c19ed80b32e6",
   "video_sha256": "ff3a11a37dc655455ca5b6e913fc62bf54a09a52d16e433c2c2b0be610aca892",
   "visual_fingerprints": {
     "stock:3967186": [
