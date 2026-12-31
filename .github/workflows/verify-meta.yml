@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/verify-meta.yml']
+  schedule:
+    - cron: '45 5,8,11,14,17,20 * * *'  # read-only verification 75 minutes before each Reel
   workflow_dispatch:
 permissions:
   contents: read
