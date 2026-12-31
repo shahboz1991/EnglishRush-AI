@@ -34,6 +34,7 @@
     "photo:9413772"
   ],
   "photo_attribution": [],
+  "reason": "pre-publication duplicate: historical partial word repeat",
   "script": [
     {
       "grid_v4": true,
@@ -866,7 +867,7 @@
   ],
   "semantic_sha256": "d759c74feb0e4cdddc13b0727ea624dcbf703782dada1a40ba04441662a87dbb",
   "sentences": [],
-  "status": "generated",
+  "status": "duplicate_rejected",
   "theme": "Hand tools + In the garden",
   "topic_key": "topic:hand tools+in the garden",
   "topic_reuse": false,
