@@ -130,7 +130,7 @@ jobs:
               if not rid:
                   continue
               run = get(f"/actions/runs/{rid}")
-              if run.get("head_branch") == "main" and run.get("path","").split("@")[0] == ".github/workflows/daily-reels.yml" and run.get("status") == "completed":
+              if run.get("head_branch") == "main" and run.get("path","").split("@")[0] == ".github/workflows/daily-reels.yml" and run.get("status") in {"completed","in_progress"}:
                   candidates.append((a.get("created_at",""),rid))
           rid = max(candidates)[1] if candidates else ""
           print(f"Using {name} from generation run {rid}", flush=True)
