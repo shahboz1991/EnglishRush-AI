@@ -1,0 +1,178 @@
+{
+  "category": "naming2",
+  "content_sha256": "ffee4f43f81bc91c1cf99f0135ff9783c8288e68b160106ace7725b0dbae6178",
+  "created_at": "2026-12-31T13:25:26.185968+00:00",
+  "day": "2026-12-31",
+  "id": "7ac7311e0de243c89206caf3f4795e97",
+  "image_sequence": [
+    "photo:19416998",
+    "photo:27777820",
+    "photo:9686088",
+    "photo:38697208",
+    "photo:4440214",
+    "photo:26618076"
+  ],
+  "images": [
+    "photo:19416998",
+    "photo:26618076",
+    "photo:27777820",
+    "photo:38697208",
+    "photo:4440214",
+    "photo:9686088"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "ipa": "ˈsoʊfə",
+      "main": "Sofa",
+      "min": 5.0,
+      "object_photo": 19416998,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈsoʊfə",
+      "main": "Sofa",
+      "min": 2.0,
+      "object_photo": 19416998,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "Sofa."
+    },
+    {
+      "ipa": "ˈɑrmtʃɛr",
+      "main": "Armchair",
+      "min": 5.0,
+      "object_photo": 27777820,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɑrmtʃɛr",
+      "main": "Armchair",
+      "min": 2.0,
+      "object_photo": 27777820,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "Armchair."
+    },
+    {
+      "ipa": "ˈbʊkʃɛlf",
+      "main": "Bookshelf",
+      "min": 5.0,
+      "object_photo": 9686088,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbʊkʃɛlf",
+      "main": "Bookshelf",
+      "min": 2.0,
+      "object_photo": 9686088,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "Bookshelf."
+    },
+    {
+      "ipa": "ˈwɔrdroʊb",
+      "main": "Wardrobe",
+      "min": 5.0,
+      "object_photo": 38697208,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈwɔrdroʊb",
+      "main": "Wardrobe",
+      "min": 2.0,
+      "object_photo": 38697208,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "Wardrobe."
+    },
+    {
+      "ipa": "ˈnaɪtstænd",
+      "main": "Nightstand",
+      "min": 5.0,
+      "object_photo": 4440214,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈnaɪtstænd",
+      "main": "Nightstand",
+      "min": 2.0,
+      "object_photo": 4440214,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "Nightstand."
+    },
+    {
+      "ipa": "ˈrɑkɪŋ tʃɛr",
+      "main": "Rocking chair",
+      "min": 5.0,
+      "object_photo": 26618076,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈrɑkɪŋ tʃɛr",
+      "main": "Rocking chair",
+      "min": 2.0,
+      "object_photo": 26618076,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Furniture",
+      "voice": "Rocking chair."
+    }
+  ],
+  "semantic_sha256": "a5069a81cab90d12645be1f72a70908084a0f7388dfac899e47524daebbe3f3d",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Furniture",
+  "topic_key": "topic:furniture",
+  "topic_reuse": false,
+  "words": [
+    "armchair",
+    "bookshelf",
+    "nightstand",
+    "rocking chair",
+    "sofa",
+    "wardrobe"
+  ]
+}
