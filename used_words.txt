@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 304 entries. Historical records without word metadata: 29
+# 316 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
@@ -56,11 +56,15 @@ cutting the paper
 cutting with scissors
 cycling
 cycling outside
+dancing
+dancing in a studio
 diving
 diving into a pool
 doing
 doing push ups
 donkey
+drawing
+drawing in a sketchbook
 dress
 drink
 drinking
@@ -203,6 +207,8 @@ sawing
 sawing wood
 scissors
 screwdriver
+sculpting
+sculpting with clay
 sesame
 sewing
 sewing fabric
@@ -213,6 +219,8 @@ sharpening a pencil
 sheep
 shoveling
 shoveling snow
+singing
+singing into a microphone
 sipping
 sipping some milk
 skateboarding
@@ -233,6 +241,8 @@ soap
 sofa
 spatula
 spoon
+spraying
+spraying paint on a canvas
 squeezing
 squeezing a lemon
 steering wheel
@@ -296,6 +306,8 @@ washing up
 watering
 watering can
 watering the plants
+weaving
+weaving on a loom
 whisk
 windshield
 wrapping
