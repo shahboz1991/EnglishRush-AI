@@ -1,0 +1,233 @@
+{
+  "category": "naming1",
+  "content_sha256": "330f7bb217e4a98515264c4cb955c04f668a4734364dbe45a5062ebc80a8252b",
+  "created_at": "2026-12-31T11:36:13.442058+00:00",
+  "day": "2027-01-06",
+  "id": "dee003260cde476fb961f2fe915fd53c",
+  "image_sequence": [
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+    "photo:commons:5ed68386d4c3ad10962565b7f3d40283b702693e",
+    "photo:commons:4ff1382e83fe29d47ef05416d13c735da55f52c8",
+    "photo:commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+    "photo:commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+    "photo:commons:2a81fdb7a3f2f46b4120824f266860d9252e2da4"
+  ],
+  "images": [
+    "photo:commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+    "photo:commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+    "photo:commons:2a81fdb7a3f2f46b4120824f266860d9252e2da4",
+    "photo:commons:4ff1382e83fe29d47ef05416d13c735da55f52c8",
+    "photo:commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+    "photo:commons:5ed68386d4c3ad10962565b7f3d40283b702693e"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "Sze Ning from Malaysia",
+      "id": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueberry_cheesecake.jpg",
+      "title": "File:Blueberry cheesecake.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Blueberry_cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Lia from New York, NY",
+      "id": "commons:5ed68386d4c3ad10962565b7f3d40283b702693e",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brownie_points_Montreal,_Canada.jpg",
+      "title": "File:Brownie points Montreal, Canada.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Brownie_points_Montreal%2C_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Manju Thilagavathi",
+      "id": "commons:4ff1382e83fe29d47ef05416d13c735da55f52c8",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_Guava.jpg",
+      "title": "File:Fruit Guava.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fruit_Guava.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Challiyan at Malayalam Wikipedia",
+      "id": "commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Passion_fruit.jpg",
+      "title": "File:Passion fruit.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Passion_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "LEONARDO DASILVA",
+      "id": "commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gooseberry_Island_-_Horseneck_State_Park_-_Westport_MA.jpg",
+      "title": "File:Gooseberry Island - Horseneck State Park - Westport MA.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Gooseberry_Island_-_Horseneck_State_Park_-_Westport_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "artist": "Behruznurullayevv",
+      "id": "commons:2a81fdb7a3f2f46b4120824f266860d9252e2da4",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Currant_tree.jpg",
+      "title": "File:Currant tree.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Currant_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈtʃizkeɪk",
+      "main": "Cheesecake",
+      "min": 5.0,
+      "object_photo": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtʃizkeɪk",
+      "main": "Cheesecake",
+      "min": 2.0,
+      "object_photo": "commons:006f62a9bda1f2c0255887d4646b331bd7f18fe7",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Cheesecake."
+    },
+    {
+      "ipa": "ˈbraʊni",
+      "main": "Brownie",
+      "min": 5.0,
+      "object_photo": "commons:5ed68386d4c3ad10962565b7f3d40283b702693e",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbraʊni",
+      "main": "Brownie",
+      "min": 2.0,
+      "object_photo": "commons:5ed68386d4c3ad10962565b7f3d40283b702693e",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Brownie."
+    },
+    {
+      "ipa": "ˈɡwɑvə",
+      "main": "Guava",
+      "min": 5.0,
+      "object_photo": "commons:4ff1382e83fe29d47ef05416d13c735da55f52c8",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡwɑvə",
+      "main": "Guava",
+      "min": 2.0,
+      "object_photo": "commons:4ff1382e83fe29d47ef05416d13c735da55f52c8",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Guava."
+    },
+    {
+      "ipa": "ˈpæʃən frut",
+      "main": "Passion fruit",
+      "min": 5.0,
+      "object_photo": "commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpæʃən frut",
+      "main": "Passion fruit",
+      "min": 2.0,
+      "object_photo": "commons:12352ce6aded6fbc68eebc60b0b2865cf35f2ccb",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Passion fruit."
+    },
+    {
+      "ipa": "ˈɡusˌbɛri",
+      "main": "Gooseberry",
+      "min": 5.0,
+      "object_photo": "commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡusˌbɛri",
+      "main": "Gooseberry",
+      "min": 2.0,
+      "object_photo": "commons:5c3fe1b3ce8fab46a783e4c8db6e6c01da731446",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Gooseberry."
+    },
+    {
+      "ipa": "ˈkɜrənt",
+      "main": "Currant",
+      "min": 5.0,
+      "object_photo": "commons:2a81fdb7a3f2f46b4120824f266860d9252e2da4",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɜrənt",
+      "main": "Currant",
+      "min": 2.0,
+      "object_photo": "commons:2a81fdb7a3f2f46b4120824f266860d9252e2da4",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Desserts + Tropical fruit + Berries",
+      "voice": "Currant."
+    }
+  ],
+  "semantic_sha256": "ff68861157f90b217e443e1d66be66aec7ba3e6abfea38a2807f4a0dd02876b9",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Desserts + Tropical fruit + Berries",
+  "topic_key": "topic:berries+desserts+tropical fruit",
+  "topic_reuse": false,
+  "words": [
+    "brownie",
+    "cheesecake",
+    "currant",
+    "gooseberry",
+    "guava",
+    "passion fruit"
+  ]
+}
