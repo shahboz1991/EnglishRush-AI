@@ -35,7 +35,10 @@
     "photo:36076674",
     "photo:5967949"
   ],
+  "instagram_media_id": "18226941988343525",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2026-12-31T22:38:31.488364+00:00",
   "script": [
     {
       "grid_v4": true,
@@ -868,7 +871,7 @@
   ],
   "semantic_sha256": "9cf2d22499dd7dd3bc7406a38f0e2a3e2fe133f9b2494ef51527651d2660052e",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Australian animals + Asian wildlife",
   "topic_key": "topic:asian wildlife+australian animals",
   "topic_reuse": false,
