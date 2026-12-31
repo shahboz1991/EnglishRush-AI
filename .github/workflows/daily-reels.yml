@@ -38,7 +38,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow
       - name: Run duplicate protection tests
-        run: python -m unittest -v test_history.py
+        run: python -m unittest -v test_history.py test_reserve.py
       - name: Import permanent history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,10 +47,12 @@ jobs:
     needs: migrate
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         category: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["naming1","action1","naming2","naming3","action2","vocabulary"]') }}
+        offset: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[0]' || '[0,1,2,3,4,5,6]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,6 +63,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           INPUT_DAY: ${{ inputs.day }}
           BATCH_CATEGORY: ${{ matrix.category }}
+          RESERVE_OFFSET: ${{ matrix.offset }}
         run: |
           python - <<'PY'
           import os
@@ -78,6 +81,7 @@ jobs:
               batch_day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
           if category not in {"naming1", "action1", "naming2", "naming3", "action2", "vocabulary"}:
               raise ValueError("Unsupported category")
+          batch_day += dt.timedelta(days=int(os.environ['RESERVE_OFFSET']))
           # Morning batches prepare the next local day’s 01:00 and 03:00 slots; explicit manual dates target exact slots.
           exact_manual = os.environ["EVENT"] == "workflow_dispatch" and bool(os.environ["INPUT_DAY"])
           day = batch_day + dt.timedelta(days=1) if category in {"action2","vocabulary"} and not exact_manual else batch_day
@@ -86,23 +90,27 @@ jobs:
               if category=="naming1" and day==dt.date(2026,12,30): f.write("SKIP_LAUNCH_SLOT=1\n")
           print(category, "batch", batch_day, "planned slot", day)
           PY
+      - name: Check exact slot inventory before rendering
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python reserve_plan.py
       - name: Check video tools
-        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
         run: |
           if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || ! test -f /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf; then
             sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
           fi
       - run: python -m pip install Pillow edge-tts
-        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
       - name: Generate scheduled English Reel
-        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
         run: |
           python daily_lessons.py --category "$CATEGORY" --day "$RUN_DAY"
       - name: Record generation error
         if: ${{ failure() && env.RUN_DAY != '' }}
         run: python -c 'import os, history_store as h; h.log_error(os.environ["RUN_DAY"],os.environ["CATEGORY"],"generation failed")' 
       - name: Validate video and audio
-        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
         run: |
           python - <<'PY'
           import json, os, subprocess
@@ -124,14 +132,15 @@ jobs:
           print("Validated exact format, beige layout and media count")
           PY
       - uses: actions/upload-artifact@v4
-        if: ${{ env.SKIP_LAUNCH_SLOT != '1' }}
+        if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
         with:
           name: reel-${{ env.RUN_DAY }}-${{ env.CATEGORY }}
           path: |
             output/reel.mp4
             output/caption.txt
             output/manifest.json
+            output/contact-sheet.jpg
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 10
 
 
