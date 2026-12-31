@@ -22,6 +22,7 @@
     "stock:8979089"
   ],
   "photo_attribution": [],
+  "reason": "pre-publication duplicate: recent repeated image/clip",
   "script": [
     {
       "action": "lift",
@@ -219,7 +220,7 @@
     "i am training with weights",
     "i am watering the plants"
   ],
-  "status": "generated",
+  "status": "duplicate_rejected",
   "theme": "At the gym + In the garden",
   "topic_key": "topic:at the gym+in the garden",
   "topic_reuse": false,
