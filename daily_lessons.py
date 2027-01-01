@@ -545,9 +545,12 @@ NAMING_EXTRA = {
     "Farm animals": ("Chicken","ˈtʃɪkən",15790276),
     "Things at school": ("Whiteboard","ˈwaɪtˌbɔrd",5905441),
 }
-def naming_extra(theme,items,ordinal):
+def naming_extra(theme,items,ordinal,blocked=()):
     import theme_bank
-    if theme in NAMING_EXTRA: return NAMING_EXTRA[theme]
+    from history_store import norm
+    preferred=NAMING_EXTRA.get(theme) or theme_bank.REVIEWED_SEVENTHS.get(theme)
+    if preferred and norm(preferred[0]) not in blocked and preferred[0].casefold() not in {x[0].casefold() for x in items} and preferred[2] not in {x[2] for x in items}:
+        return preferred
     # Hidden question must use a stock photo without answer-revealing credit URL.
     families={name:family for family,name,_ in theme_bank.BANK}
     families.update({name:"household" for name,_ in OBJECT_TOPICS})
@@ -558,7 +561,7 @@ def naming_extra(theme,items,ordinal):
     for title,rows in bank[:len(theme_bank.BANK)+len(OBJECT_TOPICS)]:
         if families.get(title) not in wanted: continue
         for word,ipa,pid in rows:
-            if str(pid).isdigit() and word.casefold() not in words and pid not in ids and (word,ipa,pid) not in choices:choices.append((word,ipa,pid))
+            if theme_bank.hidden_safe(pid) and norm(word) not in blocked and word.casefold() not in words and pid not in ids and (word,ipa,pid) not in choices:choices.append((word,ipa,pid))
     if not choices: raise theme_bank.PhotoUnavailable("No distinct related seventh stock photo")
     return choices[ordinal%len(choices)]
 
@@ -572,12 +575,12 @@ def naming_catalog():
         result.append((theme,items))
     return result
 
-def new_naming_lesson(kind,batch,attempt=0,reuse=False):
+def new_naming_lesson(kind,batch,attempt=0,reuse=False,blocked=()):
     import theme_bank
     bank=naming_catalog()
     ordinal=batch*3+NAMING_SLOTS.index(kind)
     theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else bank[(ordinal+attempt)%len(bank)]
-    try: extra=naming_extra(theme,items,ordinal+attempt)
+    try: extra=naming_extra(theme,items,ordinal+attempt,blocked)
     except theme_bank.PhotoUnavailable: return None
     plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears","Binoculars","Ski goggles"}
     scenes=[]
@@ -793,11 +796,11 @@ def unique_quiz(batch, reuse=False):
     theme=ing.capitalize()+" "+obj
     return [{"theme":theme,"quiz_subject":obj,"tag":"QUICK ENGLISH QUIZ","main":q,"choices":choices,"foot":"Choose A, B or C","voice":"Choose the correct answer. "+q.replace("___","blank"),"min":7,"timer":True},{"theme":theme,"quiz_subject":obj,"tag":"THE CORRECT ANSWER","main":q,"choices":choices,"selected":idx,"foot":why,"voice":"The answer is "+correct+". "+why,"min":5,"answer":True}]
 
-def lesson(kind,day,attempt=0,reuse=False):
+def lesson(kind,day,attempt=0,reuse=False,blocked=()):
     if kind in NEW_SLOTS:
         batch=(day-UNIQUE_START).days-(kind in NIGHT_SLOTS)
         if batch<0: raise ValueError("Historical slot")
-        if kind in NAMING_SLOTS: return new_naming_lesson(kind,batch,attempt,reuse)
+        if kind in NAMING_SLOTS: return new_naming_lesson(kind,batch,attempt,reuse,blocked)
         if kind in ACTION_SLOTS: return unique_action_lesson(batch*2+ACTION_SLOTS.index(kind),attempt)
         return new_vocabulary_lesson(batch,attempt,reuse)
     # A 02:00 quiz belongs to the preceding morning batch.
@@ -982,10 +985,23 @@ def photo_asset(pid):
         raw=p.read_bytes()
     else:
         import theme_bank
-        url=theme_bank.ASSETS[pid]["url"] if pid in theme_bank.ASSETS else f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1000"
-        req=urllib.request.Request(url,headers={"User-Agent":"EnglishRush/1.0 (https://github.com/shahboz1991/EnglishRush-AI)" if pid in theme_bank.ASSETS else "Mozilla/5.0"})
-        with urllib.request.urlopen(req,timeout=45) as response:
-            raw=response.read(15*1024*1024)
+        asset=theme_bank.asset_info(pid)
+        url=asset["url"] if asset and not isinstance(pid,int) else f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1000"
+        urls=[url]
+        if isinstance(pid,int):
+            # Same reviewed Pexels file, alternate rendition if CDN resizing fails.
+            urls.extend([url.replace("w=1000","w=800"),url.replace("w=1000","w=1200")])
+        last=None
+        for candidate in dict.fromkeys(urls):
+            try:
+                req=urllib.request.Request(candidate,headers={"User-Agent":"EnglishRush/1.0 (https://github.com/shahboz1991/EnglishRush-AI)" if asset and not isinstance(pid,int) else "Mozilla/5.0"})
+                with urllib.request.urlopen(req,timeout=20) as response:
+                    raw=response.read(15*1024*1024)
+                with Image.open(io.BytesIO(raw)) as probe:
+                    probe.verify()
+                break
+            except (OSError,ValueError) as exc:last=exc
+        else:raise OSError("Reviewed photo source unavailable") from last
     with Image.open(io.BytesIO(raw)) as source:
         im=ImageOps.exif_transpose(source).convert("RGB")
     if min(im.size)<240:
@@ -1313,6 +1329,11 @@ def stock_path(stock_id,tmp):
     p=tmp/f"stock-{stock_id}.mp4"
     if p.exists(): return p
     suffixes=[STOCK_FILES[stock_id]]
+    if stock_id in EXTRA_STOCK and EXTRA_STOCK[stock_id].get("download_suffix"):
+        verified=EXTRA_STOCK[stock_id]["download_suffix"]
+        if not __import__("re").fullmatch(r"(?:hd|uhd)_\d+_\d+_\d+(?:\.\d+)?fps",verified):
+            raise StockUnavailable("Invalid reviewed clip URL suffix")
+        suffixes.insert(0,verified)
     if stock_id in EXTRA_STOCK:
         asset=EXTRA_STOCK[stock_id]
         w,h=asset["width"],asset["height"]
@@ -1375,6 +1396,10 @@ def countdown_pcm():
     return beat.tobytes()*3
 
 def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_theme=None):
+    with tempfile.TemporaryDirectory(prefix="englishrush-reviewed-") as media_dir:
+        return _generate(kind,day,mute,test_only,approval_preview,preview_theme,Path(media_dir))
+
+def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
     dry_run=mute or test_only
     if approval_preview and dry_run: raise ValueError("Approval preview requires actual voice and history")
     if preview_theme and not approval_preview: raise ValueError("Theme override is for owner preview only")
@@ -1385,6 +1410,8 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
     commons_down=False
     used_signatures=history.used_content_signatures() if not dry_run else set()
     checked=set()
+    failed_media=set()
+    reviewed_stock={}
     found=False
     fresh_limit=len(vocabulary_catalog()) if kind=="vocabulary" else len(naming_catalog()) if kind in NAMING_SLOTS else len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else len(ACTION_GROUPS)*ACTION_ROUNDS if kind in ("quiz",*ACTION_SLOTS) else 1000
     recent_history=history.content_records() if not dry_run else []
@@ -1405,7 +1432,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
         blocked=set().union(*(history.targets(r) for r in recent_history))
         for attempt in range(fresh_limit if not reuse else 3000):
             try:
-                scenes=lesson(kind,day,attempt,reuse)
+                scenes=lesson(kind,day,attempt,reuse,blocked)
             except theme_bank.PhotoUnavailable:
                 continue
             if scenes is None: continue
@@ -1425,13 +1452,26 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
                 if any(history.matching(candidate,r) for r in recent_history): continue
             if commons_down and "query:" in json.dumps(scenes): continue
             try:
-                theme_bank.resolve_scenes(scenes)
+                if kind in NEW_SLOTS:
+                    theme_bank.prepare_reviewed_scenes(scenes,photo_asset)
+                else:
+                    theme_bank.resolve_scenes(scenes)
+                    try:
+                        for asset in theme_bank.attribution(scenes)[1]:photo_asset(asset["id"])
+                    except (OSError,ValueError) as exc:
+                        raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
                 credit,details=theme_bank.attribution(scenes)
                 if len(credit)>1650: raise theme_bank.PhotoUnavailable("Image credits too long")
-                try:
-                    for asset in details: photo_asset(asset["id"])
-                except (OSError,ValueError) as exc:
-                    raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
+                ids={x["stock_id"] for x in scenes if "stock_id" in x}
+                if failed_media & ids:continue
+                for pid in ids:
+                    if pid in reviewed_stock:continue
+                    try: reviewed_stock[pid]=stock_path(pid,media_dir)
+                    except StockUnavailable:
+                        failed_media.add(pid)
+                        raise
+                # Check every candidate asset before recording a permanent history
+                # reservation. Missing media must not consume an unused word.
                 if not dry_run:
                     record=history.reserve(day,kind,scenes,signature,assets=details,
                                            topic_reuse=reuse,exhausted_topics=checked if reuse else None,approval_preview=approval_preview,upgrade_id=upgrade["id"] if upgrade else None)
@@ -1439,10 +1479,16 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
                 break
             except history.Duplicate:
                 continue
+            except StockUnavailable:
+                continue
             except theme_bank.PhotoUnavailable as exc:
-                if "lookup unavailable" in str(exc) or "could not be downloaded" in str(exc): commons_down=True
+                if kind not in NEW_SLOTS and ("lookup unavailable" in str(exc) or "could not be downloaded" in str(exc)): commons_down=True
                 continue
         if found:break
+        if not reuse and kind in NAMING_SLOTS:
+            # Every title was visited, including titles with no free seventh
+            # target which return None. Keep the durable exhaustion proof.
+            checked.update(history.fresh_topic_keys(kind))
     if not found: raise RuntimeError("No unused word/image combination or quiz scenario available; refusing recycled material")
     if kind in ("quiz",*ACTION_SLOTS):
         answers=[x for x in scenes if x.get("answer")]
@@ -1452,7 +1498,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); audio=[]; frames=[]; spoken={}
         try:
-            stock={pid:stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
+            stock={pid:reviewed_stock.get(pid) or stock_path(pid,tmp) for pid in {s["stock_id"] for s in scenes if "stock_id" in s}}
         except StockUnavailable as exc:
             if record: history.reject_asset(record,str(exc))
             raise
@@ -1586,6 +1632,7 @@ if __name__=="__main__":
                 break
             except (history.Duplicate, StockUnavailable):
                 if retry==4: raise
+
 
 
 

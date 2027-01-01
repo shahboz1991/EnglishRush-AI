@@ -1,0 +1,653 @@
+{
+  "reviewed_on": "2027-01-01",
+  "photos": [
+    {
+      "word": "Lion",
+      "id": 16907661,
+      "source": "https://www.pexels.com/photo/lion-resting-on-a-rock-16907661/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Elephant",
+      "id": 19813246,
+      "source": "https://www.pexels.com/photo/elephant-close-up-19813246/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Giraffe",
+      "id": 13709420,
+      "source": "https://www.pexels.com/photo/photo-of-a-giraffe-13709420/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Zebra",
+      "id": 13176694,
+      "source": "https://www.pexels.com/photo/photo-of-a-zebra-13176694/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Hippopotamus",
+      "id": 9037727,
+      "source": "https://www.pexels.com/photo/a-hippopotamus-on-the-water-9037727/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Rhinoceros",
+      "id": 14965602,
+      "source": "https://www.pexels.com/photo/portrait-of-rhinoceros-14965602/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Cheetah",
+      "id": 37125434,
+      "source": "https://www.pexels.com/photo/close-up-of-a-cheetah-in-natural-habitat-37125434/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Fox",
+      "id": 27046669,
+      "source": "https://www.pexels.com/photo/fox-on-ground-27046669/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Deer",
+      "id": 860613,
+      "source": "https://www.pexels.com/photo/deer-860613/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Squirrel",
+      "id": 11054766,
+      "source": "https://www.pexels.com/photo/close-up-of-a-squirrel-on-a-branch-11054766/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Wolf",
+      "id": 30537732,
+      "source": "https://www.pexels.com/photo/serene-wolf-in-natural-habitat-close-up-30537732/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Badger",
+      "id": 15913113,
+      "source": "https://www.pexels.com/photo/a-badger-in-a-zoo-15913113/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Hedgehog",
+      "id": 33999985,
+      "source": "https://www.pexels.com/photo/hedgehog-in-natural-habitat-with-mossy-rocks-33999985/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Bear",
+      "id": 10700933,
+      "source": "https://www.pexels.com/photo/brown-bear-on-the-gray-rock-10700933/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Octopus",
+      "id": 32212186,
+      "source": "https://www.pexels.com/photo/underwater-octopus-resting-in-sea-environment-32212186/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Jellyfish",
+      "id": 2622208,
+      "source": "https://www.pexels.com/photo/photo-of-jellyfish-2622208/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Seahorse",
+      "id": 10438006,
+      "source": "https://www.pexels.com/photo/seahorse-in-close-up-10438006/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Dolphin",
+      "id": 34434037,
+      "source": "https://www.pexels.com/photo/friendly-dolphin-swimming-in-clear-aqua-waters-34434037/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Starfish",
+      "id": 30032075,
+      "source": "https://www.pexels.com/photo/close-up-of-starfish-in-clear-shallow-water-30032075/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Lobster",
+      "id": 35066141,
+      "source": "https://www.pexels.com/photo/close-up-of-american-lobster-underwater-35066141/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Shark",
+      "id": 30548662,
+      "source": "https://www.pexels.com/photo/close-up-of-a-shark-underwater-30548662/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Eagle",
+      "id": 1131774,
+      "source": "https://www.pexels.com/photo/american-eagle-photo-1131774/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Owl",
+      "id": 20581251,
+      "source": "https://www.pexels.com/photo/portrait-of-an-owl-20581251/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Flamingo",
+      "id": 17821422,
+      "source": "https://www.pexels.com/photo/close-up-of-flamingo-17821422/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Penguin",
+      "id": 21533353,
+      "source": "https://www.pexels.com/photo/penguin-by-the-stream-21533353/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Parrot",
+      "id": 1774879,
+      "source": "https://www.pexels.com/photo/close-up-photo-of-green-parrot-1774879/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Peacock",
+      "id": 6364357,
+      "source": "https://www.pexels.com/photo/a-peacock-on-the-dirt-ground-6364357/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Swan",
+      "id": 41103,
+      "source": "https://www.pexels.com/photo/white-swan-41103/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Broom",
+      "id": 15213501,
+      "source": "https://www.pexels.com/photo/broom-by-the-wall-15213501/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Mop",
+      "id": 33975375,
+      "source": "https://www.pexels.com/photo/clean-mop-against-plain-wall-interior-setting-33975375/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Dustpan",
+      "id": 3972703,
+      "source": "https://www.pexels.com/photo/dust-pan-and-brush-3972703/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Bucket",
+      "id": 296359,
+      "source": "https://www.pexels.com/photo/a-bucket-on-the-sand-296359/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Vacuum cleaner",
+      "id": 12167653,
+      "source": "https://www.pexels.com/photo/photo-of-a-vacuum-cleaner-12167653/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Scrub brush",
+      "id": 36548678,
+      "source": "https://www.pexels.com/photo/close-up-of-vintage-wooden-scrubbing-brush-36548678/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Sponge",
+      "id": 36128264,
+      "source": "https://www.pexels.com/photo/yellow-sponge-in-copper-pan-with-dramatic-shadows-36128264/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Sailboat",
+      "id": 15698527,
+      "source": "https://www.pexels.com/photo/sailboat-on-sea-15698527/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Canoe",
+      "id": 6861128,
+      "source": "https://www.pexels.com/photo/a-canoe-on-a-river-bank-6861128/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Kayak",
+      "id": 12646745,
+      "source": "https://www.pexels.com/photo/kayak-trip-on-the-clear-waters-of-a-calm-river-12646745/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Ferry",
+      "id": 7983661,
+      "source": "https://www.pexels.com/photo/ferry-on-body-of-water-7983661/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Submarine",
+      "id": 39824898,
+      "source": "https://www.pexels.com/photo/aerial-view-of-submarine-in-turkish-waters-39824898/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Tugboat",
+      "id": 9536009,
+      "source": "https://www.pexels.com/photo/tugboat-on-the-ocean-9536009/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Yacht",
+      "id": 19750400,
+      "source": "https://www.pexels.com/photo/yacht-in-a-harbor-19750400/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Rose",
+      "id": 13968815,
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-rose-13968815/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Tulip",
+      "id": 11111924,
+      "source": "https://www.pexels.com/photo/close-up-of-tulip-flowers-11111924/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Sunflower",
+      "id": 14425787,
+      "source": "https://www.pexels.com/photo/sunflower-in-close-up-photography-14425787/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Daffodil",
+      "id": 7049408,
+      "source": "https://www.pexels.com/photo/close-up-photo-of-blooming-yellow-daffodils-in-a-clear-glass-vase-7049408/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Orchid",
+      "id": 20013414,
+      "source": "https://www.pexels.com/photo/beautiful-orchid-in-close-up-view-20013414/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Lavender",
+      "id": 26268377,
+      "source": "https://www.pexels.com/photo/purple-lavender-flowers-26268377/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Daisy",
+      "id": 14306899,
+      "source": "https://www.pexels.com/photo/a-daisy-on-a-white-background-14306899/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Piano",
+      "id": 2043571,
+      "source": "https://www.pexels.com/photo/brown-grand-piano-with-chair-2043571/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Violin",
+      "id": 36070155,
+      "source": "https://www.pexels.com/photo/classical-violin-with-sheet-music-on-white-background-36070155/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Trumpet",
+      "id": 12266889,
+      "source": "https://www.pexels.com/photo/brass-trumpet-on-white-surface-12266889/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Flute",
+      "id": 7780313,
+      "source": "https://www.pexels.com/photo/silver-flutes-on-top-of-a-sheet-music-7780313/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Harp",
+      "id": 25182746,
+      "source": "https://www.pexels.com/photo/a-person-playing-harp-25182746/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Accordion",
+      "id": 8520105,
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-an-accordion-8520105/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Guitar",
+      "id": 17837995,
+      "source": "https://www.pexels.com/photo/guitar-standing-by-the-street-17837995/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Parrot",
+      "id": 34410224,
+      "source": "https://www.pexels.com/photo/beautiful-african-grey-parrot-in-aviary-34410224/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": false
+    },
+    {
+      "word": "Broom",
+      "id": 6372843,
+      "source": "https://www.pexels.com/photo/brooms-beside-wall-photo-6372843/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": false
+    },
+    {
+      "word": "Tulip",
+      "id": 11115086,
+      "source": "https://www.pexels.com/photo/a-yellow-tulip-on-a-clear-glass-vase-with-water-11115086/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": false
+    },
+    {
+      "word": "Piano",
+      "id": 17846063,
+      "source": "https://www.pexels.com/photo/close-up-of-a-piano-17846063/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": false
+    },
+    {
+      "word": "Trumpet",
+      "id": 3357078,
+      "source": "https://www.pexels.com/photo/photo-of-trumpet-3357078/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": false
+    },
+    {
+      "word": "Flute",
+      "id": 8929202,
+      "source": "https://www.pexels.com/photo/a-flute-on-the-sheet-music-8929202/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": false
+    },
+    {
+      "word": "Elephant",
+      "id": "commons:a184f9b80bde8001c0af22ea374c0e1e7ba73ce7",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Jeune_%C3%A9l%C3%A9phant_zoo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeune_%C3%A9l%C3%A9phant_zoo.jpg",
+      "artist": "Petr Kratochvil",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "title": "File:Jeune éléphant zoo.jpg",
+      "primary": false
+    },
+    {
+      "word": "Eagle",
+      "id": "commons:590f2e98cb03aca9cf2f9f24e9e48ea7cfbfd5a5",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Eagle_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Eagle_1.jpg",
+      "artist": "Drägüs",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "title": "File:Eagle 1.jpg",
+      "primary": false
+    },
+    {
+      "word": "Swan",
+      "id": "commons:f3adec680c94f13260f21dd5c38d352b16b05b0b",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Swan_white.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Swan_white.JPG",
+      "artist": "Dusan Bicanski",
+      "license": "Public domain",
+      "license_url": "",
+      "title": "File:Swan white.JPG",
+      "primary": false
+    },
+    {
+      "word": "Butterfly",
+      "id": "commons:7fee15dba728436495260e95e46131adee10875e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Anartia.amathea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Anartia.amathea.jpg",
+      "artist": "",
+      "license": "Public domain",
+      "license_url": "",
+      "title": "File:Anartia.amathea.jpg",
+      "primary": true
+    },
+    {
+      "word": "Dragonfly",
+      "id": "commons:06dd308e710ea925aace8809fb6bef425e10f5d8",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Dragonfly_Australian_Tiger_%28Public_Domain%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Dragonfly_Australian_Tiger_(Public_Domain).JPG",
+      "artist": "Vicki Nunn",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "title": "File:Dragonfly Australian Tiger (Public Domain).JPG",
+      "primary": true
+    },
+    {
+      "word": "Starfish",
+      "id": "commons:cd0975692238ad96aaa20bc0f13907a481400ecd",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Starfish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Starfish.jpg",
+      "artist": "",
+      "license": "Public domain",
+      "license_url": "",
+      "title": "File:Starfish.jpg",
+      "primary": false
+    },
+    {
+      "id": "commons:2901ddd0caec38b3f04c5d398158608ad295b99f",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/15x70-binoculars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:15x70-binoculars.jpg",
+      "artist": "Originally uploaded by Skatebiker (Transferred by Cloudbound )",
+      "license": "Public domain",
+      "license_url": "",
+      "title": "File:15x70-binoculars.jpg",
+      "word": "Binoculars",
+      "primary": true
+    },
+    {
+      "id": "commons:21ca78594d3d931da3dbec2f38e433a804289dd3",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bluebell_honeybee_pollination.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Bluebell_honeybee_pollination.jpg",
+      "artist": "Dicentra",
+      "license": "Public domain",
+      "license_url": "",
+      "title": "File:Bluebell honeybee pollination.jpg",
+      "word": "Honeybee",
+      "primary": true
+    },
+    {
+      "id": "commons:ba1dfea6e3210c1273805ed7f8313c29f2a3538d",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Union_Station_Train_Platform.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Union_Station_Train_Platform.jpg",
+      "artist": "Beegrayson",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "title": "File:Union Station Train Platform.jpg",
+      "word": "Train platform",
+      "primary": true
+    },
+    {
+      "word": "Lion",
+      "id": "flickr:51648555325",
+      "url": "https://live.staticflickr.com/65535/51648555325_485a3a5615_b.jpg",
+      "source": "https://www.flickr.com/photos/91501748@N07/51648555325",
+      "artist": "Mathias Appel",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "Lion",
+      "primary": false
+    }
+  ],
+  "sevenths": {
+    "African wildlife": [
+      "Cheetah",
+      "ˈtʃitə",
+      37125434
+    ],
+    "Forest animals": [
+      "Bear",
+      "bɛr",
+      10700933
+    ],
+    "Ocean creatures": [
+      "Shark",
+      "ʃɑrk",
+      30548662
+    ],
+    "Birds": [
+      "Swan",
+      "swɑn",
+      41103
+    ],
+    "Cleaning supplies": [
+      "Sponge",
+      "spʌndʒ",
+      36128264
+    ],
+    "Water transport": [
+      "Yacht",
+      "jɑt",
+      19750400
+    ],
+    "Flowers": [
+      "Daisy",
+      "ˈdeɪzi",
+      14306899
+    ],
+    "Musical instruments": [
+      "Guitar",
+      "ɡɪˈtɑr",
+      17837995
+    ]
+  }
+}

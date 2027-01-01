@@ -55,4 +55,47 @@ class ReserveTests(unittest.TestCase):
         a={"day":"2026-12-31","words":["sofa"],"images":["photo:1"]}
         b={"day":"2027-01-01","words":["couch"],"images":["photo:2"]}
         self.assertEqual(h.matching(a,b),"recent semantic alias")
+    def test_reviewed_photo_sources_and_hidden_question(self):
+        import theme_bank as t
+        for theme,extra in t.REVIEWED_SEVENTHS.items():
+            items=dict(t.catalog(d.OBJECT_TOPICS))[theme]
+            self.assertEqual(len(items),6)
+            self.assertEqual(len({*map(lambda x:x[2],items),extra[2]}),7)
+            self.assertTrue(all(pid in t.REVIEWED_ASSETS for _,_,pid in items))
+            self.assertEqual(d.naming_extra(theme,items,0),extra)
+            self.assertTrue(t.hidden_safe(extra[2]))
+    def test_independent_source_fallback(self):
+        import theme_bank as t
+        pid=t.CURATED_PHOTOS["Lion"]
+        alt="flickr:51648555325"
+        def load_photo(p):
+            if p!=alt:raise OSError("stock provider unavailable")
+            return object()
+        scenes=[{"main":"Lion","object_photo":pid},{"main":"Lion","object_photo":pid,"answer":True}]
+        t.prepare_reviewed_scenes(scenes,load_photo)
+        self.assertTrue(all(x["object_photo"]==alt for x in scenes))
+        self.assertEqual(t.source(alt),"https://www.flickr.com/photos/91501748@N07/51648555325")
+        self.assertIn("CC0",t.attribution(scenes)[0])
+    def test_hidden_fallback_does_not_leak_caption(self):
+        import theme_bank as t
+        alt="flickr:51648555325"
+        scenes=[{"main":"Lion","object_photo":alt,"comment_question":True}]
+        credit,details=t.attribution(scenes)
+        self.assertEqual(credit,"")
+        self.assertEqual(details[0]["id"],alt)
+    def test_fail_closed_for_unreviewed_or_unavailable_photo(self):
+        import theme_bank as t
+        scenes=[{"main":"Unknown","object_photo":"query:Unknown","answer":True}]
+        with self.assertRaises(t.PhotoUnavailable):t.prepare_reviewed_scenes(scenes,lambda _:object())
+        with self.assertRaises(t.PhotoUnavailable):
+            t.prepare_reviewed_scenes([{"main":"Lion","object_photo":t.CURATED_PHOTOS["Lion"],"answer":True}],lambda _:(_ for _ in ()).throw(OSError("offline")))
+    def test_reviewed_action_variants(self):
+        import re
+        groups=d.EXTRA_ACTIONS[-4:]
+        self.assertEqual(len({x["verb"] for g in groups for x in g["items"]}),24)
+        self.assertEqual(len({x["id"] for g in groups for x in g["items"]}),24)
+        for g in groups:
+            for x in g["items"]:
+                self.assertRegex(x["download_suffix"],r"^(hd|uhd)_\d+_\d+_\d+(?:\.\d+)?fps$")
 if __name__=="__main__": unittest.main()
+

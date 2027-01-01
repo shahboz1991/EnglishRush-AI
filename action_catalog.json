@@ -779,5 +779,313 @@
         "description": "Hand pressing doorbell button."
       }
     ]
+  },
+  {
+    "theme": "Expressions and gestures",
+    "items": [
+      {
+        "id": 4586951,
+        "source": "https://www.pexels.com/video/a-man-clapping-his-hands-4586951/",
+        "verb": "clapping",
+        "object": "my hands",
+        "ipa": "ˈklæpɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Happy man clapping and smiling on a neutral brown backdrop.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 7299370,
+        "source": "https://www.pexels.com/video/man-is-laughing-7299370/",
+        "verb": "laughing",
+        "object": "out loud",
+        "ipa": "ˈlæfɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "30",
+        "description": "A joyful man enjoying a sunny day outdoors with a big smile.",
+        "download_suffix": "hd_1080_1920_30fps"
+      },
+      {
+        "id": 7280063,
+        "source": "https://www.pexels.com/video/a-woman-winking-7280063/",
+        "verb": "winking",
+        "object": "at the camera",
+        "ipa": "ˈwɪŋkɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "23.98",
+        "description": "Charming woman in apron winks and smiles after baking, showing joy and playfulness.",
+        "download_suffix": "uhd_4096_2160_24fps"
+      },
+      {
+        "id": 8627659,
+        "source": "https://www.pexels.com/video/a-man-nodding-his-head-8627659/",
+        "verb": "nodding",
+        "object": "my head",
+        "ipa": "ˈnɑdɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "A young man with curly hair and glasses expressing emotions in a studio setting.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 4277463,
+        "source": "https://www.pexels.com/video/man-and-woman-hugging-4277463/",
+        "verb": "hugging",
+        "object": "someone",
+        "ipa": "ˈhʌɡɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "A happy couple shares a joyful hug in a bright living room setting.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 4586440,
+        "source": "https://www.pexels.com/video/a-man-whistling-4586440/",
+        "verb": "whistling",
+        "object": "a tune",
+        "ipa": "ˈwɪsəlɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Adult man in pink shirt whistling with arms crossed against a pink background.",
+        "download_suffix": "hd_1920_1080_25fps"
+      }
+    ]
+  },
+  {
+    "theme": "Simple daily movements",
+    "items": [
+      {
+        "id": 8488229,
+        "source": "https://www.pexels.com/video/a-man-buttoning-his-shirt-8488229/",
+        "verb": "buttoning",
+        "object": "my shirt",
+        "ipa": "ˈbʌtənɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Man buttoning shirt in a cozy, minimalist interior setting.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 9161794,
+        "source": "https://www.pexels.com/video/person-opening-a-door-9161794/",
+        "verb": "opening",
+        "object": "a door",
+        "ipa": "ˈoʊpənɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "24",
+        "description": "Hand opening a modern door from a first-person perspective indoors.",
+        "download_suffix": "hd_1920_1080_24fps"
+      },
+      {
+        "id": 6787101,
+        "source": "https://www.pexels.com/video/person-closing-a-book-6787101/",
+        "verb": "closing",
+        "object": "a book",
+        "ipa": "ˈkloʊzɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "30",
+        "description": "Person showcasing a blank hardcover book featuring vibrant yellow inner pages.",
+        "download_suffix": "hd_1920_1080_30fps"
+      },
+      {
+        "id": 7423657,
+        "source": "https://www.pexels.com/video/people-dragging-their-luggage-in-the-hallway-7423657/",
+        "verb": "dragging",
+        "object": "a suitcase",
+        "ipa": "ˈdræɡɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "29.97",
+        "description": "Two travelers walk through an airport with luggage, rear view.",
+        "download_suffix": "hd_1920_1080_30fps"
+      },
+      {
+        "id": 4584885,
+        "source": "https://www.pexels.com/video/a-woman-blowing-a-bubble-gum-4584885/",
+        "verb": "chewing",
+        "object": "gum",
+        "ipa": "ˈtʃuɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "A young woman in orange shirt chewing bubble gum and smiling.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 5798770,
+        "source": "https://www.pexels.com/video/man-coughing-while-sitting-on-a-sofa-5798770/",
+        "verb": "coughing",
+        "object": "into my hand",
+        "ipa": "ˈkɔfɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Senior couple caring for health at home, sharing warmth and support.",
+        "download_suffix": "hd_1920_1080_25fps"
+      }
+    ]
+  },
+  {
+    "theme": "Preparing a meal",
+    "items": [
+      {
+        "id": 6216461,
+        "source": "https://www.pexels.com/video/person-grating-cheese-6216461/",
+        "verb": "grating",
+        "object": "cheese",
+        "ipa": "ˈɡreɪtɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "24",
+        "description": "A person grates cheese using a box grater in a kitchen setting.",
+        "download_suffix": "hd_1080_1920_24fps"
+      },
+      {
+        "id": 7964615,
+        "source": "https://www.pexels.com/video/person-using-a-whisk-to-mix-the-egg-7964615/",
+        "verb": "whisking",
+        "object": "eggs",
+        "ipa": "ˈwɪskɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "29.97",
+        "description": "Close-up of eggs and butter being whisked in a bowl for baking preparation.",
+        "download_suffix": "hd_1080_1920_30fps"
+      },
+      {
+        "id": 7964861,
+        "source": "https://www.pexels.com/video/person-slicing-a-bread-7964861/",
+        "verb": "slicing",
+        "object": "bread",
+        "ipa": "ˈslaɪsɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "29.97",
+        "description": "Close-up of slicing fresh bread on a wooden board, highlighting texture.",
+        "download_suffix": "hd_1080_1920_30fps"
+      },
+      {
+        "id": 9020722,
+        "source": "https://www.pexels.com/video/person-spreading-butter-on-bread-9020722/",
+        "verb": "spreading",
+        "object": "butter on bread",
+        "ipa": "ˈsprɛdɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "Close-up of butter being spread on fresh homemade bread slices.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 7929035,
+        "source": "https://www.pexels.com/video/a-person-cooking-an-egg-7929035/",
+        "verb": "frying",
+        "object": "an egg",
+        "ipa": "ˈfraɪɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "23.98",
+        "description": "Step-by-step close-up of frying an egg in oil on a stovetop.",
+        "download_suffix": "hd_1080_1920_24fps"
+      },
+      {
+        "id": 8492293,
+        "source": "https://www.pexels.com/video/a-person-blending-a-smoothie-8492293/",
+        "verb": "blending",
+        "object": "a smoothie",
+        "ipa": "ˈblɛndɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "25",
+        "description": "Watch a delicious strawberry banana smoothie blend to perfection.",
+        "download_suffix": "uhd_4096_2160_25fps"
+      }
+    ]
+  },
+  {
+    "theme": "Snacks and food preparation",
+    "items": [
+      {
+        "id": 7931712,
+        "source": "https://www.pexels.com/video/a-person-toasting-breads-7931712/",
+        "verb": "toasting",
+        "object": "bread",
+        "ipa": "ˈtoʊstɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "23.98",
+        "description": "Close-up of a toaster with bread placed and toasted by hand.",
+        "download_suffix": "hd_1080_1920_24fps"
+      },
+      {
+        "id": 9096931,
+        "source": "https://www.pexels.com/video/person-putting-food-on-plate-9096931/",
+        "verb": "serving",
+        "object": "food",
+        "ipa": "ˈsɜrvɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "23.98",
+        "description": "Serving vibrant yellow rice with spicy curry, perfect meal for any time.",
+        "download_suffix": "hd_1080_1920_24fps"
+      },
+      {
+        "id": 5318763,
+        "source": "https://www.pexels.com/video/a-person-dipping-ice-cream-in-the-chocolate-syrup-5318763/",
+        "verb": "dipping",
+        "object": "ice cream in chocolate",
+        "ipa": "ˈdɪpɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "29.97",
+        "description": "Watch an artisan dip ice cream bars in chocolate and decorate them with toppings.",
+        "download_suffix": "uhd_4096_2160_30fps"
+      },
+      {
+        "id": 7965220,
+        "source": "https://www.pexels.com/video/a-person-rolling-a-dough-7965220/",
+        "verb": "rolling",
+        "object": "a piece of dough",
+        "ipa": "ˈroʊlɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "29.97",
+        "description": "Close-up of hands rolling dough on a wooden table in the kitchen.",
+        "download_suffix": "hd_1920_1080_30fps"
+      },
+      {
+        "id": 8152298,
+        "source": "https://www.pexels.com/video/a-woman-licking-an-ice-cream-8152298/",
+        "verb": "licking",
+        "object": "an ice pop",
+        "ipa": "ˈlɪkɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30",
+        "description": "Woman in red jacket enjoying ice cream outdoors, casual and joyful moment captured.",
+        "download_suffix": "hd_1920_1080_30fps"
+      },
+      {
+        "id": 8093935,
+        "source": "https://www.pexels.com/video/person-holding-the-ice-cream-on-the-cone-8093935/",
+        "verb": "holding",
+        "object": "an ice cream cone",
+        "ipa": "ˈhoʊldɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30",
+        "description": "Hand holding a colorful ice cream cone outdoors on a sunny day.",
+        "download_suffix": "hd_1080_1920_30fps"
+      }
+    ]
   }
 ]

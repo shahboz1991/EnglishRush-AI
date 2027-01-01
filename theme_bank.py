@@ -146,6 +146,68 @@ CURATED_PHOTOS.update({
     "Beach towel": 13288698
 })
 
+# Curated, visually reviewed, source-backed reserve. Never choose a random
+# image search result on failure. Each alternate depicts the very same word.
+from pathlib import Path
+_RESERVE=json.loads(Path(__file__).with_name("media_reserve.json").read_text())
+REVIEWED_SEVENTHS={k:tuple(v) for k,v in _RESERVE["sevenths"].items()}
+REVIEWED_ASSETS={}
+REVIEWED_OPTIONS={}
+for asset in _RESERVE["photos"]:
+    pid=asset["id"]
+    if pid in REVIEWED_ASSETS: raise ValueError("Repeated reviewed photo ID")
+    if isinstance(pid,int):
+        if asset["license"]!="Pexels" or not asset["source"].startswith("https://www.pexels.com/photo/") or not asset["source"].endswith(f"-{pid}/"):
+            raise ValueError("Invalid reviewed Pexels source")
+    else:
+        origin=urllib.parse.urlparse(asset["source"])
+        media=urllib.parse.urlparse(asset["url"])
+        legal=(str(asset["license"]).casefold() in {"cc0","cc0 1.0","public domain","pd"} or
+               (str(asset["license"]).casefold().startswith("cc by ") and asset["artist"] and asset["license_url"].startswith("https://creativecommons.org/licenses/by/")))
+        provider=(pid.startswith("commons:") and origin.hostname=="commons.wikimedia.org" and media.hostname=="upload.wikimedia.org" or
+                  pid.startswith("flickr:") and origin.hostname=="www.flickr.com" and media.hostname=="live.staticflickr.com")
+        if not (legal and provider and origin.scheme==media.scheme=="https"): raise ValueError("Invalid reviewed alternate source")
+    REVIEWED_ASSETS[pid]=asset
+    REVIEWED_OPTIONS.setdefault(asset["word"].casefold(),[]).append(pid)
+    if asset["primary"]:
+        CURATED_PHOTOS[asset["word"]]=pid
+
+def asset_info(pid):
+    return ASSETS.get(pid) or REVIEWED_ASSETS.get(pid)
+
+def hidden_safe(pid):
+    if str(pid).isdigit(): return True
+    asset=asset_info(pid)
+    return bool(asset and str(asset["license"]).casefold() in {"cc0","cc0 1.0","public domain","pd"})
+
+def prepare_reviewed_scenes(scenes, load_photo):
+    """Validate media before reserving a word; switch only to reviewed assets
+    for the identical subject. No arbitrary or fuzzy image substitution."""
+    chosen={}
+    def pick(word,pid,hidden=False):
+        key=(word.casefold(),pid)
+        if key in chosen:return chosen[key]
+        options=[] if str(pid).startswith("query:") else [pid]
+        options+=REVIEWED_OPTIONS.get(word.casefold(),[])
+        for candidate in dict.fromkeys(options):
+            if hidden and not hidden_safe(candidate):continue
+            try: load_photo(candidate)
+            except (OSError,ValueError):continue
+            chosen[key]=candidate
+            return candidate
+        raise PhotoUnavailable("No reviewed downloadable photo for a learning target")
+    # The question and answer must use exactly the same photo; the last
+    # answer must not leak via required attribution in the public caption.
+    for scene in scenes:
+        if "object_photo" in scene:
+            scene["object_photo"]=pick(scene["main"],scene["object_photo"],bool(scene.get("comment_question") or scene.get("comment_cta")))
+        if "wordlist" in scene:
+            scene["wordlist"]=[(w,ipa,pick(w,pid)) for w,ipa,pid in scene["wordlist"]]
+    ids=([p for _,_,p in scenes[0]["wordlist"]] if "wordlist" in scenes[0] else
+         [s["object_photo"] for s in scenes if "object_photo" in s and (s.get("answer") or s.get("comment_question"))])
+    if ids and len(ids)!=len(set(ids)):raise PhotoUnavailable("Repeated photo within reviewed lesson")
+    return scenes
+
 def catalog(existing):
     rows=[]
     for family,topic,raw in BANK:
@@ -246,12 +308,20 @@ def resolve_scenes(scenes):
     return scenes
 
 def source(pid):
-    return ASSETS[pid]["source"] if pid in ASSETS else f"https://www.pexels.com/photo/{pid}/"
+    asset=asset_info(pid)
+    return asset["source"] if asset else f"https://www.pexels.com/photo/{pid}/"
+
 def attribution(scenes):
-    ids=([p for _,_,p in scenes[0]["wordlist"]] if "wordlist" in scenes[0] else [s["object_photo"] for s in scenes if s.get("answer") and "object_photo" in s])
-    details=[ASSETS[p] for p in ids if p in ASSETS]
-    lines=[f'{x["artist"] or "Wikimedia Commons"}, {x["license"]} (cropped): {x["source"]}' for x in details]
-    if any(x["license_url"] for x in details):lines+=sorted({x["license_url"] for x in details if x["license_url"]})
-    return ("Photos: "+("\n".join(lines))+"\n" if lines else ""), details
+    ids=([p for _,_,p in scenes[0]["wordlist"]] if "wordlist" in scenes[0] else
+         [s["object_photo"] for s in scenes if "object_photo" in s and (s.get("answer") or s.get("comment_question"))])
+    hidden={s["object_photo"] for s in scenes if s.get("comment_question") and "object_photo" in s}
+    details=[asset_info(p) for p in ids if asset_info(p)]
+    # Preserve all metadata internally including hidden photos. Do not
+    # put a hidden subject's filename or source URL into the public caption.
+    public=[x for x in details if x["id"] not in hidden and x["license"]!="Pexels"]
+    lines=[f'{x["artist"] or "Wikimedia Commons"}, {x["license"]} (cropped): {x["source"]}' for x in public]
+    if any(x["license_url"] for x in public):lines+=sorted({x["license_url"] for x in public if x["license_url"]})
+    return ("Photos: "+("\n".join(lines))+"\n" if lines else ""),details
 
 STOCK_THEME = {'5592520': 'Household chores', '8550690': 'Household chores', '9472817': 'Household chores', '7640956': 'Household chores', '7308230': 'Household chores', '7351719': 'Household chores', '8803781': 'Cooking', '5644950': 'Cooking', '8507800': 'Cooking', '7673957': 'Cooking', '9332705': 'Cooking', '10431976': 'Cooking', '8500515': 'At school', '7301070': 'At school', '4965979': 'At school', '6957408': 'At school', '5815531': 'At school', '7710590': 'At school', '8160064': 'Morning routine', '6666667': 'Morning routine', '6804280': 'Morning routine', '12322696': 'Morning routine', '8995265': 'Morning routine', '9787018': 'Morning routine', '5319101': 'At the gym', '8533913': 'At the gym', '5789986': 'At the gym', '4367439': 'At the gym', '8979089': 'At the gym', '9502511': 'At the gym', '7782517': 'In the garden', '7421675': 'In the garden', '8125970': 'In the garden', '7456892': 'In the garden', '5469862': 'In the garden', '9465791': 'In the garden'}
+
