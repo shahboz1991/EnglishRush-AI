@@ -250,6 +250,29 @@
   "theme": "Water transport",
   "topic_key": "topic:water transport",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:12646745": [
+      "60534f0f73501293"
+    ],
+    "photo:15698527": [
+      "001000203041368c"
+    ],
+    "photo:19750400": [
+      "2f22938f3f67ce7c"
+    ],
+    "photo:39824898": [
+      "7f7fff1fcffffffe"
+    ],
+    "photo:6861128": [
+      "218c090026361683"
+    ],
+    "photo:7983661": [
+      "27136ada244f4b2f"
+    ],
+    "photo:9536009": [
+      "07132f0dc3c70e07"
+    ]
+  },
   "words": [
     "canoe",
     "ferry",
