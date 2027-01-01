@@ -90,7 +90,7 @@ def exact_subject(label,target):
     return all(x in QUALIFIERS or re.fullmatch(r'(?:img|dsc|edit|crop|v)?[0-9]+',x) for x in extras)
 
 
-def parse(page, target, video=False, hidden=False, direct=False):
+def parse(page, target, video=False, hidden=False):
     title = page.get('title','')
     info = (page.get('imageinfo') or [{}])[0]
     if not re.fullmatch('[0-9a-f]{40}', info.get('sha1','')):
@@ -110,7 +110,18 @@ def parse(page, target, video=False, hidden=False, direct=False):
     if (words | bank.tokens(meta('ImageDescription'))) & EXCLUDE:
         return
     if video:
-        if not direct and not words & {'man','woman','person','people','men','women','worker','chef','player','athlete'}:
+        performers = {'man','woman','person','people','men','women','worker','chef','player','athlete',
+                      'athletes','workers','players','adult','adults','human','humans','performer','performers',
+                      'juggler','jogger','swimmer','skateboarder','dancer','drummer','baker','surfer',
+                      'swimmers','joggers','cyclist','cyclists','competitors','skaters','runner','runners',
+                      'sportsman','sportswoman','skier','skiers','acrobat','acrobats','cook','musician'}
+        actors = words | bank.tokens(meta('ImageDescription'))
+        if not actors & performers:
+            return
+        if actors & {'animation','animated','animal','animals','aquarium','wildlife','underwater',
+                     'robot','robots','puppet','simulation','render','cgi','timelapse','slowmotion',
+                     'bird','birds','fish','rays','ray','eagle','whale','dolphin','dog','cat','horse',
+                     'shark','turtle','seal','monkey','lion','tiger','penguin','duck','zoo'}:
             return
     elif not exact_subject(label,target):
         return
@@ -231,7 +242,7 @@ def targeted_clips(blocked,used,folder,rng,deadline):
         for page in pages:
             if time.monotonic()>=deadline:
                 return
-            asset = parse(page,phrase,video=True,direct=True)
+            asset = parse(page,phrase,video=True)
             if not asset or "stock:"+asset["id"] in used:
                 continue
             accepted+=1

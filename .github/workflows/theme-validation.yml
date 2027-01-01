@@ -24,6 +24,8 @@ jobs:
             sudo apt-get update && sudo apt-get install -y ffmpeg
           fi
           python -m pip install -r requirements-refill.txt
+          git fetch --no-tags origin refs/heads/englishrush-history
+          git show FETCH_HEAD:used_words.txt > /tmp/englishrush-current-words.txt
           python -u - <<'PY'
           import media_discovery as m, daily_lessons as d, theme_bank as b
           import tempfile, random, time
@@ -42,7 +44,7 @@ jobs:
           else:
               raise RuntimeError("No live source passed both metadata and visual validation")
           with tempfile.TemporaryDirectory() as folder:
-              used={line.strip() for line in Path("used_words.txt").read_text().splitlines()}
+              used={line.strip() for line in Path("/tmp/englishrush-current-words.txt").read_text().splitlines()}
               clip=next(m.new_clips(used,set(),Path(folder),random.Random(1),time.monotonic()+110),None)
               if clip:
                   print("Live video:",clip[0],clip[1],clip[5]["source"])

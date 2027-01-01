@@ -41,7 +41,7 @@ class Refill(unittest.TestCase):
         self.assertIsNotNone(m.parse(page("Orange-Fruit-Whole.jpg"),"Orange"))
 
     def test_direct_video_requires_exact_phrase_and_visual_check(self):
-        item=page("Juggling balls.webm")
+        item=page("Man juggling balls.webm")
         item["imageinfo"][0]["mime"]="video/webm"
         with patch.object(m,"INTRANSITIVE",()),patch.object(m,"PHRASES",["juggling balls"]),patch.object(m,"search",return_value=[item]),patch.object(m,"pronunciation",return_value="ipa"),patch.object(m,"download_clip",return_value=None) as validate:
             self.assertEqual(list(m.targeted_clips(set(),set(),None,random.Random(),float('inf'))),[])
@@ -86,6 +86,16 @@ class Refill(unittest.TestCase):
         self.assertIsNone(m.parse(p,'carrying a bucket',True))
         p['title']='File:Robot carrying a box.webm'
         self.assertIsNone(m.parse(p,'carrying a box',True))
+
+    def test_nonhuman_action(self):
+        p=page("Spotted_eagle_rays_swimming_by.webm")
+        p["imageinfo"][0]["mime"]="video/webm"
+        self.assertIsNone(m.parse(p,"swimming",video=True))
+        p["imageinfo"][0]["extmetadata"]["ImageDescription"]={"value":"A man filmed these rays"}
+        self.assertIsNone(m.parse(p,"swimming",video=True))
+        p["title"]="File:Swimming.webm"
+        p["imageinfo"][0]["extmetadata"]["ImageDescription"]={"value":"A swimmer swimming in a pool"}
+        self.assertIsNotNone(m.parse(p,"swimming",video=True))
 
     def test_intransitive(self):
         clips=[(v,'','ipa',i,Path(str(i)),None) for i,v in enumerate(m.INTRANSITIVE[:6])]

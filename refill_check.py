@@ -58,6 +58,10 @@ def accepts(image, target, video=False):
     alternatives = ['a drawing or cartoon','a logo, text or diagram','a blurry picture','a naked person',
                     'a weapon or a violent scene','an unrelated object','a crowd of people']
     if video:
+        activity = target.split()[0]
+        alternatives += ['a wild animal '+activity, 'a fish '+activity, 'a bird '+activity,
+                         'a dog '+activity, 'an underwater wildlife documentary',
+                         'an animal in a zoo', 'an animated character '+activity]
         alternatives += ['an empty scene without a person', 'a closeup of an object with no human action',
                          'an animal doing a trick', 'a static photo of an object']
     if not video:
