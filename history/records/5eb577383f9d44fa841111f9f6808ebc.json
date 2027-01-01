@@ -21,6 +21,7 @@
     "stock:6789576"
   ],
   "photo_attribution": [],
+  "reason": "Verified stock clip unavailable: 40318168",
   "script": [
     {
       "action": "real",
@@ -218,7 +219,7 @@
     "i am repairing a bike",
     "i am sanding a piece of wood"
   ],
-  "status": "reserved",
+  "status": "asset_unavailable",
   "theme": "Workshop tasks",
   "topic_key": "topic:workshop tasks",
   "topic_reuse": false,

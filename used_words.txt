@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 363 entries. Historical records without word metadata: 29
+# 375 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -7,6 +7,8 @@ anchor
 apple
 arctic fox
 armchair
+assembling
+assembling furniture
 avocado
 backpack
 bagel
@@ -35,6 +37,8 @@ car
 carrot
 carrying
 carrying a potted plant
+carving
+carving wood
 cheesecake
 chinchilla
 chopping
@@ -79,6 +83,8 @@ door
 drawing
 drawing in a sketchbook
 dress
+drilling
+drilling into wood
 drink
 drinking
 drinking a glass of milk
@@ -209,6 +215,8 @@ playing
 playing the piano
 pliers
 polar bear
+polishing
+polishing a shoe
 pouring
 pouring coffee
 pouring the tea
@@ -228,6 +236,8 @@ reading a book
 red panda
 reindeer
 remote control
+repairing
+repairing a bike
 riding
 riding a horse
 rocking chair
@@ -239,6 +249,8 @@ running
 running on the track
 sailing
 sailing at sea
+sanding
+sanding a piece of wood
 sawing
 sawing wood
 scissors
