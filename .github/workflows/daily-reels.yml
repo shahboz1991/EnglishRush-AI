@@ -1,6 +1,7 @@
 name: EnglishRush - Daily Reel Generation
 # Prepare four evening slots and the next day's 01:00 and 03:00 at 08:00 Asia/Dushanbe (03:00 UTC).
 # Generation is separate from publication and never uses Instagram credentials.
+# Targeted recovery push: only action1, naming3, action2 and vocabulary for the current batch; normal schedules unchanged.
 # 2027-01-01: regenerate the two unclaimed previews with seven questions and six reveals; schedules unchanged.
 on:
   schedule:
@@ -51,8 +52,8 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        category: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') && '["naming1","naming2"]' || github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["naming1","action1","naming2","naming3","action2","vocabulary"]') }}
-        offset: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews'))) && '[0]' || '[0,1,2,3,4,5,6]') }}
+        category: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush recover four missing slots') && '["action1","naming3","action2","vocabulary"]' || github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') && '["naming1","naming2"]' || github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["naming1","action1","naming2","naming3","action2","vocabulary"]') }}
+        offset: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') || startsWith(github.event.head_commit.message, 'EnglishRush recover four missing slots')))) && '[0]' || '[0,1,2,3,4,5,6]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
