@@ -3,6 +3,7 @@
   "content_sha256": "78eb96de5bcb534da019cbf7a2a33687d80676fdd2c30ef393109c56a7be7e4e",
   "created_at": "2027-01-01T03:31:31.520580+00:00",
   "day": "2027-01-01",
+  "generated_at": "2027-01-01T03:31:54.612609+00:00",
   "id": "a34f671407d448239297ff64f8041642",
   "image_sequence": [
     "photo:40046466",
@@ -163,10 +164,11 @@
   ],
   "semantic_sha256": "7ce695573eb34b0f80c05cfc42bc75d0f4d5f8f925953e42ecd72e27cee6c16d",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Everyday transportation",
   "topic_key": "topic:everyday transportation",
   "topic_reuse": false,
+  "video_sha256": "67f5d9d21b1a553d9b38df8d01e20eed51487eccb0c89871cee6e2a18c315c9d",
   "visual_fingerprints": {
     "photo:1995898": [
       "9fae286c9c468365"

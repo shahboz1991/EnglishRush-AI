@@ -1,7 +1,8 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 334 entries. Historical records without word metadata: 29
+# 340 entries. Historical records without word metadata: 29
 adding
 adding salt
+airplane
 apple
 armchair
 avocado
@@ -11,6 +12,7 @@ balancing
 balancing on a tightrope
 bananas
 barbell
+bicycle
 blackberry
 blanket
 blazer
@@ -23,6 +25,8 @@ brownie
 brushing
 brushing with a toothbrush
 bumper
+bus
+car
 carrot
 carrying
 carrying a potted plant
@@ -290,12 +294,14 @@ toast
 toothbrush
 tossing
 tossing a ball
+train
 training
 training with weights
 treadmill
 trimming
 trimming a bush
 trowel
+truck
 tweezers
 tying
 tying my shoelaces
