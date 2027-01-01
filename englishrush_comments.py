@@ -17,7 +17,7 @@ ACCOUNT="englishrush.daily"
 UTC=dt.timezone.utc
 NOW=dt.datetime.now(UTC)
 MAX_REPLIES=1 if MODE=="test" else 5
-MARKER=re.compile(r"^EnglishRush \| (\d{4}-\d{2}-\d{2}) \| (vocab|grammar|phrases|grammar2|quiz2|quiz|wordlist)$")
+MARKER=re.compile(r"^EnglishRush \| (\d{4}-\d{2}-\d{2}) \| (vocab|grammar|phrases|grammar2|quiz2|quiz|wordlist|naming1|naming2|naming3|action1|action2|vocabulary)$")
 
 class MetaError(Exception):
     def __init__(self,status,code,subcode):
@@ -148,6 +148,61 @@ def choose(comment,marker,key):
     i=int(hashlib.sha256(str(comment["id"]).encode()).hexdigest()[:8],16)%len(options)
     return options[i]
 
+
+# One relevant author question per current Reel; never reveal the answer.
+QUESTION_START=dt.datetime(2026,12,31,19,0,tzinfo=UTC)  # Jan 1, 2027 in Dushanbe
+QUESTIONS={
+    "naming": ["What is the seventh word?", "How many of the seven words did you know?", "Can you name the last picture in English?", "Which of these words was new to you?"],
+    "action": ["How many actions could you name in English?", "Which action was hardest to describe?", "Can you describe one of these actions in your own words?"],
+    "vocabulary": ["Which word was new to you today?", "How many words did you already know?", "Can you use one of today's words in a sentence?"],
+    "other": ["Did you learn any new words today?", "Which word was most useful to you?", "What did you learn from this lesson?"],
+}
+
+def author_question(media):
+    caption=media.get("caption") or ""
+    marker=MARKER.fullmatch(caption.split("\n",1)[0])
+    kind=marker.group(2) if marker else "other"
+    if kind.startswith("naming"): kind="naming"
+    elif kind.startswith("action"): kind="action"
+    options=QUESTIONS.get(kind,QUESTIONS["other"])
+    i=int(hashlib.sha256(str(media["id"]).encode()).hexdigest()[:8],16)%len(options)
+    return options[i]
+
+def ask_author_questions(media):
+    writes=0
+    for m in sorted(media,key=lambda x:x.get("timestamp") or ""):
+        ts=time_of(m.get("timestamp"))
+        mid=str(m.get("id",""))
+        if not ts or ts<QUESTION_START or NOW-ts>dt.timedelta(days=7) or not mid.isdigit() or m.get("media_product_type")!="REELS":
+            continue
+        if writes >= (1 if MODE=="test_questions" else 2):
+            break
+        message=author_question(m)
+        comments,complete=pages(mid+"/comments","id,text,username,from,timestamp",limit=50,max_pages=10)
+        # Incomplete/ambiguous reads must never result in another write.
+        if not complete or any((own(c) and "?" in (c.get("text") or "")) or (c.get("text") or "").strip()==message for c in comments):
+            continue
+        if MODE not in {"auto","test_questions"}:
+            print("Author question eligible (read-only)",flush=True)
+            continue
+        try:
+            result=api(mid+"/comments",{"message":message},method="POST")
+            cid=str(result.get("id",""))
+            if not cid.isdigit():
+                print("Author question outcome uncertain; no additional writes this run",flush=True)
+                return False
+            check=api(cid,{"fields":"id,text"})
+            if str(check.get("id"))!=cid or check.get("text")!=message:
+                print("Author question confirmation unavailable; no additional writes this run",flush=True)
+                return False
+        except MetaError as e:
+            print("Author question stopped: "+str(e),flush=True)
+            return False
+        writes+=1
+        print("Author question confirmed on media "+mid+"; comment ID "+cid+"; "+message,flush=True)
+    print(f"Author questions confirmed: {writes}",flush=True)
+    return True
+
 def main():
     if not TOKEN or not UID.isdigit() or REPO!="shahboz1991/EnglishRush-AI":
         raise SystemExit("Missing or incorrect EnglishRush configuration")
@@ -166,9 +221,13 @@ def main():
             print("Comment scope not returned; checking actual comment access",flush=True)
     except MetaError:
         print("Permission list not available for this token; checking actual comment access",flush=True)
-    media,_=pages(UID+"/media","id,caption,timestamp",limit=25,max_pages=4)
+    media,_=pages(UID+"/media","id,caption,timestamp,media_product_type",limit=25,max_pages=4)
     if not media:
         print("No media available",flush=True)
+        return
+    if not ask_author_questions(media):
+        return
+    if MODE=="test_questions":
         return
     candidates=[]
     checked=0
