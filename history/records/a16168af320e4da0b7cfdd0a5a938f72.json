@@ -23,7 +23,10 @@
     "stock:7299370",
     "stock:8627659"
   ],
+  "instagram_media_id": "17917547508571001",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2027-01-01T10:42:17.114394+00:00",
   "script": [
     {
       "action": "real",
@@ -221,7 +224,7 @@
     "i am whistling a tune",
     "i am winking at the camera"
   ],
-  "status": "publishing",
+  "status": "published",
   "theme": "Expressions and gestures",
   "topic_key": "topic:expressions and gestures",
   "topic_reuse": false,
