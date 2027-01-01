@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 342 entries. Historical records without word metadata: 29
+# 349 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -92,9 +92,11 @@ ferret
 fishing
 fishing in the ocean
 flowerpots
+fog
 folding
 folding a paper plane
 folding the clothes
+frost
 gardening gloves
 gerbil
 giant panda
@@ -105,6 +107,7 @@ growing
 growing a flower
 guava
 guinea pig
+hailstones
 hammer
 hammering
 hammering a nail
@@ -143,6 +146,7 @@ knitting with yarn
 koala
 lamp
 laundry basket
+lightning
 looking
 looking at a book
 lychee
@@ -200,6 +204,7 @@ pouring the tea
 pouring water on flowers
 pruning shears
 rabbit
+rainbow
 raincoat
 rake
 raking
@@ -265,6 +270,7 @@ spraying
 spraying paint on a canvas
 squeezing
 squeezing a lemon
+star trails
 steering wheel
 stirring
 stirring the soup
@@ -294,6 +300,7 @@ tiger
 tiramisu
 toast
 toothbrush
+tornado
 tossing
 tossing a ball
 train

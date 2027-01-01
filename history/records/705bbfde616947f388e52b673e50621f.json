@@ -3,6 +3,7 @@
   "content_sha256": "f6ba60ee6339423d6d3946e6635e3bec5e8323bb0584caac1146656544e1dc11",
   "created_at": "2027-01-01T03:49:11.548294+00:00",
   "day": "2027-01-02",
+  "generated_at": "2027-01-01T03:49:40.896599+00:00",
   "id": "705bbfde616947f388e52b673e50621f",
   "image_sequence": [
     "photo:830829",
@@ -189,10 +190,11 @@
   ],
   "semantic_sha256": "1fca87756760b9c1a86ba310b39b0969a580183d27c7bbee4cafe7670cfebd29",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Weather",
   "topic_key": "topic:weather",
   "topic_reuse": false,
+  "video_sha256": "9fd41e026950718cd844dd2fc35dd4abbafb6784f2fdf1cf34dd7d01a178746e",
   "visual_fingerprints": {
     "photo:14731535": [
       "36496138491b135a"
