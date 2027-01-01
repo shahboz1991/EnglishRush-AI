@@ -3,6 +3,7 @@
   "content_sha256": "dc7b837c61c70b233bcab837dd15e67441c2d2292650083b1c5bfcfd2a414f22",
   "created_at": "2027-01-01T03:49:18.011238+00:00",
   "day": "2027-01-03",
+  "generated_at": "2027-01-01T03:49:43.612082+00:00",
   "id": "e9624d2b8b5e49d2b939dd02a00e2a41",
   "image_sequence": [
     "photo:2268744",
@@ -189,10 +190,11 @@
   ],
   "semantic_sha256": "f187b387f1f7a985a8239ca747281da684b82a93a7a7a97635487517e1b2026b",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "At the harbor",
   "topic_key": "topic:at the harbor",
   "topic_reuse": false,
+  "video_sha256": "ea73c6aff563e06c293c275cb152bee999a7290f92b3602f77289de86d9ddd3c",
   "visual_fingerprints": {
     "photo:10409442": [
       "0000000041000000"
