@@ -966,6 +966,44 @@
   "theme": "African wildlife + Forest animals",
   "topic_key": "topic:african wildlife+forest animals",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:11054766": [
+      "cecee6727332e839"
+    ],
+    "photo:13176694": [
+      "0f19b185cc2cbd2d"
+    ],
+    "photo:13709420": [
+      "2f3343cf93072327"
+    ],
+    "photo:14965602": [
+      "cf9359757868b96f"
+    ],
+    "photo:15913113": [
+      "2d0f1c78eaeeb463"
+    ],
+    "photo:16907661": [
+      "e08038c0e6e4474f"
+    ],
+    "photo:19813246": [
+      "23f694bc6c7cfcea"
+    ],
+    "photo:27046669": [
+      "f5c94e1d35d43890"
+    ],
+    "photo:30537732": [
+      "d85a7bb1c9c87c4c"
+    ],
+    "photo:33999985": [
+      "34b24aa8e4741c4e"
+    ],
+    "photo:860613": [
+      "0f07474d23034343"
+    ],
+    "photo:9037727": [
+      "0f0f0d0f0f0f0f0f"
+    ]
+  },
   "words": [
     "badger",
     "deer",
