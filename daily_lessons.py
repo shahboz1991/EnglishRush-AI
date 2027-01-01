@@ -451,6 +451,20 @@ PHOTO_CROPS = {
     5128109:(.14,.10,.94,.88), 5594294:(.02,.15,.98,.98),
     6193928:(0,.12,1,.88), 5931186:(.08,.15,.92,.91),
 }
+
+# Broad beginner vocabulary: manually selected subject-specific stock photos.
+OBJECT_TOPICS += [
+    ("Everyday home objects", [("Pillow","ˈpɪloʊ",3755585),("Blanket","ˈblæŋkət",4886902),("Clock","klɑk",8327632),("Mirror","ˈmɪrər",5010207),("Door","dɔr",13458970),("Window","ˈwɪndoʊ",17966851)]),
+    ("Everyday transportation", [("Car","kɑr",40046466),("Bus","bʌs",2942172),("Train","treɪn",1995898),("Airplane","ˈɛrpleɪn",40331093),("Truck","trʌk",27099096),("Bicycle","ˈbaɪsɪkəl",28237106)]),
+]
+
+# The owner rejected the original two previews. Do not fall back to an
+# unrelated topic for these exact slots; permanent uniqueness still applies.
+OWNER_TOPIC_REPLACEMENTS = {
+    ("2027-01-01","naming1"): "Everyday home objects",
+    ("2027-01-01","naming2"): "Everyday transportation",
+}
+
 def object_lesson(kind,i):
     index=(2*i+{"vocab":0,"phrases":1,"grammar":3,"grammar2":4}[kind])%len(OBJECT_TOPICS)
     theme,items=OBJECT_TOPICS[index]
@@ -1338,6 +1352,8 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
                 continue
             if scenes is None: continue
             if preview_theme and scenes[0].get("theme")!=preview_theme: continue
+            replacement_theme=OWNER_TOPIC_REPLACEMENTS.get((day.isoformat(),kind))
+            if replacement_theme and scenes[0].get("theme")!=replacement_theme: continue
             key=history.topic_key({"script":scenes,"theme":scenes[0].get("theme")})
             if not reuse: checked.add(key)
             # No repeated themes during first pass. A second pass may reuse
