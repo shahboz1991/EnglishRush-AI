@@ -167,6 +167,26 @@
   "theme": "Everyday home objects",
   "topic_key": "topic:everyday home objects",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:13458970": [
+      "b969b999bf3d4f47"
+    ],
+    "photo:17966851": [
+      "1e382a3a7aaa2c75"
+    ],
+    "photo:3755585": [
+      "00050901c1c98705"
+    ],
+    "photo:4886902": [
+      "0303f87b1e8be1b6"
+    ],
+    "photo:5010207": [
+      "c7c3c4ccf9f5c698"
+    ],
+    "photo:8327632": [
+      "0bd9d9594d5d5e2a"
+    ]
+  },
   "words": [
     "blanket",
     "clock",
