@@ -193,6 +193,29 @@
   "theme": "Weather",
   "topic_key": "topic:weather",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:14731535": [
+      "36496138491b135a"
+    ],
+    "photo:14925676": [
+      "0b070f6743df2b29"
+    ],
+    "photo:2226190": [
+      "71331b171f596319"
+    ],
+    "photo:34429004": [
+      "1753973529a66364"
+    ],
+    "photo:35462229": [
+      "6362616366030602"
+    ],
+    "photo:830829": [
+      "00130605a8ce8d04"
+    ],
+    "photo:9345986": [
+      "1f1b1b1f1f0f0f0f"
+    ]
+  },
   "words": [
     "fog",
     "frost",
