@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 406 entries. Historical records without word metadata: 29
+# 418 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -45,6 +45,8 @@ cheesecake
 chinchilla
 chopping
 chopping wood
+clapping
+clapping my hands
 cleaning
 cleaning my face
 cleaning the floor
@@ -142,6 +144,8 @@ hiking with a backpack
 hippopotamus
 horse
 hubcap
+hugging
+hugging someone
 inflating
 inflating a balloon
 iron
@@ -167,6 +171,8 @@ knitting
 knitting with yarn
 koala
 lamp
+laughing
+laughing out loud
 laundry basket
 life ring
 lighthouse
@@ -192,6 +198,8 @@ muffin
 musk ox
 nail file
 nightstand
+nodding
+nodding my head
 oatmeal
 omelet
 orangutan
@@ -389,8 +397,12 @@ watering the plants
 weaving
 weaving on a loom
 whisk
+whistling
+whistling a tune
 window
 windshield
+winking
+winking at the camera
 wiping
 wiping the table
 wolf

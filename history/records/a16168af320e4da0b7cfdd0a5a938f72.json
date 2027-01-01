@@ -3,6 +3,7 @@
   "content_sha256": "dfa6435aae7a10963e5374263b7d806cc1dc3e721c4889b0a28d40d75eda2522",
   "created_at": "2027-01-01T05:51:21.549904+00:00",
   "day": "2027-01-01",
+  "generated_at": "2027-01-01T05:52:06.447332+00:00",
   "id": "a16168af320e4da0b7cfdd0a5a938f72",
   "image_sequence": [
     "stock:4586951",
@@ -218,10 +219,11 @@
     "i am whistling a tune",
     "i am winking at the camera"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Expressions and gestures",
   "topic_key": "topic:expressions and gestures",
   "topic_reuse": false,
+  "video_sha256": "9b210a90eba15c012534e0088abe97536becbeab1b012446395930ba0e586121",
   "visual_fingerprints": {
     "stock:4277463": [
       "0fadbd9959393731",
