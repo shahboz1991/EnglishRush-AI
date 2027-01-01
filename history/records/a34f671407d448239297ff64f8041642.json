@@ -375,6 +375,29 @@
   "theme": "Everyday transportation",
   "topic_key": "topic:everyday transportation",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:12036802": [
+      "279a687790e22326"
+    ],
+    "photo:1995898": [
+      "9fae286c9c468365"
+    ],
+    "photo:27099096": [
+      "0f3fc7c9c9eb1f0f"
+    ],
+    "photo:28237106": [
+      "07070f276b718707"
+    ],
+    "photo:2942172": [
+      "4b53713313386169"
+    ],
+    "photo:40046466": [
+      "99994cced290f800"
+    ],
+    "photo:40331093": [
+      "1f3f7ff3f7ffffff"
+    ]
+  },
   "words": [
     "airplane",
     "bicycle",
