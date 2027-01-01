@@ -1,0 +1,983 @@
+{
+  "category": "vocabulary",
+  "content_sha256": "34314ec59ecd8e6e9c458e307129d4468f73d5d4d901d18f0c18c04fc3954740",
+  "created_at": "2027-01-01T05:51:12.143602+00:00",
+  "day": "2027-01-02",
+  "id": "4b4b4fc01e9d4d1e96959e608bb98a65",
+  "image_sequence": [
+    "photo:16907661",
+    "photo:19813246",
+    "photo:13709420",
+    "photo:13176694",
+    "photo:9037727",
+    "photo:14965602",
+    "photo:27046669",
+    "photo:860613",
+    "photo:11054766",
+    "photo:30537732",
+    "photo:15913113",
+    "photo:33999985"
+  ],
+  "images": [
+    "photo:11054766",
+    "photo:13176694",
+    "photo:13709420",
+    "photo:14965602",
+    "photo:15913113",
+    "photo:16907661",
+    "photo:19813246",
+    "photo:27046669",
+    "photo:30537732",
+    "photo:33999985",
+    "photo:860613",
+    "photo:9037727"
+  ],
+  "photo_attribution": [
+    {
+      "id": 16907661,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/lion-resting-on-a-rock-16907661/",
+      "word": "Lion"
+    },
+    {
+      "id": 19813246,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/elephant-close-up-19813246/",
+      "word": "Elephant"
+    },
+    {
+      "id": 13709420,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/photo-of-a-giraffe-13709420/",
+      "word": "Giraffe"
+    },
+    {
+      "id": 13176694,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/photo-of-a-zebra-13176694/",
+      "word": "Zebra"
+    },
+    {
+      "id": 9037727,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/a-hippopotamus-on-the-water-9037727/",
+      "word": "Hippopotamus"
+    },
+    {
+      "id": 14965602,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/portrait-of-rhinoceros-14965602/",
+      "word": "Rhinoceros"
+    },
+    {
+      "id": 27046669,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/fox-on-ground-27046669/",
+      "word": "Fox"
+    },
+    {
+      "id": 860613,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/deer-860613/",
+      "word": "Deer"
+    },
+    {
+      "id": 11054766,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-a-squirrel-on-a-branch-11054766/",
+      "word": "Squirrel"
+    },
+    {
+      "id": 30537732,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/serene-wolf-in-natural-habitat-close-up-30537732/",
+      "word": "Wolf"
+    },
+    {
+      "id": 15913113,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/a-badger-in-a-zoo-15913113/",
+      "word": "Badger"
+    },
+    {
+      "id": 33999985,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/hedgehog-in-natural-habitat-with-mossy-rocks-33999985/",
+      "word": "Hedgehog"
+    }
+  ],
+  "script": [
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 1,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Lion.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 2,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Elephant.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 3,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Giraffe.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 4,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Zebra.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 5,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Hippopotamus.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 6,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Rhinoceros.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 7,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Fox.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 8,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Deer.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 9,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Squirrel.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 10,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Wolf.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 11,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Badger.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 12,
+      "theme": "African wildlife + Forest animals",
+      "voice": "Hedgehog.",
+      "wordlist": [
+        [
+          "Lion",
+          "ˈlaɪən",
+          16907661
+        ],
+        [
+          "Elephant",
+          "ˈɛləfənt",
+          19813246
+        ],
+        [
+          "Giraffe",
+          "dʒəˈræf",
+          13709420
+        ],
+        [
+          "Zebra",
+          "ˈzibrə",
+          13176694
+        ],
+        [
+          "Hippopotamus",
+          "ˌhɪpəˈpɑtəməs",
+          9037727
+        ],
+        [
+          "Rhinoceros",
+          "raɪˈnɑsərəs",
+          14965602
+        ],
+        [
+          "Fox",
+          "fɑks",
+          27046669
+        ],
+        [
+          "Deer",
+          "dɪr",
+          860613
+        ],
+        [
+          "Squirrel",
+          "ˈskwɜrəl",
+          11054766
+        ],
+        [
+          "Wolf",
+          "wʊlf",
+          30537732
+        ],
+        [
+          "Badger",
+          "ˈbædʒər",
+          15913113
+        ],
+        [
+          "Hedgehog",
+          "ˈhɛdʒhɑɡ",
+          33999985
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "2f23f4e572a599b503cdf548a1730125d3473dc304ebaa6ea17863f9b1d6517b",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "African wildlife + Forest animals",
+  "topic_key": "topic:african wildlife+forest animals",
+  "topic_reuse": false,
+  "words": [
+    "badger",
+    "deer",
+    "elephant",
+    "fox",
+    "giraffe",
+    "hedgehog",
+    "hippopotamus",
+    "lion",
+    "rhinoceros",
+    "squirrel",
+    "wolf",
+    "zebra"
+  ]
+}
