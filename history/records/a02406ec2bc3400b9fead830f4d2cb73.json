@@ -222,6 +222,38 @@
   "theme": "Everyday simple actions",
   "topic_key": "topic:everyday simple actions",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:4820377": [
+      "0f0f9f9fa74c5f3f",
+      "244d8e9d9f4c696f",
+      "264c8d9e9d436d6f"
+    ],
+    "stock:7702049": [
+      "0d8d0d3d979d8d8d",
+      "0d8d0d3da7cd8d8d",
+      "0d0d0d35354d0d8d"
+    ],
+    "stock:8496755": [
+      "07393968ec8d19c2",
+      "377379d9f83f1717",
+      "1f1f3f3f3f1f3f1f"
+    ],
+    "stock:9149557": [
+      "31b252263615153d",
+      "33b34b2b1614153d",
+      "0c0c64b42b2b3b3f"
+    ],
+    "stock:9462907": [
+      "1280727371636799",
+      "622027c7f19b0f31",
+      "4e45e4713fa36f33"
+    ],
+    "stock:9823140": [
+      "171e2536624ac3c9",
+      "37160d24624243cb",
+      "37160333324245cd"
+    ]
+  },
   "words": [
     "plugging in my charger",
     "ringing the doorbell",
