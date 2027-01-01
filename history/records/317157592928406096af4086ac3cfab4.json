@@ -1,0 +1,262 @@
+{
+  "category": "naming3",
+  "content_sha256": "dd7aea2de99244a1d9ebe2db906a79c0cc35ac3e092b469cce0b0b2fa7caec2d",
+  "created_at": "2027-01-01T12:51:11.899652+00:00",
+  "day": "2027-01-02",
+  "id": "317157592928406096af4086ac3cfab4",
+  "image_sequence": [
+    "photo:15213501",
+    "photo:33975375",
+    "photo:3972703",
+    "photo:296359",
+    "photo:12167653",
+    "photo:36548678",
+    "photo:36128264"
+  ],
+  "images": [
+    "photo:12167653",
+    "photo:15213501",
+    "photo:296359",
+    "photo:33975375",
+    "photo:36128264",
+    "photo:36548678",
+    "photo:3972703"
+  ],
+  "photo_attribution": [
+    {
+      "id": 15213501,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/broom-by-the-wall-15213501/",
+      "word": "Broom"
+    },
+    {
+      "id": 33975375,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/clean-mop-against-plain-wall-interior-setting-33975375/",
+      "word": "Mop"
+    },
+    {
+      "id": 3972703,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/dust-pan-and-brush-3972703/",
+      "word": "Dustpan"
+    },
+    {
+      "id": 296359,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/a-bucket-on-the-sand-296359/",
+      "word": "Bucket"
+    },
+    {
+      "id": 12167653,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/photo-of-a-vacuum-cleaner-12167653/",
+      "word": "Vacuum cleaner"
+    },
+    {
+      "id": 36548678,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-vintage-wooden-scrubbing-brush-36548678/",
+      "word": "Scrub brush"
+    },
+    {
+      "id": 36128264,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/yellow-sponge-in-copper-pan-with-dramatic-shadows-36128264/",
+      "word": "Sponge"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "brum",
+      "main": "Broom",
+      "min": 5.0,
+      "object_photo": 15213501,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "brum",
+      "main": "Broom",
+      "min": 2.0,
+      "object_photo": 15213501,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "Broom."
+    },
+    {
+      "ipa": "mɑp",
+      "main": "Mop",
+      "min": 5.0,
+      "object_photo": 33975375,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "mɑp",
+      "main": "Mop",
+      "min": 2.0,
+      "object_photo": 33975375,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "Mop."
+    },
+    {
+      "ipa": "ˈdʌstpæn",
+      "main": "Dustpan",
+      "min": 5.0,
+      "object_photo": 3972703,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdʌstpæn",
+      "main": "Dustpan",
+      "min": 2.0,
+      "object_photo": 3972703,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "Dustpan."
+    },
+    {
+      "ipa": "ˈbʌkət",
+      "main": "Bucket",
+      "min": 5.0,
+      "object_photo": 296359,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbʌkət",
+      "main": "Bucket",
+      "min": 2.0,
+      "object_photo": 296359,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "Bucket."
+    },
+    {
+      "ipa": "ˈvækjum ˈklinər",
+      "main": "Vacuum cleaner",
+      "min": 5.0,
+      "object_photo": 12167653,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈvækjum ˈklinər",
+      "main": "Vacuum cleaner",
+      "min": 2.0,
+      "object_photo": 12167653,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "Vacuum cleaner."
+    },
+    {
+      "ipa": "skrʌb brʌʃ",
+      "main": "Scrub brush",
+      "min": 5.0,
+      "object_photo": 36548678,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "skrʌb brʌʃ",
+      "main": "Scrub brush",
+      "min": 2.0,
+      "object_photo": 36548678,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "Scrub brush."
+    },
+    {
+      "comment_question": true,
+      "ipa": "spʌndʒ",
+      "main": "Sponge",
+      "min": 5.0,
+      "object_photo": 36128264,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "spʌndʒ",
+      "main": "Sponge",
+      "min": 3.0,
+      "object_photo": 36128264,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Cleaning supplies",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "78a01b833d6284cda4e6498089c73b7ad6e455e34287a5450e9efd6fd97bc5b6",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Cleaning supplies",
+  "topic_key": "topic:cleaning supplies",
+  "topic_reuse": false,
+  "words": [
+    "broom",
+    "bucket",
+    "dustpan",
+    "mop",
+    "scrub brush",
+    "sponge",
+    "vacuum cleaner"
+  ]
+}
