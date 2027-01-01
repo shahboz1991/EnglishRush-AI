@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 341 entries. Historical records without word metadata: 29
+# 342 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -156,6 +156,7 @@ measuring with a ruler
 milking
 milking a cow
 mirror
+motorcycle
 moving
 moving a chess piece
 muffin
