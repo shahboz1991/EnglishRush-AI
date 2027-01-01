@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 328 entries. Historical records without word metadata: 29
+# 334 entries. Historical records without word metadata: 29
 adding
 adding salt
 apple
@@ -12,6 +12,7 @@ balancing on a tightrope
 bananas
 barbell
 blackberry
+blanket
 blazer
 blowing
 blowing bubbles
@@ -36,6 +37,7 @@ cleaning the patio
 cleaning the window
 climbing
 climbing a ladder
+clock
 clothes dryer
 clothespin
 collecting
@@ -64,6 +66,7 @@ diving into a pool
 doing
 doing push ups
 donkey
+door
 drawing
 drawing in a sketchbook
 dress
@@ -147,6 +150,7 @@ measuring
 measuring with a ruler
 milking
 milking a cow
+mirror
 moving
 moving a chess piece
 muffin
@@ -178,6 +182,7 @@ petting a cat
 photographing
 photographing a landscape
 pig
+pillow
 pineapple
 pipe wrench
 playing
@@ -319,6 +324,7 @@ watering the plants
 weaving
 weaving on a loom
 whisk
+window
 windshield
 wombat
 wrapping

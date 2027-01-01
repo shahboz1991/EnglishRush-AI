@@ -3,6 +3,7 @@
   "content_sha256": "a2c8b1a50ad9e199eab7867f4cff00dbb994d550d92e56a1454eeef0e55bb8a4",
   "created_at": "2027-01-01T03:31:02.254648+00:00",
   "day": "2027-01-01",
+  "generated_at": "2027-01-01T03:31:26.663410+00:00",
   "id": "ea2d27b0e15c4327872bfd0107e627c8",
   "image_sequence": [
     "photo:3755585",
@@ -163,10 +164,11 @@
   ],
   "semantic_sha256": "1f999e3e5208a683b3b953af591152e3905f7d18c98f0ad12d3cf3cfe0c33577",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Everyday home objects",
   "topic_key": "topic:everyday home objects",
   "topic_reuse": false,
+  "video_sha256": "fd7c1c6dec231458d051f757acb1128977a34e1aedefa05369cdf10336e93d39",
   "visual_fingerprints": {
     "photo:13458970": [
       "b969b999bf3d4f47"
