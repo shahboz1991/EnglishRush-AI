@@ -708,5 +708,76 @@
         "description": "carving wood"
       }
     ]
+  },
+  {
+    "theme": "Everyday simple actions",
+    "items": [
+      {
+        "id": 8496755,
+        "source": "https://www.pexels.com/video/man-zipping-his-jacket-8496755/",
+        "verb": "zipping",
+        "object": "up my jacket",
+        "ipa": "ˈzɪpɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "25",
+        "description": "Man zipping jacket."
+      },
+      {
+        "id": 9462907,
+        "source": "https://www.pexels.com/video/a-person-wiping-a-table-with-a-cloth-9462907/",
+        "verb": "wiping",
+        "object": "the table",
+        "ipa": "ˈwaɪpɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "23.98",
+        "description": "Hand wiping table with cloth."
+      },
+      {
+        "id": 9823140,
+        "source": "https://www.pexels.com/video/close-up-on-washing-tomatoes-in-sink-9823140/",
+        "verb": "rinsing",
+        "object": "the tomatoes",
+        "ipa": "ˈrɪnsɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Hands rinsing tomatoes under running water."
+      },
+      {
+        "id": 9149557,
+        "source": "https://www.pexels.com/video/a-person-stacking-paper-cups-9149557/",
+        "verb": "stacking",
+        "object": "paper cups",
+        "ipa": "ˈstækɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Hands stacking paper cups."
+      },
+      {
+        "id": 4820377,
+        "source": "https://www.pexels.com/video/close-up-view-of-person-plugging-a-cable-charger-into-a-laptop-4820377/",
+        "verb": "plugging",
+        "object": "in my charger",
+        "ipa": "ˈplʌɡɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "29.97",
+        "description": "Hand plugging charging cable into laptop."
+      },
+      {
+        "id": 7702049,
+        "source": "https://www.pexels.com/video/person-ringing-the-doorbell-7702049/",
+        "verb": "ringing",
+        "object": "the doorbell",
+        "ipa": "ˈrɪŋɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "25",
+        "description": "Hand pressing doorbell button."
+      }
+    ]
   }
 ]

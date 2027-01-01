@@ -10,9 +10,25 @@ class ReserveTests(unittest.TestCase):
         self.assertEqual(sum(c.startswith("action") for _,c in slots),14)
         self.assertIn((batch+dt.timedelta(days=7),"vocabulary"),slots)
     def test_new_source_ids(self):
-        self.assertEqual(len(d.EXTRA_STOCK),60)
-        self.assertEqual(len(set(sum(d.STOCK_IDS.values(),[]))),96)
+        self.assertGreaterEqual(len(d.EXTRA_STOCK),60)
+        self.assertEqual(len(d.EXTRA_STOCK),6*len(d.EXTRA_ACTIONS))
+        stock_ids=sum(d.STOCK_IDS.values(),[])
+        self.assertEqual(len(set(stock_ids)),len(stock_ids))
+        self.assertEqual(len(stock_ids),36+len(d.EXTRA_STOCK))
         self.assertTrue(all(x in d.STOCK_FILES for x in d.EXTRA_STOCK))
+    def test_beginner_reserve_pack(self):
+        group=next(g for g in d.EXTRA_ACTIONS if g["theme"]=="Everyday simple actions")
+        self.assertEqual(len(group["items"]),6)
+        self.assertEqual({a["verb"] for a in group["items"]},{"zipping","wiping","rinsing","stacking","plugging","ringing"})
+        day=dt.date(2027,1,1)
+        scenes=next(s for i in range(len(d.ACTION_TOPICS)) if (s:=d.lesson("action1",day,i)) and s[0]["theme"]==group["theme"])
+        self.assertEqual(len([x for x in scenes if x.get("answer")]),6)
+        naming=next(s for i in range(len(d.naming_catalog())) if (s:=d.new_naming_lesson("naming3",2,i)) and s[0]["theme"]=="Things at school")
+        self.assertEqual(len([x for x in naming if x.get("answer")]),6)
+        self.assertEqual(len([x for x in naming if x.get("comment_question")]),1)
+        self.assertIn("7. ❓",d.naming_caption(naming))
+        self.assertNotIn("Whiteboard",d.naming_caption(naming))
+        self.assertEqual(len(h.describe(naming)["words"]),7)
     def test_catalog_expansion(self):
         import theme_bank as t
         rows=t.catalog(d.OBJECT_TOPICS)[:len(t.BANK)+len(d.OBJECT_TOPICS)]

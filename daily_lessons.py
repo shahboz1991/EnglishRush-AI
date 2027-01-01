@@ -450,6 +450,8 @@ PHOTO_CROPS = {
     16329481:(.18,.10,.82,.90), 5238086:(.36,0,1,1),
     5128109:(.14,.10,.94,.88), 5594294:(.02,.15,.98,.98),
     6193928:(0,.12,1,.88), 5931186:(.08,.15,.92,.91),
+    7580909:(.22,.03,.80,.95), 3205479:(.44,.48,1,1),
+    5905441:(.25,.01,.91,.72), 7792533:(.18,.00,.92,1),
 }
 
 # Broad beginner vocabulary: manually selected subject-specific stock photos.
@@ -457,6 +459,9 @@ OBJECT_TOPICS += [
     ("Everyday home objects", [("Pillow","ˈpɪloʊ",3755585),("Blanket","ˈblæŋkət",4886902),("Clock","klɑk",8327632),("Mirror","ˈmɪrər",5010207),("Door","dɔr",13458970),("Window","ˈwɪndoʊ",17966851)]),
     ("Everyday transportation", [("Car","kɑr",40046466),("Bus","bʌs",2942172),("Train","treɪn",1995898),("Airplane","ˈɛrpleɪn",40331093),("Truck","trʌk",27099096),("Bicycle","ˈbaɪsɪkəl",28237106)]),
 ]
+
+# Beginner school objects: individually reviewed real stock photographs.
+OBJECT_TOPICS.append(("Things at school", [("Pen","pɛn",16665563),("Notebook","ˈnoʊtˌbʊk",8250997),("Folder","ˈfoʊldər",7580909),("Marker","ˈmɑrkər",3205479),("Stapler","ˈsteɪplər",6991328),("Clipboard","ˈklɪpˌbɔrd",7792533)]))
 
 # The owner rejected the original two previews. Do not fall back to an
 # unrelated topic for these exact slots; permanent uniqueness still applies.
@@ -538,6 +543,7 @@ NAMING_EXTRA = {
     "Everyday home objects": ("Lamp","læmp",19714779),
     "Everyday transportation": ("Motorcycle","ˈmoʊtərˌsaɪkəl",12036802),
     "Farm animals": ("Chicken","ˈtʃɪkən",15790276),
+    "Things at school": ("Whiteboard","ˈwaɪtˌbɔrd",5905441),
 }
 def naming_extra(theme,items,ordinal):
     import theme_bank
