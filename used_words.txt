@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 340 entries. Historical records without word metadata: 29
+# 341 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -141,6 +141,7 @@ kneading dough
 knitting
 knitting with yarn
 koala
+lamp
 laundry basket
 looking
 looking at a book
