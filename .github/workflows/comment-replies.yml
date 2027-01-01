@@ -45,6 +45,8 @@ jobs:
             MODE=auto
           elif [ "$EVENT" = push ] && [ "$COMMIT_MESSAGE" = "Enable EnglishRush comment replies with bounded live test" ]; then
             MODE=test
+          elif [ "$EVENT" = push ] && [ "$COMMIT_MESSAGE" = "Test author question on one recent Instagram Reel" ]; then
+            MODE=test_questions
           fi
           export MODE
           python englishrush_comments.py
