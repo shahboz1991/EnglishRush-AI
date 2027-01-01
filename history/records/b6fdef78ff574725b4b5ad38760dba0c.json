@@ -25,6 +25,8 @@
     "photo:7983661",
     "photo:9536009"
   ],
+  "instagram_media_id": "17983933770169151",
+  "permalink": null,
   "photo_attribution": [
     {
       "id": 15698527,
@@ -83,6 +85,7 @@
       "word": "Yacht"
     }
   ],
+  "published_at": "2027-01-01T16:01:48.052274+00:00",
   "script": [
     {
       "ipa": "ˈseɪlboʊt",
@@ -249,7 +252,7 @@
   ],
   "semantic_sha256": "8881c39bde1f307461a58ca6414d6aff0b3138383560eb4077a8efc14a6dc726",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Water transport",
   "topic_key": "topic:water transport",
   "topic_reuse": false,
