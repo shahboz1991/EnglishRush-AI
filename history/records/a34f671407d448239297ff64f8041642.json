@@ -1,9 +1,8 @@
 {
   "category": "naming2",
-  "content_sha256": "78eb96de5bcb534da019cbf7a2a33687d80676fdd2c30ef393109c56a7be7e4e",
-  "created_at": "2027-01-01T03:31:31.520580+00:00",
+  "content_sha256": "e0b98f93de5d86972b22f346ca93f46742876de3ed703b8dbde89bcdfef3de7b",
+  "created_at": "2027-01-01T03:44:20.795648+00:00",
   "day": "2027-01-01",
-  "generated_at": "2027-01-01T03:31:54.612609+00:00",
   "id": "a34f671407d448239297ff64f8041642",
   "image_sequence": [
     "photo:40046466",
@@ -11,9 +10,11 @@
     "photo:1995898",
     "photo:40331093",
     "photo:27099096",
-    "photo:28237106"
+    "photo:28237106",
+    "photo:12036802"
   ],
   "images": [
+    "photo:12036802",
     "photo:1995898",
     "photo:27099096",
     "photo:28237106",
@@ -30,7 +31,7 @@
       "object_photo": 40046466,
       "question": "What is this called?",
       "round": 1,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "What is this called?"
     },
@@ -42,7 +43,7 @@
       "object_photo": 40046466,
       "question": "What is this called?",
       "round": 1,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "Car."
     },
@@ -53,7 +54,7 @@
       "object_photo": 2942172,
       "question": "What is this called?",
       "round": 2,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "What is this called?"
     },
@@ -65,7 +66,7 @@
       "object_photo": 2942172,
       "question": "What is this called?",
       "round": 2,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "Bus."
     },
@@ -76,7 +77,7 @@
       "object_photo": 1995898,
       "question": "What is this called?",
       "round": 3,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "What is this called?"
     },
@@ -88,7 +89,7 @@
       "object_photo": 1995898,
       "question": "What is this called?",
       "round": 3,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "Train."
     },
@@ -99,7 +100,7 @@
       "object_photo": 40331093,
       "question": "What is this called?",
       "round": 4,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "What is this called?"
     },
@@ -111,7 +112,7 @@
       "object_photo": 40331093,
       "question": "What is this called?",
       "round": 4,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "Airplane."
     },
@@ -122,7 +123,7 @@
       "object_photo": 27099096,
       "question": "What is this called?",
       "round": 5,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "What is this called?"
     },
@@ -134,7 +135,7 @@
       "object_photo": 27099096,
       "question": "What is this called?",
       "round": 5,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "Truck."
     },
@@ -145,7 +146,7 @@
       "object_photo": 28237106,
       "question": "What is this called?",
       "round": 6,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "What is this called?"
     },
@@ -157,43 +158,229 @@
       "object_photo": 28237106,
       "question": "What is this called?",
       "round": 6,
-      "rounds": 6,
+      "rounds": 7,
       "theme": "Everyday transportation",
       "voice": "Bicycle."
+    },
+    {
+      "comment_question": true,
+      "ipa": "ˈmoʊtərˌsaɪkəl",
+      "main": "Motorcycle",
+      "min": 5.0,
+      "object_photo": 12036802,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Everyday transportation",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "ˈmoʊtərˌsaɪkəl",
+      "main": "Motorcycle",
+      "min": 3.0,
+      "object_photo": 12036802,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Everyday transportation",
+      "voice": "What is the last item called? Write your answer in the comments."
     }
   ],
-  "semantic_sha256": "7ce695573eb34b0f80c05cfc42bc75d0f4d5f8f925953e42ecd72e27cee6c16d",
+  "semantic_sha256": "baeb78bc29ad56c5adbbe5cf48c85a0c3f8e6aec9deb58c77f2419d736fd4120",
   "sentences": [],
-  "status": "generated",
+  "status": "reserved",
+  "superseded_preview": {
+    "content_sha256": "78eb96de5bcb534da019cbf7a2a33687d80676fdd2c30ef393109c56a7be7e4e",
+    "generated_at": "2027-01-01T03:31:54.612609+00:00",
+    "images": [
+      "photo:1995898",
+      "photo:27099096",
+      "photo:28237106",
+      "photo:2942172",
+      "photo:40046466",
+      "photo:40331093"
+    ],
+    "script": [
+      {
+        "ipa": "kɑr",
+        "main": "Car",
+        "min": 5.0,
+        "object_photo": 40046466,
+        "question": "What is this called?",
+        "round": 1,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "What is this called?"
+      },
+      {
+        "answer": true,
+        "ipa": "kɑr",
+        "main": "Car",
+        "min": 2.0,
+        "object_photo": 40046466,
+        "question": "What is this called?",
+        "round": 1,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "Car."
+      },
+      {
+        "ipa": "bʌs",
+        "main": "Bus",
+        "min": 5.0,
+        "object_photo": 2942172,
+        "question": "What is this called?",
+        "round": 2,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "What is this called?"
+      },
+      {
+        "answer": true,
+        "ipa": "bʌs",
+        "main": "Bus",
+        "min": 2.0,
+        "object_photo": 2942172,
+        "question": "What is this called?",
+        "round": 2,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "Bus."
+      },
+      {
+        "ipa": "treɪn",
+        "main": "Train",
+        "min": 5.0,
+        "object_photo": 1995898,
+        "question": "What is this called?",
+        "round": 3,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "What is this called?"
+      },
+      {
+        "answer": true,
+        "ipa": "treɪn",
+        "main": "Train",
+        "min": 2.0,
+        "object_photo": 1995898,
+        "question": "What is this called?",
+        "round": 3,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "Train."
+      },
+      {
+        "ipa": "ˈɛrpleɪn",
+        "main": "Airplane",
+        "min": 5.0,
+        "object_photo": 40331093,
+        "question": "What is this called?",
+        "round": 4,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "What is this called?"
+      },
+      {
+        "answer": true,
+        "ipa": "ˈɛrpleɪn",
+        "main": "Airplane",
+        "min": 2.0,
+        "object_photo": 40331093,
+        "question": "What is this called?",
+        "round": 4,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "Airplane."
+      },
+      {
+        "ipa": "trʌk",
+        "main": "Truck",
+        "min": 5.0,
+        "object_photo": 27099096,
+        "question": "What is this called?",
+        "round": 5,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "What is this called?"
+      },
+      {
+        "answer": true,
+        "ipa": "trʌk",
+        "main": "Truck",
+        "min": 2.0,
+        "object_photo": 27099096,
+        "question": "What is this called?",
+        "round": 5,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "Truck."
+      },
+      {
+        "ipa": "ˈbaɪsɪkəl",
+        "main": "Bicycle",
+        "min": 5.0,
+        "object_photo": 28237106,
+        "question": "What is this called?",
+        "round": 6,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "What is this called?"
+      },
+      {
+        "answer": true,
+        "ipa": "ˈbaɪsɪkəl",
+        "main": "Bicycle",
+        "min": 2.0,
+        "object_photo": 28237106,
+        "question": "What is this called?",
+        "round": 6,
+        "rounds": 6,
+        "theme": "Everyday transportation",
+        "voice": "Bicycle."
+      }
+    ],
+    "semantic_sha256": "7ce695573eb34b0f80c05cfc42bc75d0f4d5f8f925953e42ecd72e27cee6c16d",
+    "video_sha256": "67f5d9d21b1a553d9b38df8d01e20eed51487eccb0c89871cee6e2a18c315c9d",
+    "visual_fingerprints": {
+      "photo:1995898": [
+        "9fae286c9c468365"
+      ],
+      "photo:27099096": [
+        "0f3fc7c9c9eb1f0f"
+      ],
+      "photo:28237106": [
+        "07070f276b718707"
+      ],
+      "photo:2942172": [
+        "4b53713313386169"
+      ],
+      "photo:40046466": [
+        "99994cced290f800"
+      ],
+      "photo:40331093": [
+        "1f3f7ff3f7ffffff"
+      ]
+    },
+    "words": [
+      "airplane",
+      "bicycle",
+      "bus",
+      "car",
+      "train",
+      "truck"
+    ]
+  },
   "theme": "Everyday transportation",
   "topic_key": "topic:everyday transportation",
   "topic_reuse": false,
-  "video_sha256": "67f5d9d21b1a553d9b38df8d01e20eed51487eccb0c89871cee6e2a18c315c9d",
-  "visual_fingerprints": {
-    "photo:1995898": [
-      "9fae286c9c468365"
-    ],
-    "photo:27099096": [
-      "0f3fc7c9c9eb1f0f"
-    ],
-    "photo:28237106": [
-      "07070f276b718707"
-    ],
-    "photo:2942172": [
-      "4b53713313386169"
-    ],
-    "photo:40046466": [
-      "99994cced290f800"
-    ],
-    "photo:40331093": [
-      "1f3f7ff3f7ffffff"
-    ]
-  },
   "words": [
     "airplane",
     "bicycle",
     "bus",
     "car",
+    "motorcycle",
     "train",
     "truck"
   ]
