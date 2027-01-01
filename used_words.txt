@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 382 entries. Historical records without word metadata: 29
+# 394 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -11,6 +11,7 @@ assembling
 assembling furniture
 avocado
 backpack
+badger
 bagel
 balancing
 balancing on a tightrope
@@ -74,6 +75,7 @@ cycling
 cycling outside
 dancing
 dancing in a studio
+deer
 dingo
 diving
 diving into a pool
@@ -94,6 +96,7 @@ eating
 eating breakfast
 eating in the morning
 echidna
+elephant
 emu
 eraser
 exercise bike
@@ -110,10 +113,12 @@ fog
 folding
 folding a paper plane
 folding the clothes
+fox
 frost
 gardening gloves
 gerbil
 giant panda
+giraffe
 goat
 gooseberry
 grater
@@ -129,10 +134,12 @@ hamster
 hazelnut
 headlight
 headphones
+hedgehog
 highlighting
 highlighting a word
 hiking
 hiking with a backpack
+hippopotamus
 horse
 hubcap
 inflating
@@ -164,6 +171,7 @@ laundry basket
 life ring
 lighthouse
 lightning
+lion
 looking
 looking at a book
 lychee
@@ -241,6 +249,7 @@ reindeer
 remote control
 repairing
 repairing a bike
+rhinoceros
 riding
 riding a horse
 rocking chair
@@ -299,6 +308,7 @@ spraying
 spraying paint on a canvas
 squeezing
 squeezing a lemon
+squirrel
 star trails
 steering wheel
 stirring
@@ -373,6 +383,7 @@ weaving on a loom
 whisk
 window
 windshield
+wolf
 wombat
 wrapping
 wrapping a gift
@@ -382,3 +393,4 @@ wrote
 yacht
 yak
 yogurt
+zebra

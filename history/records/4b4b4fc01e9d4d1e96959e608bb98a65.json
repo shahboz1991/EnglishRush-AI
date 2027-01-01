@@ -3,6 +3,7 @@
   "content_sha256": "34314ec59ecd8e6e9c458e307129d4468f73d5d4d901d18f0c18c04fc3954740",
   "created_at": "2027-01-01T05:51:12.143602+00:00",
   "day": "2027-01-02",
+  "generated_at": "2027-01-01T05:52:01.221182+00:00",
   "id": "4b4b4fc01e9d4d1e96959e608bb98a65",
   "image_sequence": [
     "photo:16907661",
@@ -962,10 +963,11 @@
   ],
   "semantic_sha256": "2f23f4e572a599b503cdf548a1730125d3473dc304ebaa6ea17863f9b1d6517b",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "African wildlife + Forest animals",
   "topic_key": "topic:african wildlife+forest animals",
   "topic_reuse": false,
+  "video_sha256": "cd87a147ec05a33c998b16d63dbd9ab8b3914bdc6fd8249ce9ef621ef82882d2",
   "visual_fingerprints": {
     "photo:11054766": [
       "cecee6727332e839"
