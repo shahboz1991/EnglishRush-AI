@@ -534,21 +534,63 @@ def new_vocabulary_lesson(batch,attempt=0,reuse=False):
     return [{"wordlist":items,"theme":title,"reveal":i+1,"voice":word+".","min":2.25,"grid_v4":True}
             for i,(word,ipa,pid) in enumerate(items)]
 
+NAMING_EXTRA = {
+    "Everyday home objects": ("Lamp","læmp",19714779),
+    "Everyday transportation": ("Motorcycle","ˈmoʊtərˌsaɪkəl",12036802),
+    "Farm animals": ("Chicken","ˈtʃɪkən",15790276),
+}
+def naming_extra(theme,items,ordinal):
+    import theme_bank
+    if theme in NAMING_EXTRA: return NAMING_EXTRA[theme]
+    # Hidden question must use a stock photo without answer-revealing credit URL.
+    families={name:family for family,name,_ in theme_bank.BANK}
+    families.update({name:"household" for name,_ in OBJECT_TOPICS})
+    wanted={families.get(name) for name in theme.split(" + ")}
+    words={x[0].casefold() for x in items};ids={x[2] for x in items}
+    choices=[]
+    bank=theme_bank.catalog(OBJECT_TOPICS)
+    for title,rows in bank[:len(theme_bank.BANK)+len(OBJECT_TOPICS)]:
+        if families.get(title) not in wanted: continue
+        for word,ipa,pid in rows:
+            if str(pid).isdigit() and word.casefold() not in words and pid not in ids and (word,ipa,pid) not in choices:choices.append((word,ipa,pid))
+    if not choices: raise theme_bank.PhotoUnavailable("No distinct related seventh stock photo")
+    return choices[ordinal%len(choices)]
+
+@__import__("functools").lru_cache(maxsize=1)
+def naming_catalog():
+    import theme_bank
+    result=[]
+    for theme,items in theme_bank.catalog(OBJECT_TOPICS):
+        try: naming_extra(theme,items,0)
+        except theme_bank.PhotoUnavailable: continue
+        result.append((theme,items))
+    return result
+
 def new_naming_lesson(kind,batch,attempt=0,reuse=False):
     import theme_bank
-    bank=theme_bank.catalog(OBJECT_TOPICS)
-    # Prefer the expanded bank of distinct subject photographs; old Pexels
-    # combinations are not privileged over genuinely new vocabulary.
-    ordered=bank
+    bank=naming_catalog()
     ordinal=batch*3+NAMING_SLOTS.index(kind)
-    theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else ordered[(ordinal+attempt)%len(ordered)]
+    theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else bank[(ordinal+attempt)%len(bank)]
+    try: extra=naming_extra(theme,items,ordinal+attempt)
+    except theme_bank.PhotoUnavailable: return None
     plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears","Binoculars","Ski goggles"}
     scenes=[]
-    for i,(word,ipa,pid) in enumerate(items,1):
+    for i,(word,ipa,pid) in enumerate([*items,extra],1):
         question="What are these called?" if word in plurals else "What is this called?"
-        common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":i,"rounds":6}
-        scenes += [dict(common,voice=question,min=5.0),dict(common,answer=True,voice=word+".",min=2.0)]
+        common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":i,"rounds":7}
+        if i<=6: scenes += [dict(common,voice=question,min=5.0),dict(common,answer=True,voice=word+".",min=2.0)]
+        else:
+            scenes += [dict(common,comment_question=True,voice=question,min=5.0),dict(common,comment_cta=True,voice="What is the last item called? Write your answer in the comments.",min=3.0)]
     return scenes
+
+def naming_caption(scenes):
+    answers=[s["main"] for s in scenes if s.get("answer")]
+    hidden=[s for s in scenes if s.get("comment_question")]
+    if len(answers)!=6 or len(hidden)!=1 or len({*answers,hidden[0]["main"]})!=7:
+        raise ValueError("Naming caption needs exactly six revealed words and one hidden word")
+    icons={"Pillow":"🛏️","Blanket":"🛌","Clock":"🕒","Mirror":"🪞","Door":"🚪","Window":"🪟","Car":"🚗","Bus":"🚌","Train":"🚆","Airplane":"✈️","Truck":"🚚","Bicycle":"🚲"}
+    listed="\n".join(f"{i}. {word}"+(" "+icons[word] if word in icons else "") for i,word in enumerate(answers,1))
+    return "What is this called? — "+scenes[0]["theme"]+"\n\n"+listed+"\n7. ❓\n\nSay the answer before the timer ends ⏱️\nWhat is the last item called? Write your answer in the comments 👇\n"
 def unique_pair_sets(topics, ordinal, stride):
     from itertools import combinations
     groups=list(combinations(range(len(topics)),2))
@@ -774,8 +816,10 @@ def validate_slot_format(manifest,category):
         if manifest.get("style_policy")!=NEW_STYLE or manifest.get("lesson_format")!=expected:
             raise ValueError("Old or incorrect format for new EnglishRush slot")
         sources=manifest.get("stock_sources" if category in ACTION_SLOTS else "photo_sources",[])
-        if len(sources)!=(12 if category=="vocabulary" else 6) or len(set(sources))!=len(sources):
+        if len(sources)!=(12 if category=="vocabulary" else 7 if category in NAMING_SLOTS else 6) or len(set(sources))!=len(sources):
             raise ValueError("Missing distinct real media for new format")
+        if category in NAMING_SLOTS and (manifest.get("naming_rounds"),manifest.get("revealed_answers"),manifest.get("last_comment_only"))!=(7,6,True):
+            raise ValueError("Naming format requires seven questions, six answers and a hidden final answer")
         if category in NAMING_SLOTS and manifest.get("first_photo_visible_policy")!=1:
             raise ValueError("Naming Reel must have the first photo visible in the encoded opening frame")
         if category=="vocabulary" and not 24<=manifest.get("duration",0)<=30:
@@ -794,7 +838,7 @@ def content_signature(scenes):
     if "wordlist" in scenes[0]:
         items=["word:"+norm(word) for word,_,_ in scenes[0]["wordlist"]]
     elif "object_photo" in scenes[0]:
-        items=["word:"+norm(s["main"]) for s in scenes if s.get("answer")]
+        items=["word:"+norm(s["main"]) for s in scenes if s.get("answer") or s.get("comment_question")]
     elif "action" in scenes[0]:
         items=["action:"+norm(s["verb"]+" "+s["object"]) for s in scenes if s.get("answer")]
     else:
@@ -1003,7 +1047,10 @@ def object_frame(scene,n,total,progress):
         scale=pop_motion(elapsed/.36)
         alpha=ease_out(elapsed/.16)
     paste_animated(im,object_card(scene["object_photo"]),540,895,scale,alpha)
-    if answer:
+    if scene.get("comment_cta"):
+        center(d,"Write your answer",1370,66,NAVY,900)
+        center(d,"in the comments",1460,60,BLUE,900)
+    elif answer:
         # The photo stays in place through the answer reveal; only then does
         # the answer pop in, and both disappear together before the next word.
         words=Image.new("RGBA",(1000,240));wd=ImageDraw.Draw(words)
@@ -1333,11 +1380,16 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
     used_signatures=history.used_content_signatures() if not dry_run else set()
     checked=set()
     found=False
-    fresh_limit=len(vocabulary_catalog()) if kind=="vocabulary" else len(theme_bank.catalog(OBJECT_TOPICS)) if kind in (*PHOTO_SLOTS,*NAMING_SLOTS) else len(ACTION_GROUPS)*ACTION_ROUNDS if kind in ("quiz",*ACTION_SLOTS) else 1000
+    fresh_limit=len(vocabulary_catalog()) if kind=="vocabulary" else len(naming_catalog()) if kind in NAMING_SLOTS else len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else len(ACTION_GROUPS)*ACTION_ROUNDS if kind in ("quiz",*ACTION_SLOTS) else 1000
     recent_history=history.content_records() if not dry_run else []
+    upgrade=history.pending_naming_upgrade(day,kind,recent_history)
+    if upgrade:
+        recent_history=[r for r in recent_history if r["id"]!=upgrade["id"]]
+        used_topics={k for r in recent_history if (k:=history.topic_key(r))}
+        used_signatures={r["content_sha256"] for r in recent_history if r.get("content_sha256")}
     for reuse in (False,True):
         if reuse:
-            if dry_run: break
+            if dry_run or upgrade: break
             # Fresh phase has checked every photo topic (or the bounded quiz
             # candidate bank). Re-read history in case another runner won.
             used_topics=history.used_topics()
@@ -1376,7 +1428,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
                     raise theme_bank.PhotoUnavailable("Verified Commons candidate could not be downloaded") from exc
                 if not dry_run:
                     record=history.reserve(day,kind,scenes,signature,assets=details,
-                                           topic_reuse=reuse,exhausted_topics=checked if reuse else None,approval_preview=approval_preview)
+                                           topic_reuse=reuse,exhausted_topics=checked if reuse else None,approval_preview=approval_preview,upgrade_id=upgrade["id"] if upgrade else None)
                 found=True
                 break
             except history.Duplicate:
@@ -1417,7 +1469,7 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
             elif kind in WORDLIST_SLOTS:
                 source_items=[(word,photo_asset(pid),False) for word,_,pid in scenes[0]["wordlist"]]
             else:
-                source_items=[(s["main"],photo_asset(s["object_photo"]),False) for s in scenes if s.get("answer")]
+                source_items=[(s["main"],photo_asset(s["object_photo"]),False) for s in scenes if s.get("answer") or s.get("comment_question")]
             contact_sheet(source_items,OUT/"contact-sheet.jpg")
         for i,scene in enumerate(scenes):
             action="action" in scene or "object_photo" in scene
@@ -1437,7 +1489,10 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
                 speech_frames=math.ceil(len(pcm)/(2*SR)*FPS)
                 count=max(1,speech_frames)
                 pcm=pcm.ljust(count*(SR//FPS)*2,b"\0")
-                if not scene.get("answer"):
+                if scene.get("comment_cta"):
+                    pcm+=bytes(SR*2)
+                    count+=FPS
+                elif not scene.get("answer"):
                     if "action" in scene:
                         # Brief visual lead-in gives the viewer time to see the action.
                         # Countdown still begins immediately after the spoken question.
@@ -1502,12 +1557,13 @@ def generate(kind,day,mute=False,test_only=False,approval_preview=False,preview_
     elif kind=="vocab": title=title+": "+scenes[0]["theme"]
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
     if "quiz_subject" in scenes[0]: title+=": "+scenes[0]["theme"]
-    (OUT/"caption.txt").write_text(title+"! Follow for daily English lessons.\n"+credit+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind in WORDLIST_SLOTS else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    caption_start=naming_caption(scenes) if kind in NAMING_SLOTS else title+"! Follow for daily English lessons.\n"
+    (OUT/"caption.txt").write_text(caption_start+credit+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind in WORDLIST_SLOTS else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     import hashlib
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"first_photo_visible_policy":1 if kind in NAMING_SLOTS else None,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run or approval_preview,"approval_pending":approval_preview,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"naming_rounds":7 if kind in NAMING_SLOTS else None,"revealed_answers":6 if kind in NAMING_SLOTS else None,"last_comment_only":True if kind in NAMING_SLOTS else None,"first_photo_visible_policy":1 if kind in NAMING_SLOTS else None,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run or approval_preview,"approval_pending":approval_preview,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist",*NEW_SLOTS]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true");ap.add_argument("--dry-run",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)

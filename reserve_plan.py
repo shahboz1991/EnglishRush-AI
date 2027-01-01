@@ -19,7 +19,7 @@ def inventory(day,category):
     relevant=[r for r in records if r.get("day")==day and r.get("category")==category]
     if any(r.get("status") in {"published","publishing","instagram_legacy"} for r in relevant):
         return "closed_or_uncertain"
-    if not any(r.get("status")=="generated" and r.get("video_sha256") and not r.get("approval_pending") for r in relevant):
+    if not any(r.get("status")=="generated" and r.get("video_sha256") and not r.get("approval_pending") and (category not in {"naming1","naming2","naming3"} or (len(r.get("words",[]))==7 and any(s.get("comment_question") for s in r.get("script",[])))) for r in relevant):
         return "missing"
     name=f"reel-{day}-{category}"
     for artifact in get("/actions/artifacts?"+urllib.parse.urlencode({"name":name,"per_page":100})).get("artifacts",[]):

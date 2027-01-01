@@ -92,6 +92,10 @@ class HistoryTests(unittest.TestCase):
                     self.assertTrue(all("action" in s for s in scenes))
                 elif category in d.NAMING_SLOTS:
                     self.assertEqual(len({x["object_photo"] for x in scenes if x.get("answer")}),6)
+                    self.assertEqual(len({x["object_photo"] for x in scenes}),7)
+                    self.assertEqual(len([x for x in scenes if x.get("comment_question")]),1)
+                    self.assertEqual(len(h.describe(scenes)["words"]),7)
+                    self.assertIn("7. ❓",d.naming_caption(scenes))
                 else:
                     items=scenes[0]["wordlist"]
                     self.assertEqual(len(items),12)
@@ -101,16 +105,35 @@ class HistoryTests(unittest.TestCase):
     def test_new_policy_rejects_old_artifacts(self):
         for cat in d.NEW_SLOTS:
             action=cat in d.ACTION_SLOTS
-            n=12 if cat=="vocabulary" else 6
+            n=12 if cat=="vocabulary" else 7 if cat in d.NAMING_SLOTS else 6
             valid={"style_policy":d.NEW_STYLE,
                    "lesson_format":"action-v2" if action else "naming-v4" if cat in d.NAMING_SLOTS else "vocabulary-v4",
                    "stock_sources" if action else "photo_sources":[str(i) for i in range(n)],"duration":27}
             if cat in d.NAMING_SLOTS:
                 with self.assertRaises(ValueError):d.validate_slot_format(valid,cat)
-                valid["first_photo_visible_policy"]=1
+                valid.update(first_photo_visible_policy=1,naming_rounds=7,revealed_answers=6,last_comment_only=True)
             d.validate_slot_format(valid,cat)
             invalid=dict(valid,style_policy=None)
             with self.assertRaises(ValueError):d.validate_slot_format(invalid,cat)
+    def test_exact_unpublished_naming_upgrade(self):
+        from unittest.mock import patch
+        scenes=next(s for i in range(len(d.naming_catalog())) if (s:=d.new_naming_lesson("naming1",2,i))[0]["theme"]=="Everyday home objects")
+        old=[dict(x,rounds=6) for x in scenes if x["round"]<=6]
+        r=self.reserve(old,"2027-01-01","naming1");h.finish(r,"a"*64)
+        old_manifest={"history_id":r["id"],"publish_day":r["day"],"category":r["category"],"content_sha256":r["content_sha256"],"semantic_sha256":r["semantic_sha256"],"video_sha256":"a"*64}
+        with patch.dict(h.NAMING_UPGRADES,{("2027-01-01","naming1"):(r["id"],"a"*64)}):
+            new=h.reserve("2027-01-01","naming1",scenes,d.content_signature(scenes)[1],upgrade_id=r["id"])
+            self.assertEqual(new["id"],r["id"])
+            self.assertEqual(len(new["words"]),7)
+            self.assertEqual(new["superseded_preview"]["video_sha256"],"a"*64)
+            h.finish(new,"b"*64)
+            with self.assertRaises(h.Unsafe): h.verify(old_manifest,"a"*64)
+            with self.assertRaises(h.Unsafe): h.claim(old_manifest,"c"*64,"stale")
+            with self.assertRaises(h.Duplicate): self.reserve(scenes,"2027-01-02","naming2")
+        caption=d.naming_caption(scenes)
+        self.assertNotIn("Lamp",caption)
+        self.assertTrue(caption.count("7. ❓")==1)
+
     def test_naming_first_encoded_photo(self):
         from unittest.mock import patch
         from PIL import Image, ImageDraw

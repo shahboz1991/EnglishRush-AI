@@ -51,8 +51,14 @@ def fresh_topic_keys(category):
     if category=="vocabulary":
         return {topic_key({"theme":title}) for title,_ in lessons.vocabulary_catalog()}
     if category in (*lessons.PHOTO_SLOTS,*lessons.NAMING_SLOTS):
-        from theme_bank import catalog
-        return {topic_key({"theme":title}) for title,_ in catalog(lessons.OBJECT_TOPICS)}
+        from theme_bank import catalog,PhotoUnavailable
+        keys=set()
+        for title,items in catalog(lessons.OBJECT_TOPICS):
+            if category in lessons.NAMING_SLOTS:
+                try: lessons.naming_extra(title,items,0)
+                except PhotoUnavailable: continue
+            keys.add(topic_key({"theme":title}))
+        return keys
     if category in ("quiz",*lessons.ACTION_SLOTS):
         return {topic_key({"theme":lessons.action_theme(group)}) for group in lessons.ACTION_GROUPS}
     if category=="quiz2":
@@ -75,7 +81,7 @@ def describe(scenes):
         for w,_,pid in scenes[0]["wordlist"]: words.append(w); images.append(f"photo:{pid}")
     elif "object_photo" in scenes[0]:
         for s in scenes:
-            if s.get("answer"): words.append(s["main"]); images.append(f"photo:{s['object_photo']}")
+            if s.get("answer") or s.get("comment_question"): words.append(s["main"]); images.append(f"photo:{s['object_photo']}")
     elif "action" in scenes[0]:
         for s in scenes:
             if s.get("answer"):
@@ -281,11 +287,35 @@ def transaction(fn, retries=12):
 def event(p,kind,day,category,reason):
     put(p,{"id":uuid.uuid4().hex,"status":kind,"day":day,"category":category,"reason":str(reason)[:300],"created_at":now()})
 
-def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhausted_topics=None,approval_preview=False):
+# Only exact unclaimed previews whose owner requested the seventh-question revision.
+NAMING_UPGRADES = {
+    ("2027-01-01","naming1"): ("ea2d27b0e15c4327872bfd0107e627c8","fd7c1c6dec231458d051f757acb1128977a34e1aedefa05369cdf10336e93d39"),
+    ("2027-01-01","naming2"): ("a34f671407d448239297ff64f8041642","67f5d9d21b1a553d9b38df8d01e20eed51487eccb0c89871cee6e2a18c315c9d"),
+}
+def pending_naming_upgrade(day,category,rows):
+    spec=NAMING_UPGRADES.get((str(day),category))
+    if not spec: return None
+    for r in rows:
+        if r.get("id")==spec[0] and r.get("status")=="generated" and r.get("video_sha256")==spec[1] and not any(r.get(k) for k in ("claimed_at","container_id","upload_sha256","instagram_media_id","owner_approved_at")):
+            return r
+    return None
+
+def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhausted_topics=None,approval_preview=False,upgrade_id=None):
     record=dict(describe(scenes),id=uuid.uuid4().hex,day=str(day),category=category,content_sha256=content_sha,created_at=now(),status="reserved",photo_attribution=assets or [],topic_reuse=bool(topic_reuse))
     def op(p,rs):
         if not (p/"history/bootstrap.json").exists(): raise Unsafe("Legacy migration not complete")
         if not record.get("topic_key"): raise Unsafe("Lesson must have a concrete topic")
+        if upgrade_id:
+            old=pending_naming_upgrade(day,category,rs.values())
+            if not old or old["id"]!=upgrade_id or approval_preview or topic_reuse:
+                raise Unsafe("Only the exact unclaimed owner-requested preview may be upgraded")
+            old_words=set(old.get("words",[]));old_images=set(old.get("images",[]))
+            if len(old_words)!=6 or len(old_images)!=6 or len(record["words"])!=7 or len(record["images"])!=7 or not old_words<set(record["words"]) or not old_images<set(record["images"]) or record["image_sequence"][:6]!=old["image_sequence"] or topic_key(record)!=topic_key(old):
+                raise Unsafe("Upgrade must preserve the six original subjects and add exactly one")
+            if sum(bool(s.get("answer")) for s in scenes)!=6 or sum(bool(s.get("comment_question")) for s in scenes)!=1:
+                raise Unsafe("Upgrade must have six reveals and one hidden question")
+            record["id"]=old["id"]
+            record["superseded_preview"]={k:old.get(k) for k in ("video_sha256","content_sha256","semantic_sha256","generated_at","script","words","images","visual_fingerprints")}
         if topic_reuse:
             known={k for r in rs.values() if (k:=topic_key(r))}
             if record["topic_key"] not in known or not fresh_topic_keys(category).issubset(set(exhausted_topics or [])):
@@ -299,6 +329,7 @@ def reserve(day,category,scenes,content_sha,assets=None,topic_reuse=False,exhaus
             record["approval_pending"]=True
             record["replaces_history_id"]=deleted[0]["id"]
         for r in rs.values():
+            if upgrade_id and r.get("id")==upgrade_id: continue
             if r.get("day")==str(day) and r.get("category")==category and r.get("status") in {"publishing","published","instagram_legacy"}:
                 if not (approval_preview and r.get("id")==record.get("replaces_history_id")): raise Unsafe("Slot already published or uncertain")
             if approval_preview and r.get("replaces_history_id")==record.get("replaces_history_id") and r.get("status") in {"reserved","approval_pending","generated","publishing","published"}:
@@ -421,6 +452,7 @@ def claim(manifest,upload_sha,cid):
     def op(p,rs):
         r=rs.get(manifest["history_id"])
         if not r or r["status"]!="generated": raise Unsafe("Already claimed or missing")
+        if any(r.get(k)!=manifest.get(k) for k in ("content_sha256","semantic_sha256")) or (manifest.get("video_sha256") and r.get("video_sha256")!=manifest["video_sha256"]): raise Unsafe("Stale manifest before claim")
         if r.get("owner_approved_at") and not approved_replacement(manifest,r,rs.get(r.get("replaces_history_id"),{})): raise Unsafe("Approval missing from exact manifest")
         for i,b in rs.items():
             if i==r["id"]: continue
