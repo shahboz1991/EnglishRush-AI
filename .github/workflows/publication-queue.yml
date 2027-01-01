@@ -1,0 +1,37 @@
+name: EnglishRush - Publication Queue
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'queue/**'
+      - 'publication_queue.py'
+      - '.github/workflows/publication-queue.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *' # watchdog only if the long-lived queue has stopped
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: englishrush-persistent-publication-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    if: ${{ github.ref == 'refs/heads/main' && vars.ENABLE_AUTO_PUBLISH != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate scheduler
+        run: python -m unittest -v test_publication_queue.py
+      - name: Wait for slots and dispatch the protected publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_CHANNEL: EnglishRush
+          PYTHONUNBUFFERED: '1'
+        run: python publication_queue.py

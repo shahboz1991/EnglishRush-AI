@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "channel": "EnglishRush",
+  "timezone": "Asia/Dushanbe",
+  "enabled": true,
+  "slots": [
+    {
+      "category": "action2",
+      "time": "00:00"
+    },
+    {
+      "category": "vocabulary",
+      "time": "03:00"
+    },
+    {
+      "category": "naming1",
+      "time": "12:00"
+    },
+    {
+      "category": "action1",
+      "time": "15:00"
+    },
+    {
+      "category": "naming2",
+      "time": "18:00"
+    },
+    {
+      "category": "naming3",
+      "time": "21:00"
+    }
+  ]
+}

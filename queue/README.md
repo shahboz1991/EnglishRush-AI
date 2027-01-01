@@ -1,0 +1,7 @@
+# EnglishRush persistent publication queue
+
+The dispatcher runs on pushes to queue/, manual workflow_dispatch, and a two-hour watchdog cron. It uses the Dushanbe local calendar, wakes at the exact scheduled slot, fetches the queue and permanent history every five minutes, and dispatches the existing auto-publication workflow with an explicit date/category. The original publisher's actual Instagram checks, durable claim before POST, and permanent uniqueness history remain authoritative. Its scheduled +10 minute jobs are backup only. A dispatch is not proof of publication.
+
+The dispatcher restarts itself via gh workflow run after 330 minutes with actions:write. The active dispatcher is never cancelled by concurrency, and the publisher serializes all runs. GitHub may still delay runner provisioning; no exact-second delivery guarantee. Do not edit the slot times without also updating the publisher and backup cron. Queue enable/disable is controlled by queue/schedule.json and ENABLE_AUTO_PUBLISH=false (the latter also prevents the watchdog from starting). The authenticated GitHub token is used only for repository reads and Actions dispatch, not Meta credentials.
+
+A slot with a durable publishing intent/receipt is skipped. Two queue attempts maximum; the publisher rejects ambiguous POSTs, permission/rate-limit errors, and duplicate content. Exact owner-approved EnglishRush replacement requests stay with the existing guarded request workflow. The Facebook mirror continues to consume successful Instagram publication receipts.

@@ -1,16 +1,12 @@
 name: EnglishRush - Auto Publication
+run-name: ${{ inputs.queue && format('Queue publish {0} {1}', inputs.day, inputs.category) || github.workflow }}
 
 on:
   push:
     branches: [main]
     paths: ['.github/englishrush-publication-request.json']
   schedule:
-    - cron: '0 7 * * *' # 12:00 Dushanbe - naming1
-    - cron: '0 10 * * *' # 15:00 Dushanbe - action1
-    - cron: '0 13 * * *' # 18:00 Dushanbe - naming2
-    - cron: '0 16 * * *' # 21:00 Dushanbe - naming3
-    - cron: '0 19 * * *' # 00:00 Dushanbe - action2
-    - cron: '0 22 * * *' # 03:00 Dushanbe - vocabulary
+    # The always-awake queue dispatches at the exact slot; cron is a +10 minute reserve.
     - cron: '10 7 * * *' # guarded +10 min backup
     - cron: '10 10 * * *' # guarded +10 min backup
     - cron: '10 13 * * *' # guarded +10 min backup
@@ -32,6 +28,10 @@ on:
         description: 'Publish (false = validate prepared artifact only)'
         type: boolean
         default: false
+      queue:
+        description: 'Internal queue dispatch (enforce due slot and automation pause)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,10 +40,11 @@ permissions:
 concurrency:
   group: englishrush.daily-auto-publication
   cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.ENABLE_AUTO_PUBLISH != 'false' && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'EnglishRush fallback '))) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && !inputs.queue) || (vars.ENABLE_AUTO_PUBLISH != 'false' && (github.event_name != 'push' || startsWith(github.event.head_commit.message, 'EnglishRush fallback '))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -54,6 +55,7 @@ jobs:
           CRON: ${{ github.event.schedule }}
           INPUT_CATEGORY: ${{ inputs.category }}
           INPUT_DAY: ${{ inputs.day }}
+          INPUT_QUEUE: ${{ inputs.queue }}
           REQUEST_MESSAGE: ${{ github.event.head_commit.message }}
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -65,7 +67,7 @@ jobs:
           now = dt.datetime.now(dt.timezone.utc)
           slots = {'0 7 * * *': (7, 0, 'naming1'), '0 10 * * *': (10, 0, 'action1'), '0 13 * * *': (13, 0, 'naming2'), '0 16 * * *': (16, 0, 'naming3'), '0 19 * * *': (19, 0, 'action2'), '0 22 * * *': (22, 0, 'vocabulary')}
           backup_crons = {'10 7 * * *': '0 7 * * *', '10 10 * * *': '0 10 * * *', '10 13 * * *': '0 13 * * *', '10 16 * * *': '0 16 * * *', '10 19 * * *': '0 19 * * *', '10 22 * * *': '0 22 * * *'}
-          is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons
+          is_backup = os.environ["EVENT"] == "push" or os.environ.get("CRON") in backup_crons or os.environ.get("INPUT_QUEUE") == "true"
           approved_request = None
           prepared_request = None
           if os.environ["EVENT"] == "schedule":
@@ -103,6 +105,14 @@ jobs:
           else:
               category = os.environ["INPUT_CATEGORY"]
               day = dt.date.fromisoformat(os.environ["INPUT_DAY"]) if os.environ["INPUT_DAY"] else now.astimezone(tz).date()
+          if os.environ.get("INPUT_QUEUE") == "true":
+              if not os.environ["INPUT_DAY"]:
+                  raise SystemExit("Queue dispatch requires an explicit local day")
+              h, m = {"action2":[0,0],"vocabulary":[3,0],"naming1":[12,0],"action1":[15,0],"naming2":[18,0],"naming3":[21,0]}[category]
+              slot = dt.datetime.combine(day,dt.time(h,m),tzinfo=tz)
+              elapsed = now.astimezone(tz)-slot
+              if elapsed < dt.timedelta(0) or elapsed > dt.timedelta(hours=3):
+                  raise SystemExit("Queue dispatch outside its three-hour publication window")
           if category not in [x[2] for x in slots.values()]:
               raise SystemExit("Unknown category")
           if day<dt.date(2026,12,30) or (day==dt.date(2026,12,30) and category in {"naming1","action2","vocabulary"}):
@@ -439,7 +449,7 @@ jobs:
           # Serialize with the workflow's concurrency group and inspect earlier attempts
           # before any new container/POST. A missing Instagram marker does not prove
           # that an earlier ambiguous media_publish POST failed.
-          if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push"):
+          if os.environ.get("PUBLICATION_EVENT") in ("schedule", "push", "workflow_dispatch"):
               import datetime as dt, subprocess
               from zoneinfo import ZoneInfo
               times = {'naming1': (12, 0), 'action1': (15, 0), 'naming2': (18, 0), 'naming3': (21, 0), 'action2': (0, 0), 'vocabulary': (3, 0)}
