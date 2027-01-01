@@ -2,7 +2,6 @@ import datetime as dt
 import random
 import unittest
 from unittest.mock import patch
-import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -35,6 +34,22 @@ class Refill(unittest.TestCase):
         self.assertIsNone(m.parse(invalid,'Blueberry'))
         self.assertIn('Test',b.credits([m.parse(page(license='CC BY 4.0'),'Blueberry')],'Photos'))
 
+    def test_compound_mismatch(self):
+        for title,word in (("Orange_juice_1_edit1.jpg","Orange"),("Apple_pie.jpg","Apple"),
+                           ("Car_door.jpg","Car"),("Horse_rider.jpg","Horse"),("Banana_bread.jpg","Banana")):
+            self.assertIsNone(m.parse(page(title),word))
+        self.assertIsNotNone(m.parse(page("Orange-Fruit-Whole.jpg"),"Orange"))
+
+    def test_direct_video_requires_exact_phrase_and_visual_check(self):
+        item=page("Juggling balls.webm")
+        item["imageinfo"][0]["mime"]="video/webm"
+        with patch.object(m,"PHRASES",["juggling balls"]),patch.object(m,"search",return_value=[item]),patch.object(m,"pronunciation",return_value="ipa"),patch.object(m,"download_clip",return_value=None) as validate:
+            self.assertEqual(list(m.targeted_clips(set(),set(),None,random.Random(),float('inf'))),[])
+            validate.assert_called_once()
+            validate.return_value=Path("movie.webm")
+            self.assertEqual(next(m.targeted_clips(set(),set(),None,random.Random(),float('inf')))[0],"juggling")
+            self.assertEqual(list(m.targeted_clips({"juggling"},set(),None,random.Random(),float('inf'))),[])
+
     def test_new_vocabulary_without_static_ids(self):
         with patch('media_discovery.search',return_value=[page()]),patch('refill_check.accepts',return_value=True):
             self.assertEqual(m.photo('Blueberry',False,set(),lambda _:object()),'commons:'+'a'*40)
@@ -59,7 +74,7 @@ class Refill(unittest.TestCase):
         self.assertIn('7. ❓',d.naming_caption(scenes))
 
     def test_auto_expansion_after_pool_exhaustion(self):
-        with patch.object(a,'available_photos',return_value={}),patch.object(m,'nouns',return_value={'Animals':['cat']*1+['lion','horse','dog','ant','cow','duck']}),patch.object(a,'choose_photos',return_value=[(str(i),'ipa',i) for i in range(7)]) as pick:
+        with patch.object(a,'available_photos',return_value={}),patch.object(m,'nouns',return_value={'Animals':['cat','lion','horse','dog','ant','cow','duck']}),patch.object(a,'choose_photos',return_value=[(str(i),'ipa',i) for i in range(7)]) as pick:
             result=next(a.photo_candidates(d,'naming1',dt.date(2027,1,2),[],set(),set(),random.Random(),float('inf'),[]))
             self.assertTrue(pick.call_args.args[6])
             self.assertEqual(len(result[0]),14)

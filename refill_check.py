@@ -57,8 +57,15 @@ def accepts(image, target, video=False):
     prompt = 'a photograph of a person ' + target if video else 'a clear photograph of ' + target
     alternatives = ['a drawing or cartoon','a logo, text or diagram','a blurry picture','a naked person',
                     'a weapon or a violent scene','an unrelated object','a crowd of people']
+    if video:
+        alternatives += ['an empty scene without a person', 'a closeup of an object with no human action',
+                         'an animal doing a trick', 'a static photo of an object']
     if not video:
         alternatives += ['a toy or miniature model', 'a portrait of a person']
+        if target.lower() in {'orange', 'apple', 'pineapple', 'lemon', 'grape'}:
+            alternatives += ['a glass of juice', 'a bottle of juice']
+        if target.lower() in {'orange','apple','banana','cherry','peach','pear','lemon','grape'}:
+            prompt = 'a photograph of the whole fruit ' + target
     score = float(vector @ text_vector(prompt))
     return score >= .24 and score > max(float(vector @ text_vector(x)) for x in alternatives) + .012
 

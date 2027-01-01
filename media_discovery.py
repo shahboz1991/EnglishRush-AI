@@ -1,10 +1,8 @@
 """Discover additional concrete English words and actual freely reusable media on demand."""
 from functools import lru_cache
-import json
 import re
 import subprocess
 import time
-import urllib.parse
 import urllib.request
 import unicodedata
 
@@ -77,7 +75,22 @@ def clean(value):
     return ' '.join(''.join(c for c in bank.plain(value) if not unicodedata.category(c).startswith('C')).split())
 
 
-def parse(page, target, video=False, hidden=False):
+# Extra words must be photographic qualifiers, not a different subject such as
+# "orange juice", "apple pie", "horse rider", "banana bread" or "car door".
+QUALIFIERS = set("a an the of single one isolated white black green red blue brown yellow fresh ripe whole cut half halves peeled close up closeup view front side detail image photo picture fruit vegetable flower plant animal bird wild common adult young background transparent studio natural small large on in from left right standing sitting lying with and its leaves leaf tree branch stem pet grass water sky cropped crop edit edited retouched version focus macro portrait file".split())
+
+
+def exact_subject(label,target):
+    target = history.norm(target)
+    if not re.search(r'\b'+re.escape(target)+r'\b',label):
+        return False
+    extras = bank.tokens(label)-bank.tokens(target)
+    if len(extras)>6:
+        return False
+    return all(x in QUALIFIERS or re.fullmatch(r'(?:img|dsc|edit|crop|v)?[0-9]+',x) for x in extras)
+
+
+def parse(page, target, video=False, hidden=False, direct=False):
     title = page.get('title','')
     info = (page.get('imageinfo') or [{}])[0]
     if not re.fullmatch('[0-9a-f]{40}', info.get('sha1','')):
@@ -97,9 +110,9 @@ def parse(page, target, video=False, hidden=False):
     if (words | bank.tokens(meta('ImageDescription'))) & EXCLUDE:
         return
     if video:
-        if not words & {'man','woman','person','people','men','women','worker','chef','player','athlete'}:
+        if not direct and not words & {'man','woman','person','people','men','women','worker','chef','player','athlete'}:
             return
-    elif len(words-bank.tokens(target)) > 5:
+    elif not exact_subject(label,target):
         return
     license = meta('LicenseShortName')
     artist = meta('Artist')
@@ -169,20 +182,69 @@ def download_clip(asset, folder, phrase):
     path.unlink(missing_ok=True)
 
 
+# Search common action phrases first. This seed helps discover footage even
+# when filenames do not include a noun such as "man" or "woman". The open
+# title parser below can add verbs that do not occur in this list.
+PHRASES = ("juggling balls", "baking bread", "playing chess", "flying a kite",
+           "spinning wool", "turning a wheel", "skipping rope", "walking a dog",
+           "pumping water", "building a sandcastle", "feeding birds", "blowing glass",
+           "grinding coffee", "digging a hole", "sweeping leaves", "flipping pancakes",
+           "catching a ball", "bouncing a ball", "lighting a candle", "rowing a boat",
+           "driving a car", "steaming milk", "pitching a tent", "beating eggs",
+           "mixing paint", "pressing flowers", "pushing a cart", "harvesting rice",
+           "throwing a frisbee", "braiding hair", "shuffling cards", "picking apples",
+           "reeling in a fish", "tuning a guitar",
+           "grilling corn", "decorating a cake", "drawing a circle", "blowing bubbles",
+           "sanding wood", "folding paper", "shaking hands")
+
+
+def targeted_clips(blocked,used,folder,rng,deadline):
+    phrases = list(PHRASES)
+    rng.shuffle(phrases)
+    for phrase in phrases:
+        if time.monotonic()>=deadline:
+            return
+        verb,obj = phrase.split(" ",1)
+        if verb in blocked or verb in EXCLUDE:
+            continue
+        ipa = pronunciation(verb)
+        if not ipa:
+            continue
+        try:
+            pages = search(phrase,video=True)
+        except bank.PhotoUnavailable:
+            continue
+        for page in pages:
+            asset = parse(page,phrase,video=True,direct=True)
+            if not asset or "stock:"+asset["id"] in used:
+                continue
+            path = download_clip(asset,folder,phrase)
+            if path:
+                yield verb,obj,ipa,asset["id"],path,asset
+                break
+
+
 def new_clips(blocked, used, folder, rng, deadline):
     # Mine short human-action captions. Only accept a concrete direct object,
     # a common action verb, and multiple matching frames. No generated IDs.
+    seen = set()
+    for clip in targeted_clips(blocked,used,folder,rng,deadline):
+        seen.add(clip[0])
+        yield clip
     wn = dictionary()
     allowed = set().union(*nouns().values())
     from wordfreq import zipf_frequency
     people = ['woman','man','person','worker','chef','athlete','player']
     rng.shuffle(people)
-    seen = set()
     for offset in range(0,500,25):
         for person in people:
             if time.monotonic()>=deadline:
                 return
-            for page in search(person,video=True,offset=offset):
+            try:
+                pages = search(person,video=True,offset=offset)
+            except bank.PhotoUnavailable:
+                continue
+            for page in pages:
                 label = history.norm(page.get('title','').removeprefix('File:').rsplit('.',1)[0].replace('_',' '))
                 match = re.search(r'\b'+person+r' ([a-z]{2,12}ing) (an? |the )?([a-z]{3,14})\b',label)
                 if not match:

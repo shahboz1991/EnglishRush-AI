@@ -20,6 +20,10 @@ FAMILIES = {
 def available_photos(d):
     groups = {}
     titles = {title:FAMILIES.get(family,family) for family,title,_ in bank.BANK}
+    titles.update({"Everyday transportation":"Getting around", "Travel essentials":"Getting around",
+                   "Things at school":"At school", "School supplies":"At school",
+                   "Fruit":"Food and drinks", "Hand tools":"Everyday tools", "In the garden":"Outdoors",
+                   "Technology":"Technology"})
     rows = bank.catalog(d.OBJECT_TOPICS)[:len(bank.BANK)+len(d.OBJECT_TOPICS)]
     for theme, items in rows:
         extra = d.NAMING_EXTRA.get(theme) or bank.REVIEWED_SEVENTHS.get(theme)
@@ -84,6 +88,7 @@ def choose_photos(d, kind, pool, blocked, used, rng, live, deadline, old_visual)
 
 def photo_candidates(d,kind,day,rows,blocked,used,rng,deadline,visual):
     groups = available_photos(d)
+    known = {history.topic_key(r) for r in rows}
     for live in (False,True):
         if live:
             print("Expanding photo vocabulary from WordNet and Wikimedia Commons",flush=True)
@@ -92,7 +97,7 @@ def photo_candidates(d,kind,day,rows,blocked,used,rng,deadline,visual):
                     groups.setdefault(theme,{}).setdefault(word.capitalize(),(None,[]))
         themes = list(groups)
         rng.shuffle(themes)
-        themes.sort(key=lambda t:history.topic_key({'theme':t}) in {history.topic_key(r) for r in rows})
+        themes.sort(key=lambda t:history.topic_key({'theme':t}) in known)
         for title in themes:
             if time.monotonic()>=deadline:
                 return
