@@ -222,6 +222,38 @@
   "theme": "Expressions and gestures",
   "topic_key": "topic:expressions and gestures",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:4277463": [
+      "0fadbd9959393731",
+      "3763b3b3731b3a1b",
+      "33b3b3b373333b19"
+    ],
+    "stock:4586440": [
+      "1733333331696969",
+      "1b1b1b1333296969",
+      "2737373733696969"
+    ],
+    "stock:4586951": [
+      "0b191f1b17070717",
+      "1b19131b170b1333",
+      "272717273f3b3b1b"
+    ],
+    "stock:7280063": [
+      "2161e17d39393931",
+      "65606c6c6c6c7c70",
+      "63766c6e6e6c7c70"
+    ],
+    "stock:7299370": [
+      "6de4e670f1983121",
+      "327273387cc818b0",
+      "19a9b91c7cc61890"
+    ],
+    "stock:8627659": [
+      "1139332707070f2f",
+      "581c151307070b0f",
+      "79692927252f0797"
+    ]
+  },
   "words": [
     "clapping my hands",
     "hugging someone",
