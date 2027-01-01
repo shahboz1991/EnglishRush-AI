@@ -193,6 +193,29 @@
   "theme": "Polar wildlife",
   "topic_key": "topic:polar wildlife",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:18529618": [
+      "ac8dcf0686063eb0"
+    ],
+    "photo:27047487": [
+      "0f0f0f1f0f476725"
+    ],
+    "photo:27394974": [
+      "8f8d9b8d2d070f05"
+    ],
+    "photo:29526909": [
+      "0d0d66c3c3c6c311"
+    ],
+    "photo:34958243": [
+      "b69a5bc8e8b9c2c9"
+    ],
+    "photo:5745447": [
+      "093a6804890f630f"
+    ],
+    "photo:7177195": [
+      "8ca4752d8f351c1c"
+    ]
+  },
   "words": [
     "arctic fox",
     "bobcat",
