@@ -1,10 +1,11 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 356 entries. Historical records without word metadata: 29
+# 363 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
 anchor
 apple
+arctic fox
 armchair
 avocado
 backpack
@@ -21,6 +22,7 @@ blazer
 blowing
 blowing bubbles
 blueberry
+bobcat
 bookshelf
 broccoli
 brownie
@@ -170,6 +172,7 @@ motorcycle
 moving
 moving a chess piece
 muffin
+musk ox
 nail file
 nightstand
 oatmeal
@@ -205,6 +208,7 @@ pipe wrench
 playing
 playing the piano
 pliers
+polar bear
 pouring
 pouring coffee
 pouring the tea
@@ -222,6 +226,7 @@ read
 reading
 reading a book
 red panda
+reindeer
 remote control
 riding
 riding a horse
@@ -269,6 +274,7 @@ snorkeling underwater
 snow leopard
 snowboarding
 snowboarding in the mountains
+snowy owl
 soap
 sofa
 spatula
@@ -332,6 +338,7 @@ vacuuming at home
 vacuuming the floor
 waffle
 wallet
+walrus
 wardrobe
 washing
 washing a car

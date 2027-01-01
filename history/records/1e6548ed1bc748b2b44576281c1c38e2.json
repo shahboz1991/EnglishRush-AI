@@ -3,6 +3,7 @@
   "content_sha256": "4a5fefe799962ef1146444615dd70c8bd6035a5dd11ab95a1f2cdd2842705934",
   "created_at": "2027-01-01T03:49:06.070808+00:00",
   "day": "2027-01-04",
+  "generated_at": "2027-01-01T03:49:45.832010+00:00",
   "id": "1e6548ed1bc748b2b44576281c1c38e2",
   "image_sequence": [
     "photo:5745447",
@@ -189,10 +190,11 @@
   ],
   "semantic_sha256": "a769ff178ea010e117c427a0abe6decc8ae278f6db791e25a42e60a435606450",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Polar wildlife",
   "topic_key": "topic:polar wildlife",
   "topic_reuse": false,
+  "video_sha256": "86e8d8856e0f0d64bbbfccc03fb172350407548d618e8b679f971d0e57706a2b",
   "visual_fingerprints": {
     "photo:18529618": [
       "ac8dcf0686063eb0"
