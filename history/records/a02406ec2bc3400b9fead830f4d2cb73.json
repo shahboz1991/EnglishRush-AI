@@ -1,5 +1,7 @@
 {
   "category": "action2",
+  "claimed_at": "2027-01-01T19:02:06.489189+00:00",
+  "container_id": "17933611899224192",
   "content_sha256": "d011355a34e3cf75d44cff0203c6351ab4a0835a0fb5443b4dded8fcff8d2aa8",
   "created_at": "2027-01-01T05:51:15.107635+00:00",
   "day": "2027-01-02",
@@ -219,10 +221,11 @@
     "i am wiping the table",
     "i am zipping up my jacket"
   ],
-  "status": "generated",
+  "status": "publishing",
   "theme": "Everyday simple actions",
   "topic_key": "topic:everyday simple actions",
   "topic_reuse": false,
+  "upload_sha256": "1b74a0b4092cb685ce860067f3d23a90d8e24088a981af26ea375e3a17a5169f",
   "video_sha256": "eceb5ebdf1330ac997da34887b2f13bf6d501fbcb7632d4232b95d3d78335219",
   "visual_fingerprints": {
     "stock:4820377": [
