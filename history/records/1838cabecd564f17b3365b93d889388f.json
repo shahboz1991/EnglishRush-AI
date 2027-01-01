@@ -250,6 +250,29 @@
   "theme": "Flowers",
   "topic_key": "topic:flowers",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:11111924": [
+      "87d9ec2618cb9e2c"
+    ],
+    "photo:13968815": [
+      "1f63eb61f1f93323"
+    ],
+    "photo:14306899": [
+      "000c327171717133"
+    ],
+    "photo:14425787": [
+      "aa8b1b191b4b474c"
+    ],
+    "photo:20013414": [
+      "0fb7cf8cb7936d1f"
+    ],
+    "photo:26268377": [
+      "133c383874333665"
+    ],
+    "photo:7049408": [
+      "9a931fb3f26362f2"
+    ]
+  },
   "words": [
     "daffodil",
     "daisy",
