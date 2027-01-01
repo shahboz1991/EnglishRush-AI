@@ -250,6 +250,29 @@
   "theme": "Cleaning supplies",
   "topic_key": "topic:cleaning supplies",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:12167653": [
+      "5f33afab2b2e4e17"
+    ],
+    "photo:15213501": [
+      "00000424244a627c"
+    ],
+    "photo:296359": [
+      "2acf6092796961f1"
+    ],
+    "photo:33975375": [
+      "1339393939391d1f"
+    ],
+    "photo:36128264": [
+      "06260f0f0b0b0326"
+    ],
+    "photo:36548678": [
+      "0fa7db9f27cf4f0f"
+    ],
+    "photo:3972703": [
+      "030703071b73c30f"
+    ]
+  },
   "words": [
     "broom",
     "bucket",
