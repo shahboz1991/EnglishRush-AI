@@ -3,6 +3,7 @@
   "content_sha256": "9a87911ceba64d3f1b09c06f26af89fff2ed3d48e5484a43fc5abd7bdcab63f4",
   "created_at": "2027-01-01T12:51:19.419344+00:00",
   "day": "2027-01-02",
+  "generated_at": "2027-01-01T12:51:45.978363+00:00",
   "id": "1838cabecd564f17b3365b93d889388f",
   "image_sequence": [
     "photo:13968815",
@@ -246,10 +247,11 @@
   ],
   "semantic_sha256": "090a1b72589f61ef93654adc6049c3bd0fa3590922f319f4eaeb37c8b1d34d8a",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Flowers",
   "topic_key": "topic:flowers",
   "topic_reuse": false,
+  "video_sha256": "234f679ab9c4392adabb85b39487eefa590cffb95155576ae42fa5aabd7fd075",
   "visual_fingerprints": {
     "photo:11111924": [
       "87d9ec2618cb9e2c"

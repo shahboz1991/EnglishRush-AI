@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 425 entries. Historical records without word metadata: 29
+# 432 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -77,6 +77,8 @@ cutting the paper
 cutting with scissors
 cycling
 cycling outside
+daffodil
+daisy
 dancing
 dancing in a studio
 deer
@@ -177,6 +179,7 @@ lamp
 laughing
 laughing out loud
 laundry basket
+lavender
 life ring
 lighthouse
 lightning
@@ -207,6 +210,7 @@ nodding my head
 oatmeal
 omelet
 orangutan
+orchid
 packing
 packing a suitcase
 paddling
@@ -272,6 +276,7 @@ rinsing
 rinsing the tomatoes
 rocking chair
 rolling pin
+rose
 rowing
 rowing a boat
 ruler
@@ -346,6 +351,7 @@ styling
 styling my hair
 submarine
 suitcases
+sunflower
 sunglasses
 surfing
 surfing a wave
@@ -374,6 +380,7 @@ trimming a bush
 trowel
 truck
 tugboat
+tulip
 tweezers
 tying
 tying my shoelaces
