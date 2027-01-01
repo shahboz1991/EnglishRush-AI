@@ -1,0 +1,178 @@
+{
+  "category": "naming1",
+  "content_sha256": "a2c8b1a50ad9e199eab7867f4cff00dbb994d550d92e56a1454eeef0e55bb8a4",
+  "created_at": "2027-01-01T03:31:02.254648+00:00",
+  "day": "2027-01-01",
+  "id": "ea2d27b0e15c4327872bfd0107e627c8",
+  "image_sequence": [
+    "photo:3755585",
+    "photo:4886902",
+    "photo:8327632",
+    "photo:5010207",
+    "photo:13458970",
+    "photo:17966851"
+  ],
+  "images": [
+    "photo:13458970",
+    "photo:17966851",
+    "photo:3755585",
+    "photo:4886902",
+    "photo:5010207",
+    "photo:8327632"
+  ],
+  "photo_attribution": [],
+  "script": [
+    {
+      "ipa": "ˈpɪloʊ",
+      "main": "Pillow",
+      "min": 5.0,
+      "object_photo": 3755585,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɪloʊ",
+      "main": "Pillow",
+      "min": 2.0,
+      "object_photo": 3755585,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "Pillow."
+    },
+    {
+      "ipa": "ˈblæŋkət",
+      "main": "Blanket",
+      "min": 5.0,
+      "object_photo": 4886902,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈblæŋkət",
+      "main": "Blanket",
+      "min": 2.0,
+      "object_photo": 4886902,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "Blanket."
+    },
+    {
+      "ipa": "klɑk",
+      "main": "Clock",
+      "min": 5.0,
+      "object_photo": 8327632,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "klɑk",
+      "main": "Clock",
+      "min": 2.0,
+      "object_photo": 8327632,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "Clock."
+    },
+    {
+      "ipa": "ˈmɪrər",
+      "main": "Mirror",
+      "min": 5.0,
+      "object_photo": 5010207,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈmɪrər",
+      "main": "Mirror",
+      "min": 2.0,
+      "object_photo": 5010207,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "Mirror."
+    },
+    {
+      "ipa": "dɔr",
+      "main": "Door",
+      "min": 5.0,
+      "object_photo": 13458970,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "dɔr",
+      "main": "Door",
+      "min": 2.0,
+      "object_photo": 13458970,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "Door."
+    },
+    {
+      "ipa": "ˈwɪndoʊ",
+      "main": "Window",
+      "min": 5.0,
+      "object_photo": 17966851,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈwɪndoʊ",
+      "main": "Window",
+      "min": 2.0,
+      "object_photo": 17966851,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 6,
+      "theme": "Everyday home objects",
+      "voice": "Window."
+    }
+  ],
+  "semantic_sha256": "1f999e3e5208a683b3b953af591152e3905f7d18c98f0ad12d3cf3cfe0c33577",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Everyday home objects",
+  "topic_key": "topic:everyday home objects",
+  "topic_reuse": false,
+  "words": [
+    "blanket",
+    "clock",
+    "door",
+    "mirror",
+    "pillow",
+    "window"
+  ]
+}
