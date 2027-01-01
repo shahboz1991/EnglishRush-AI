@@ -43,7 +43,7 @@ class Refill(unittest.TestCase):
     def test_direct_video_requires_exact_phrase_and_visual_check(self):
         item=page("Juggling balls.webm")
         item["imageinfo"][0]["mime"]="video/webm"
-        with patch.object(m,"PHRASES",["juggling balls"]),patch.object(m,"search",return_value=[item]),patch.object(m,"pronunciation",return_value="ipa"),patch.object(m,"download_clip",return_value=None) as validate:
+        with patch.object(m,"INTRANSITIVE",()),patch.object(m,"PHRASES",["juggling balls"]),patch.object(m,"search",return_value=[item]),patch.object(m,"pronunciation",return_value="ipa"),patch.object(m,"download_clip",return_value=None) as validate:
             self.assertEqual(list(m.targeted_clips(set(),set(),None,random.Random(),float('inf'))),[])
             validate.assert_called_once()
             validate.return_value=Path("movie.webm")
@@ -86,6 +86,14 @@ class Refill(unittest.TestCase):
         self.assertIsNone(m.parse(p,'carrying a bucket',True))
         p['title']='File:Robot carrying a box.webm'
         self.assertIsNone(m.parse(p,'carrying a box',True))
+
+    def test_intransitive(self):
+        clips=[(v,'','ipa',i,Path(str(i)),None) for i,v in enumerate(m.INTRANSITIVE[:6])]
+        rng=random.Random(53)
+        with patch.object(a,'available_clips',return_value=clips),patch.object(a,'clip_fingerprint',side_effect=lambda _:['%016x'%rng.getrandbits(64) for _ in range(3)]):
+            scenes,_,_=next(a.action_candidates(d,'action1',dt.date(2027,1,2),[],set(),set(),None,rng,float('inf'),[]))
+        self.assertEqual(scenes[1]['voice'],'I am juggling.')
+        self.assertEqual(d.action_frame(scenes[1],1,12,.5).size,(1080,1920))
 
     def test_regrouped_actions(self):
         clips=[(v,'a box','ipa',i,Path(str(i)),None) for i,v in enumerate(['moving','pushing','lifting','packing','opening','shaking','weighing'])]

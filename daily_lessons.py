@@ -948,7 +948,7 @@ def action_frame(scene,n,total,progress):
     d.rounded_rectangle((110,490,969,1089),radius=18,fill="#ffffff")
     d.rounded_rectangle((94,1145,986,1360),radius=30,fill="#ffffff")
     if scene.get("answer"):
-        parts=[("I am ",NAVY),(scene["verb"],"#c52332"),(" "+scene["object"]+".",NAVY)]
+        parts=[("I am ",NAVY),(scene["verb"],"#c52332"),((" "+scene["object"] if scene["object"] else "")+".",NAVY)]
         size=60
         while sum(d.textlength(x,font=font(size)) for x,c in parts)>820 and size>36:size-=2
         f=font(size);width=sum(d.textlength(x,font=f) for x,c in parts)
@@ -964,7 +964,7 @@ def action_frame(scene,n,total,progress):
         d.text((540,1455),scene["verb"].capitalize(),font=f,fill="#ffde32",stroke_width=5,stroke_fill="#b7202a",anchor="mm")
         center(d,"/"+scene["ipa"]+"/",1520,46,NAVY,860,False)
     else:
-        center(d,"I am _____ "+scene["object"]+".",1180,57,NAVY,840)
+        center(d,("I am _____ "+scene["object"]).rstrip()+".",1180,57,NAVY,840)
         duration=scene.get("duration",5.5)
         intro=scene.get("intro",1.5)
         elapsed=progress*duration

@@ -20,6 +20,9 @@ jobs:
         run: python -m unittest -v test_history.py test_refill.py
       - name: Check live dictionary, classification and media discovery without publishing
         run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
           python -m pip install -r requirements-refill.txt
           python -u - <<'PY'
           import media_discovery as m, daily_lessons as d, theme_bank as b
@@ -39,7 +42,8 @@ jobs:
           else:
               raise RuntimeError("No live source passed both metadata and visual validation")
           with tempfile.TemporaryDirectory() as folder:
-              clip=next(m.new_clips(set(),set(),Path(folder),random.Random(1),time.monotonic()+160),None)
+              used={line.strip() for line in Path("used_words.txt").read_text().splitlines()}
+              clip=next(m.new_clips(used,set(),Path(folder),random.Random(1),time.monotonic()+110),None)
               if clip:
                   print("Live video:",clip[0],clip[1],clip[5]["source"])
               else:

@@ -166,7 +166,7 @@ def action_candidates(d,kind,day,rows,blocked,used,folder,rng,deadline,visual):
                 base = dict(action='real',action_format=2,theme=title,verb=v,object=o,ipa=ipa,
                             round=i,rounds=6,stock_id=p,stock_source=a['source'] if a else f'https://www.pexels.com/video/{p}/')
                 scenes.extend([dict(base,voice='What am I doing?',min=5.5),
-                               dict(base,answer=True,voice=f'I am {v} {o}.',min=4.)])
+                               dict(base,answer=True,voice=f'I am {v} {o}'.rstrip()+'.',min=4.)])
             yield scenes, {c[3]:c[4] for c in picked}, [c[5] for c in picked if c[5]]
         picked=[]
 

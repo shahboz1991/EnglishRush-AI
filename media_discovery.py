@@ -198,14 +198,27 @@ PHRASES = ("juggling balls", "baking bread", "playing chess", "flying a kite",
            "sanding wood", "folding paper", "shaking hands")
 
 
+# These verbs can form a complete beginner sentence without an object.
+INTRANSITIVE = ("juggling","kayaking","canoeing","windsurfing","skipping","jogging",
+                "sprinting","bowling","smiling","waving","yawning","sneezing","surfing",
+                "swinging","marching","crawling","meditating","spinning","sliding","hopping",
+                "bouncing","jumping","snorkeling","skating","sailing","dancing","swimming",
+                "rollerblading","skiing","snowboarding","skateboarding","balancing","climbing",
+                "stretching","running","drumming","knitting","weaving","sewing","cooking",
+                "walking","sleeping","whistling","laughing","clapping","diving","cycling")
+
+
 def targeted_clips(blocked,used,folder,rng,deadline):
     phrases = list(PHRASES)
     rng.shuffle(phrases)
-    for phrase in phrases:
+    verbs=[v for v in INTRANSITIVE if v not in blocked]
+    rng.shuffle(verbs)
+    seen_verbs=set()
+    for phrase in verbs+phrases:
         if time.monotonic()>=deadline:
             return
-        verb,obj = phrase.split(" ",1)
-        if verb in blocked or verb in EXCLUDE:
+        verb,_,obj = phrase.partition(" ")
+        if verb in blocked or verb in EXCLUDE or verb in seen_verbs:
             continue
         ipa = pronunciation(verb)
         if not ipa:
@@ -214,14 +227,20 @@ def targeted_clips(blocked,used,folder,rng,deadline):
             pages = search(phrase,video=True)
         except bank.PhotoUnavailable:
             continue
+        accepted=0
         for page in pages:
+            if time.monotonic()>=deadline:
+                return
             asset = parse(page,phrase,video=True,direct=True)
             if not asset or "stock:"+asset["id"] in used:
                 continue
+            accepted+=1
             path = download_clip(asset,folder,phrase)
             if path:
+                seen_verbs.add(verb)
                 yield verb,obj,ipa,asset["id"],path,asset
                 break
+        print("Action search",phrase,"files",len(pages),"metadata matches",accepted,flush=True)
 
 
 def new_clips(blocked, used, folder, rng, deadline):
