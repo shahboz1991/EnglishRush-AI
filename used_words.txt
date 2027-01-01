@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 394 entries. Historical records without word metadata: 29
+# 406 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -225,6 +225,8 @@ pipe wrench
 playing
 playing the piano
 pliers
+plugging
+plugging in my charger
 polar bear
 polishing
 polishing a shoe
@@ -252,6 +254,10 @@ repairing a bike
 rhinoceros
 riding
 riding a horse
+ringing
+ringing the doorbell
+rinsing
+rinsing the tomatoes
 rocking chair
 rolling pin
 rowing
@@ -309,6 +315,8 @@ spraying paint on a canvas
 squeezing
 squeezing a lemon
 squirrel
+stacking
+stacking paper cups
 star trails
 steering wheel
 stirring
@@ -383,6 +391,8 @@ weaving on a loom
 whisk
 window
 windshield
+wiping
+wiping the table
 wolf
 wombat
 wrapping
@@ -394,3 +404,5 @@ yacht
 yak
 yogurt
 zebra
+zipping
+zipping up my jacket
