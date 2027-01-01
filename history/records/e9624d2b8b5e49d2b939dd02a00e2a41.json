@@ -193,6 +193,29 @@
   "theme": "At the harbor",
   "topic_key": "topic:at the harbor",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:10409442": [
+      "0000000041000000"
+    ],
+    "photo:12621552": [
+      "00100679f89e197a"
+    ],
+    "photo:14827359": [
+      "0b8090c1c3a04007"
+    ],
+    "photo:2268744": [
+      "8c98d84124e7fd3d"
+    ],
+    "photo:2526036": [
+      "e67e3c1313010110"
+    ],
+    "photo:33856334": [
+      "a903e46848741e3b"
+    ],
+    "photo:8352381": [
+      "4e8f838b8b2c2e0c"
+    ]
+  },
   "words": [
     "anchor",
     "beach umbrella",
