@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 375 entries. Historical records without word metadata: 29
+# 382 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -33,6 +33,7 @@ brushing with a toothbrush
 bumper
 buoy
 bus
+canoe
 car
 carrot
 carrying
@@ -100,6 +101,7 @@ exercising
 exercising with weights
 exhaust pipe
 ferret
+ferry
 fishing
 fishing in the ocean
 fishing net
@@ -145,6 +147,7 @@ jump rope
 jumping
 jumping rope
 kangaroo
+kayak
 kettle
 kettlebell
 keyboard
@@ -247,6 +250,7 @@ rowing a boat
 ruler
 running
 running on the track
+sailboat
 sailing
 sailing at sea
 sanding
@@ -308,6 +312,7 @@ strumming
 strumming a guitar
 styling
 styling my hair
+submarine
 suitcases
 sunglasses
 surfing
@@ -336,6 +341,7 @@ trimming
 trimming a bush
 trowel
 truck
+tugboat
 tweezers
 tying
 tying my shoelaces
@@ -373,5 +379,6 @@ wrapping a gift
 writing
 writing notes
 wrote
+yacht
 yak
 yogurt
