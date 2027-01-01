@@ -25,7 +25,10 @@
     "photo:40046466",
     "photo:40331093"
   ],
+  "instagram_media_id": "18002606187062355",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2027-01-01T13:01:56.238487+00:00",
   "script": [
     {
       "ipa": "kɑr",
@@ -192,7 +195,7 @@
   ],
   "semantic_sha256": "baeb78bc29ad56c5adbbe5cf48c85a0c3f8e6aec9deb58c77f2419d736fd4120",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "superseded_preview": {
     "content_sha256": "78eb96de5bcb534da019cbf7a2a33687d80676fdd2c30ef393109c56a7be7e4e",
     "generated_at": "2027-01-01T03:31:54.612609+00:00",
