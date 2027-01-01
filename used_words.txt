@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 418 entries. Historical records without word metadata: 29
+# 425 entries. Historical records without word metadata: 29
 adding
 adding salt
 airplane
@@ -28,9 +28,11 @@ blueberry
 bobcat
 bookshelf
 broccoli
+broom
 brownie
 brushing
 brushing with a toothbrush
+bucket
 bumper
 buoy
 bus
@@ -94,6 +96,7 @@ drink
 drinking
 drinking a glass of milk
 dumbbell
+dustpan
 eating
 eating breakfast
 eating in the morning
@@ -191,6 +194,7 @@ measuring with a ruler
 milking
 milking a cow
 mirror
+mop
 motorcycle
 moving
 moving a chess piece
@@ -282,6 +286,7 @@ sawing
 sawing wood
 scissors
 screwdriver
+scrub brush
 sculpting
 sculpting with clay
 sesame
@@ -317,6 +322,7 @@ snowy owl
 soap
 sofa
 spatula
+sponge
 spoon
 spraying
 spraying paint on a canvas
@@ -377,6 +383,7 @@ typing on a laptop
 unlocking
 unlocking a door
 usb flash drive
+vacuum cleaner
 vacuuming
 vacuuming at home
 vacuuming the floor
