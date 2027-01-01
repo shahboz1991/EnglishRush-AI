@@ -232,6 +232,7 @@ jobs:
           then
             if test "${EXACT_PREPARED:-}" = 1; then echo "Exact prepared artifact failed validation; refusing substitution"; exit 1; fi
             rm -rf output
+            python -m pip install -r requirements-refill.txt || echo "::warning::Live discovery dependencies unavailable, trying existing media"
             python daily_lessons.py --category "$CATEGORY" --day "$RUN_DAY"
           fi
       - name: Validate prepared Reel

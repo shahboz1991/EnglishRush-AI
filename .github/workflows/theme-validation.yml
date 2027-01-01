@@ -2,7 +2,7 @@ name: EnglishRush - Theme uniqueness tests
 on:
   push:
     branches: [main]
-    paths: ['theme_bank.py', 'history_store.py', 'daily_lessons.py', 'test_history.py', '.github/workflows/theme-validation.yml']
+    paths: ['adaptive_lessons.py', 'media_discovery.py', 'refill_check.py', 'requirements-refill.txt', 'test_refill.py', 'theme_bank.py', 'history_store.py', 'daily_lessons.py', 'test_history.py', '.github/workflows/theme-validation.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,19 +17,31 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow
       - name: Verify theme uniqueness and publication guard
-        run: python -m unittest -v test_history.py
-      - name: Verify live image lookup and decoding (no publication)
+        run: python -m unittest -v test_history.py test_refill.py
+      - name: Check live dictionary, classification and media discovery without publishing
         run: |
-          python - <<'PY'
-          import theme_bank as b,daily_lessons as d
-          matches=[]
-          for word in ("Cow","Horse","Lion","Elephant","Apple","Carrot"):
+          python -m pip install -r requirements-refill.txt
+          python -u - <<'PY'
+          import media_discovery as m, daily_lessons as d, theme_bank as b
+          import tempfile, random, time
+          from pathlib import Path
+          words = m.nouns()
+          print("Dictionary size by topic:", {k:len(v) for k,v in words.items()})
+          assert any(words.values()) and m.pronunciation("apple")
+          for subject in ("Banana","Orange","Elephant","Swan","Cat","Giraffe","Dog","Lemon","Pineapple","Chicken","Zebra","Spoon"):
               try:
-                  image=b.resolve(word)
-                  result=d.photo_asset(image)
-                  matches.append(result.size)
-                  print(word,b.ASSETS[image]["source"],result.size)
-              except (b.PhotoUnavailable,OSError,ValueError) as e:
-                  print(word,type(e).__name__)
-          assert matches, "No live Commons photos verified; generation will fail closed or use verified Pexels topics"
+                  pid = m.photo(subject, False, set(), d.photo_asset)
+              except b.PhotoUnavailable:
+                  continue
+              if pid:
+                  print("Live photo:", subject, b.source(pid), d.photo_asset(pid).size)
+                  break
+          else:
+              raise RuntimeError("No live source passed both metadata and visual validation")
+          with tempfile.TemporaryDirectory() as folder:
+              clip=next(m.new_clips(set(),set(),Path(folder),random.Random(1),time.monotonic()+160),None)
+              if clip:
+                  print("Live video:",clip[0],clip[1],clip[5]["source"])
+              else:
+                  print("::warning::No new clip confirmed during this short sample")
           PY

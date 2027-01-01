@@ -582,9 +582,13 @@ def new_naming_lesson(kind,batch,attempt=0,reuse=False,blocked=()):
     theme,items=theme_bank.remixed(OBJECT_TOPICS,ordinal,attempt) if reuse else bank[(ordinal+attempt)%len(bank)]
     try: extra=naming_extra(theme,items,ordinal+attempt,blocked)
     except theme_bank.PhotoUnavailable: return None
+    return naming_rounds(theme,[*items,extra])
+
+def naming_rounds(theme,items):
+    if len(items)!=7: raise ValueError("Expected seven learning targets")
     plurals={"Scissors","Tweezers","Pliers","Headphones","Sunglasses","Pears","Bananas","Suitcases","Flowerpots","Gardening gloves","Pruning shears","Binoculars","Ski goggles"}
     scenes=[]
-    for i,(word,ipa,pid) in enumerate([*items,extra],1):
+    for i,(word,ipa,pid) in enumerate(items,1):
         question="What are these called?" if word in plurals else "What is this called?"
         common={"object_photo":pid,"theme":theme,"main":word,"ipa":ipa,"question":question,"round":i,"rounds":7}
         if i<=6: scenes += [dict(common,voice=question,min=5.0),dict(common,answer=True,voice=word+".",min=2.0)]
@@ -1413,6 +1417,7 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
     failed_media=set()
     reviewed_stock={}
     found=False
+    replacement_theme=OWNER_TOPIC_REPLACEMENTS.get((day.isoformat(),kind))
     fresh_limit=len(vocabulary_catalog()) if kind=="vocabulary" else len(naming_catalog()) if kind in NAMING_SLOTS else len(theme_bank.catalog(OBJECT_TOPICS)) if kind in PHOTO_SLOTS else len(ACTION_GROUPS)*ACTION_ROUNDS if kind in ("quiz",*ACTION_SLOTS) else 1000
     recent_history=history.content_records() if not dry_run else []
     upgrade=history.pending_naming_upgrade(day,kind,recent_history)
@@ -1489,7 +1494,11 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
             # Every title was visited, including titles with no free seventh
             # target which return None. Keep the durable exhaustion proof.
             checked.update(history.fresh_topic_keys(kind))
-    if not found: raise RuntimeError("No unused word/image combination or quiz scenario available; refusing recycled material")
+    if not found and kind in NEW_SLOTS and not (dry_run or approval_preview or upgrade or preview_theme or replacement_theme):
+        import adaptive_lessons, sys
+        scenes,reviewed_stock,credit,details,record=adaptive_lessons.assemble(sys.modules[__name__],kind,day,media_dir,checked)
+        found=True
+    if not found: raise RuntimeError("No eligible lesson for the requested preview or legacy format")
     if kind in ("quiz",*ACTION_SLOTS):
         answers=[x for x in scenes if x.get("answer")]
         if len(answers)!=6 or len({x["verb"] for x in answers})!=6 or len({x["stock_id"] for x in answers})!=6:
@@ -1610,12 +1619,13 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
     if "action" in scenes[0]: title="What am I doing? Six actions: "+scenes[0]["theme"]
     if "quiz_subject" in scenes[0]: title+=": "+scenes[0]["theme"]
     caption_start=naming_caption(scenes) if kind in NAMING_SLOTS else title+"! Follow for daily English lessons.\n"
-    (OUT/"caption.txt").write_text(caption_start+credit+("Footage: Pexels.\n" if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind in WORDLIST_SLOTS else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
+    footage_credit="Footage: Wikimedia Commons and/or Pexels.\n" if any(s.get("stock_source","").startswith("https://commons.") for s in scenes) else "Footage: Pexels.\n"
+    (OUT/"caption.txt").write_text(caption_start+credit+(footage_credit if "stock_id" in scenes[0] else "Photos: Pexels and/or Wikimedia Commons.\n" if "object_photo" in scenes[0] or kind in WORDLIST_SLOTS else "")+"#LearnEnglish #EnglishRush #EnglishPractice #EnglishTips",encoding="utf-8")
     import hashlib
     content_key, content_sha = content_signature(scenes)
     video_sha = hashlib.sha256((OUT/"reel.mp4").read_bytes()).hexdigest()
     if record: history.finish(record,video_sha)
-    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"naming_rounds":7 if kind in NAMING_SLOTS else None,"revealed_answers":6 if kind in NAMING_SLOTS else None,"last_comment_only":True if kind in NAMING_SLOTS else None,"first_photo_visible_policy":1 if kind in NAMING_SLOTS else None,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run or approval_preview,"approval_pending":approval_preview,"stock_sources":list(dict.fromkeys(f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
+    (OUT/"manifest.json").write_text(json.dumps({"uniqueness_policy":3,"naming_rounds":7 if kind in NAMING_SLOTS else None,"revealed_answers":6 if kind in NAMING_SLOTS else None,"last_comment_only":True if kind in NAMING_SLOTS else None,"first_photo_visible_policy":1 if kind in NAMING_SLOTS else None,"style_policy":NEW_STYLE if kind in NEW_SLOTS else None,"lesson_format":"action-v2" if kind in ("quiz",*ACTION_SLOTS) else "naming-v4" if kind in NAMING_SLOTS else "vocabulary-v4" if kind=="vocabulary" else "grammar-quiz" if kind=="quiz2" else kind,"history_id":record["id"] if record else None,"semantic_sha256":record["semantic_sha256"] if record else None,"content_key":content_key,"content_sha256":content_sha,"video_sha256":video_sha,"category":kind,"publish_day":day.isoformat(),"duration":sum(frames)/FPS,"test_only":dry_run or approval_preview,"approval_pending":approval_preview,"stock_sources":list(dict.fromkeys(s.get("stock_source") or f"https://www.pexels.com/video/{s['stock_id']}/" for s in scenes if "stock_id" in s)), "theme":scenes[0].get("theme"),"topic_reuse":record.get("topic_reuse",False) if record else False,"photo_attribution":details,"photo_sources":([theme_bank.source(pid) for _,_,pid in scenes[0]["wordlist"]] if kind in WORDLIST_SLOTS else list(dict.fromkeys(theme_bank.source(s["object_photo"]) for s in scenes if "object_photo" in s)))}),encoding="utf-8")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--category",required=True,choices=["vocab","grammar","phrases","grammar2","quiz2","quiz","wordlist",*NEW_SLOTS]);ap.add_argument("--day",default=dt.datetime.now(ZoneInfo("Asia/Dushanbe")).date().isoformat());ap.add_argument("--preview",action="store_true");ap.add_argument("--mute-test",action="store_true");ap.add_argument("--dry-run",action="store_true")
     a=ap.parse_args();day=dt.date.fromisoformat(a.day)

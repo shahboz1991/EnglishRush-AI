@@ -319,9 +319,16 @@ def attribution(scenes):
     # Preserve all metadata internally including hidden photos. Do not
     # put a hidden subject's filename or source URL into the public caption.
     public=[x for x in details if x["id"] not in hidden and x["license"]!="Pexels"]
-    lines=[f'{x["artist"] or "Wikimedia Commons"}, {x["license"]} (cropped): {x["source"]}' for x in public]
-    if any(x["license_url"] for x in public):lines+=sorted({x["license_url"] for x in public if x["license_url"]})
-    return ("Photos: "+("\n".join(lines))+"\n" if lines else ""),details
+    return credits(public,"Photos"),details
+
+def credits(assets,label):
+    lines=[]
+    for x in assets:
+        if str(x["id"]).startswith("commons:") and x["license"].casefold() in {"cc0","cc0 1.0","pd","public domain"}:
+            continue
+        lines.append(f'{x["artist"] or "Wikimedia Commons"}, {x["license"]} (cropped): {x.get("short") or x["source"]}')
+    lines.extend(sorted({x["license_url"] for x in assets if x.get("license_url") and x["license"]!="Pexels"}))
+    return label+": "+"\n".join(lines)+"\n" if lines else ""
 
 STOCK_THEME = {'5592520': 'Household chores', '8550690': 'Household chores', '9472817': 'Household chores', '7640956': 'Household chores', '7308230': 'Household chores', '7351719': 'Household chores', '8803781': 'Cooking', '5644950': 'Cooking', '8507800': 'Cooking', '7673957': 'Cooking', '9332705': 'Cooking', '10431976': 'Cooking', '8500515': 'At school', '7301070': 'At school', '4965979': 'At school', '6957408': 'At school', '5815531': 'At school', '7710590': 'At school', '8160064': 'Morning routine', '6666667': 'Morning routine', '6804280': 'Morning routine', '12322696': 'Morning routine', '8995265': 'Morning routine', '9787018': 'Morning routine', '5319101': 'At the gym', '8533913': 'At the gym', '5789986': 'At the gym', '4367439': 'At the gym', '8979089': 'At the gym', '9502511': 'At the gym', '7782517': 'In the garden', '7421675': 'In the garden', '8125970': 'In the garden', '7456892': 'In the garden', '5469862': 'In the garden', '9465791': 'In the garden'}
 

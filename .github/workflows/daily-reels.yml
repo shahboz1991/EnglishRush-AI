@@ -41,7 +41,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow
       - name: Run duplicate protection tests
-        run: python -m unittest -v test_history.py test_reserve.py
+        run: python -m unittest -v test_history.py test_reserve.py test_rotation.py test_refill.py
       - name: Import permanent history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,8 +52,8 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        category: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush recover four missing slots') && '["action1","naming3","action2","vocabulary"]' || github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') && '["naming1","naming2"]' || github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["naming1","action1","naming2","naming3","action2","vocabulary"]') }}
-        offset: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') || startsWith(github.event.head_commit.message, 'EnglishRush recover four missing slots')))) && '[0]' || '[0,1,2,3,4,5,6]') }}
+        category: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush refill tomorrow') && '["naming2","naming3"]' || github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush recover four missing slots') && '["action1","naming3","action2","vocabulary"]' || github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') && '["naming1","naming2"]' || github.event_name == 'workflow_dispatch' && inputs.category != 'all' && format('["{0}"]', inputs.category) || '["naming1","action1","naming2","naming3","action2","vocabulary"]') }}
+        offset: ${{ fromJSON(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'EnglishRush refill tomorrow') && '[1]' || (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'EnglishRush rebuild rejected previews') || startsWith(github.event.head_commit.message, 'EnglishRush recover four missing slots')))) && '[0]' || '[0,1,2,3,4,5,6]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -103,7 +103,9 @@ jobs:
           if ! command -v ffmpeg >/dev/null || ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || ! test -f /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf; then
             sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
           fi
-      - run: python -m pip install Pillow edge-tts
+      - run: |
+          python -m pip install Pillow edge-tts
+          python -m pip install -r requirements-refill.txt || echo "::warning::Live discovery dependencies unavailable, trying existing media"
         if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
       - name: Generate scheduled English Reel
         if: ${{ env.SKIP_LAUNCH_SLOT != '1' && env.RESERVE_SKIP != '1' }}
@@ -178,6 +180,7 @@ jobs:
             sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-color-emoji
           fi
           python -m pip install Pillow edge-tts
+          python -m pip install -r requirements-refill.txt || echo "::warning::Live discovery dependencies unavailable, trying existing media"
           python reel_preflight.py prepare
       - uses: actions/upload-artifact@v4
         if: env.NEW_REEL == '1'
