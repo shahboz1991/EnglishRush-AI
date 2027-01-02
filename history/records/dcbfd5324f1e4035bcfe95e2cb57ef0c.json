@@ -222,6 +222,38 @@
   "theme": "Everyday chores and errands",
   "topic_key": "topic:everyday chores and errands",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:4318387": [
+      "36246a08bcbcb632",
+      "bdbdac8d9c959a33",
+      "9ba9aa8999b22b32"
+    ],
+    "stock:5592556": [
+      "3131110901030303",
+      "406024440e83a104",
+      "6163616d6d6d4d49"
+    ],
+    "stock:5659614": [
+      "0f07c76c66737567",
+      "92b2b6b6b6616fd7",
+      "6f6f7b7b3f3b1b1e"
+    ],
+    "stock:6624079": [
+      "1a0a2b0e0e363303",
+      "1a1a260e0e363713",
+      "1a0a063232160307"
+    ],
+    "stock:7551100": [
+      "433735ecade77d78",
+      "c136b46cece7bdf8",
+      "c364b47ce7c7b7f1"
+    ],
+    "stock:7551207": [
+      "9585c39a12461b8d",
+      "78181808039d45cc",
+      "968686860e4f1447"
+    ]
+  },
   "words": [
     "crumpling a piece of paper",
     "dusting a shelf",
