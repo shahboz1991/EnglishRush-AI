@@ -23,7 +23,10 @@
     "stock:7551100",
     "stock:7551207"
   ],
+  "instagram_media_id": "18134089367475075",
+  "permalink": null,
   "photo_attribution": [],
+  "published_at": "2027-01-02T19:01:30.080363+00:00",
   "script": [
     {
       "action": "real",
@@ -221,7 +224,7 @@
     "i am pushing a shopping cart",
     "i am scooping ice cream"
   ],
-  "status": "publishing",
+  "status": "published",
   "theme": "Everyday chores and errands",
   "topic_key": "topic:everyday chores and errands",
   "topic_reuse": false,
