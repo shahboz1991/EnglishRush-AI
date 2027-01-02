@@ -1,0 +1,283 @@
+{
+  "category": "naming2",
+  "content_sha256": "10a5db9b61b4e0b7db7529ef4815089daf4bcce7df25484bc27074952e61aca9",
+  "created_at": "2027-01-02T03:47:54.482153+00:00",
+  "day": "2027-01-08",
+  "id": "fa59595784394b57a1e5a5aa716d3874",
+  "image_sequence": [
+    "photo:commons:731c4300b6486b714640cff2b6476ea85a12a5ac",
+    "photo:commons:316cf4517c8123ac4b238478f2b52dfb2295d9b3",
+    "photo:commons:d6d9566830a25f116f81b7748a6d434609b617e6",
+    "photo:commons:298bab047d49a8e5147f5fd66a16dd132ba0bdcc",
+    "photo:commons:794b7e2e61ed2b0b41eb2f9791c060f9b98f4582",
+    "photo:commons:1154083ba435acdac37ea3546ba7a8635fe5a39d",
+    "photo:commons:eaa9db81a98d6249f090c6b75412dedaeb489dd6"
+  ],
+  "images": [
+    "photo:commons:1154083ba435acdac37ea3546ba7a8635fe5a39d",
+    "photo:commons:298bab047d49a8e5147f5fd66a16dd132ba0bdcc",
+    "photo:commons:316cf4517c8123ac4b238478f2b52dfb2295d9b3",
+    "photo:commons:731c4300b6486b714640cff2b6476ea85a12a5ac",
+    "photo:commons:794b7e2e61ed2b0b41eb2f9791c060f9b98f4582",
+    "photo:commons:d6d9566830a25f116f81b7748a6d434609b617e6",
+    "photo:commons:eaa9db81a98d6249f090c6b75412dedaeb489dd6"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "",
+      "id": "commons:731c4300b6486b714640cff2b6476ea85a12a5ac",
+      "license": "Public domain",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=42323280",
+      "source": "https://commons.wikimedia.org/wiki/File:Baseball_glove,_1904.jpg",
+      "title": "File:Baseball glove, 1904.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Baseball_glove%2C_1904.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Baseball glove"
+    },
+    {
+      "artist": "Exey Panteleev",
+      "id": "commons:316cf4517c8123ac4b238478f2b52dfb2295d9b3",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "short": "https://commons.wikimedia.org/?curid=130130161",
+      "source": "https://commons.wikimedia.org/wiki/File:Boxing_Glove.jpg",
+      "title": "File:Boxing Glove.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Boxing_Glove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Boxing glove"
+    },
+    {
+      "artist": "Roland",
+      "id": "commons:d6d9566830a25f116f81b7748a6d434609b617e6",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "short": "https://commons.wikimedia.org/?curid=329419",
+      "source": "https://commons.wikimedia.org/wiki/File:Transparent_dice.jpg",
+      "title": "File:Transparent dice.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Transparent_dice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Dice"
+    },
+    {
+      "artist": "Henry Dundas Sampson",
+      "id": "commons:298bab047d49a8e5147f5fd66a16dd132ba0bdcc",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "short": "https://commons.wikimedia.org/?curid=204874512",
+      "source": "https://commons.wikimedia.org/wiki/File:Cello,_629152_(1).jpg",
+      "title": "File:Cello, 629152 (1).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Cello%2C_629152_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Cello"
+    },
+    {
+      "artist": "MangakaMaiden Photography",
+      "id": "commons:794b7e2e61ed2b0b41eb2f9791c060f9b98f4582",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "short": "https://commons.wikimedia.org/?curid=180189577",
+      "source": "https://commons.wikimedia.org/wiki/File:Gong_2025.jpg",
+      "title": "File:Gong 2025.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Gong_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Gong"
+    },
+    {
+      "artist": "",
+      "id": "commons:1154083ba435acdac37ea3546ba7a8635fe5a39d",
+      "license": "Public domain",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=11791781",
+      "source": "https://commons.wikimedia.org/wiki/File:Skateboard_on_side.JPG",
+      "title": "File:Skateboard on side.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Skateboard_on_side.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Skateboard"
+    },
+    {
+      "artist": "",
+      "id": "commons:eaa9db81a98d6249f090c6b75412dedaeb489dd6",
+      "license": "CC0",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=131377840",
+      "source": "https://commons.wikimedia.org/wiki/File:Camera_lens_(29030649476).jpg",
+      "title": "File:Camera lens (29030649476).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Camera_lens_%2829030649476%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Camera lens"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈbeɪsbɔl ɡlʌv",
+      "main": "Baseball glove",
+      "min": 5.0,
+      "object_photo": "commons:731c4300b6486b714640cff2b6476ea85a12a5ac",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbeɪsbɔl ɡlʌv",
+      "main": "Baseball glove",
+      "min": 2.0,
+      "object_photo": "commons:731c4300b6486b714640cff2b6476ea85a12a5ac",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "Baseball glove."
+    },
+    {
+      "ipa": "ˈbɑksɪŋ ɡlʌv",
+      "main": "Boxing glove",
+      "min": 5.0,
+      "object_photo": "commons:316cf4517c8123ac4b238478f2b52dfb2295d9b3",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbɑksɪŋ ɡlʌv",
+      "main": "Boxing glove",
+      "min": 2.0,
+      "object_photo": "commons:316cf4517c8123ac4b238478f2b52dfb2295d9b3",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "Boxing glove."
+    },
+    {
+      "ipa": "daɪs",
+      "main": "Dice",
+      "min": 5.0,
+      "object_photo": "commons:d6d9566830a25f116f81b7748a6d434609b617e6",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "daɪs",
+      "main": "Dice",
+      "min": 2.0,
+      "object_photo": "commons:d6d9566830a25f116f81b7748a6d434609b617e6",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "Dice."
+    },
+    {
+      "ipa": "ˈtʃɛloʊ",
+      "main": "Cello",
+      "min": 5.0,
+      "object_photo": "commons:298bab047d49a8e5147f5fd66a16dd132ba0bdcc",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtʃɛloʊ",
+      "main": "Cello",
+      "min": 2.0,
+      "object_photo": "commons:298bab047d49a8e5147f5fd66a16dd132ba0bdcc",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "Cello."
+    },
+    {
+      "ipa": "gɔŋ",
+      "main": "Gong",
+      "min": 5.0,
+      "object_photo": "commons:794b7e2e61ed2b0b41eb2f9791c060f9b98f4582",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "gɔŋ",
+      "main": "Gong",
+      "min": 2.0,
+      "object_photo": "commons:794b7e2e61ed2b0b41eb2f9791c060f9b98f4582",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "Gong."
+    },
+    {
+      "ipa": "ˈskeɪtbɔrd",
+      "main": "Skateboard",
+      "min": 5.0,
+      "object_photo": "commons:1154083ba435acdac37ea3546ba7a8635fe5a39d",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈskeɪtbɔrd",
+      "main": "Skateboard",
+      "min": 2.0,
+      "object_photo": "commons:1154083ba435acdac37ea3546ba7a8635fe5a39d",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "Skateboard."
+    },
+    {
+      "comment_question": true,
+      "ipa": "ˈkæmərə lɛnz",
+      "main": "Camera lens",
+      "min": 5.0,
+      "object_photo": "commons:eaa9db81a98d6249f090c6b75412dedaeb489dd6",
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "ˈkæmərə lɛnz",
+      "main": "Camera lens",
+      "min": 3.0,
+      "object_photo": "commons:eaa9db81a98d6249f090c6b75412dedaeb489dd6",
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Music and sports",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "d41527941eee96b5fe95a2f47c73b2f0d0d9b89c1bbdceb76cb277084ad148a0",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Music and sports",
+  "topic_key": "topic:music and sports",
+  "topic_reuse": false,
+  "words": [
+    "baseball glove",
+    "boxing glove",
+    "camera lens",
+    "cello",
+    "dice",
+    "gong",
+    "skateboard"
+  ]
+}
