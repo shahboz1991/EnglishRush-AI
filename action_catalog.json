@@ -1164,5 +1164,147 @@
         "download_suffix": "hd_1920_1080_24fps"
       }
     ]
+  },
+  {
+    "theme": "Everyday activities and leisure",
+    "items": [
+      {
+        "id": 13881564,
+        "source": "https://www.pexels.com/video/a-young-man-juggling-balls-on-the-beach-13881564/",
+        "verb": "juggling",
+        "object": "balls",
+        "ipa": "ˈdʒʌɡlɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "30",
+        "description": "A man juggles balls on a beach."
+      },
+      {
+        "id": 6194051,
+        "source": "https://www.pexels.com/video/person-smiling-while-looking-at-camera-6194051/",
+        "verb": "smiling",
+        "object": "at the camera",
+        "ipa": "ˈsmaɪlɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "An adult smiles while looking at the camera."
+      },
+      {
+        "id": 30037922,
+        "source": "https://www.pexels.com/video/man-walking-dog-in-serene-park-setting-30037922/",
+        "verb": "walking",
+        "object": "a dog",
+        "ipa": "ˈwɔkɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30",
+        "description": "A man walks with his dog in a park."
+      },
+      {
+        "id": 8865507,
+        "source": "https://www.pexels.com/video/woman-sleeping-on-the-bed-8865507/",
+        "verb": "sleeping",
+        "object": "in bed",
+        "ipa": "ˈsliːpɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "29.97",
+        "description": "A woman rests asleep in bed."
+      },
+      {
+        "id": 5614849,
+        "source": "https://www.pexels.com/video/woman-feeding-the-birds-5614849/",
+        "verb": "feeding",
+        "object": "birds",
+        "ipa": "ˈfiːdɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "25",
+        "description": "A woman feeds seagulls at the beach."
+      },
+      {
+        "id": 7783281,
+        "source": "https://www.pexels.com/video/person-braiding-the-hair-of-a-woman-7783281/",
+        "verb": "braiding",
+        "object": "hair",
+        "ipa": "ˈbreɪdɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "A woman braids another person's hair."
+      }
+    ]
+  },
+  {
+    "theme": "Home outdoors and on the move",
+    "items": [
+      {
+        "id": 7557098,
+        "source": "https://www.pexels.com/video/a-woman-doing-a-hand-gesture-7557098/",
+        "verb": "waving",
+        "object": "at the camera",
+        "ipa": "ˈweɪvɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "25",
+        "description": "A woman waves toward the camera."
+      },
+      {
+        "id": 5418712,
+        "source": "https://www.pexels.com/video/man-driving-a-car-5418712/",
+        "verb": "driving",
+        "object": "a car",
+        "ipa": "ˈdraɪvɪŋ",
+        "width": 3840,
+        "height": 2160,
+        "fps": "50",
+        "description": "A man drives a car."
+      },
+      {
+        "id": 5527323,
+        "source": "https://www.pexels.com/video/a-girl-picking-apples-5527323/",
+        "verb": "picking",
+        "object": "apples",
+        "ipa": "ˈpɪkɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "23.98",
+        "description": "A young woman picks apples from a tree."
+      },
+      {
+        "id": 7714899,
+        "source": "https://www.pexels.com/video/person-planting-plants-7714899/",
+        "verb": "planting",
+        "object": "seedlings",
+        "ipa": "ˈplæntɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "23.98",
+        "description": "A gardener plants seedlings."
+      },
+      {
+        "id": 8478035,
+        "source": "https://www.pexels.com/video/a-person-putting-icing-on-the-top-of-a-cake-8478035/",
+        "verb": "decorating",
+        "object": "a cake",
+        "ipa": "ˈdɛkəreɪtɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "23.98",
+        "description": "Hands decorate a cake with icing."
+      },
+      {
+        "id": 6787445,
+        "source": "https://www.pexels.com/video/people-shaking-hands-6787445/",
+        "verb": "shaking",
+        "object": "hands",
+        "ipa": "ˈʃeɪkɪŋ",
+        "width": 2160,
+        "height": 3840,
+        "fps": "30",
+        "description": "Two people shake hands."
+      }
+    ]
   }
 ]
