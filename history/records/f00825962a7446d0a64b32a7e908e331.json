@@ -1,0 +1,251 @@
+{
+  "category": "naming1",
+  "content_sha256": "7325ab53a9299d2870973ef753ee72137cf6f323b3fcd13dcdb6e254e738e2c0",
+  "created_at": "2027-01-02T03:45:41.656180+00:00",
+  "day": "2027-01-07",
+  "fresh_topics_checked": 435,
+  "id": "f00825962a7446d0a64b32a7e908e331",
+  "image_sequence": [
+    "photo:commons:06dd308e710ea925aace8809fb6bef425e10f5d8",
+    "photo:1739809",
+    "photo:15989759",
+    "photo:35066141",
+    "photo:34434037",
+    "photo:37125434",
+    "photo:10700933"
+  ],
+  "images": [
+    "photo:10700933",
+    "photo:15989759",
+    "photo:1739809",
+    "photo:34434037",
+    "photo:35066141",
+    "photo:37125434",
+    "photo:commons:06dd308e710ea925aace8809fb6bef425e10f5d8"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "Vicki Nunn",
+      "id": "commons:06dd308e710ea925aace8809fb6bef425e10f5d8",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "primary": true,
+      "source": "https://commons.wikimedia.org/wiki/File:Dragonfly_Australian_Tiger_(Public_Domain).JPG",
+      "title": "File:Dragonfly Australian Tiger (Public Domain).JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Dragonfly_Australian_Tiger_%28Public_Domain%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "word": "Dragonfly"
+    },
+    {
+      "id": 35066141,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-american-lobster-underwater-35066141/",
+      "word": "Lobster"
+    },
+    {
+      "id": 34434037,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/friendly-dolphin-swimming-in-clear-aqua-waters-34434037/",
+      "word": "Dolphin"
+    },
+    {
+      "id": 37125434,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-a-cheetah-in-natural-habitat-37125434/",
+      "word": "Cheetah"
+    },
+    {
+      "id": 10700933,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/brown-bear-on-the-gray-rock-10700933/",
+      "word": "Bear"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈdræɡənflaɪ",
+      "main": "Dragonfly",
+      "min": 5.0,
+      "object_photo": "commons:06dd308e710ea925aace8809fb6bef425e10f5d8",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdræɡənflaɪ",
+      "main": "Dragonfly",
+      "min": 2.0,
+      "object_photo": "commons:06dd308e710ea925aace8809fb6bef425e10f5d8",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Dragonfly."
+    },
+    {
+      "ipa": "ˈeɪndʒəlfɪʃ",
+      "main": "Angelfish",
+      "min": 5.0,
+      "object_photo": 1739809,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈeɪndʒəlfɪʃ",
+      "main": "Angelfish",
+      "min": 2.0,
+      "object_photo": 1739809,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Angelfish."
+    },
+    {
+      "ipa": "ræˈkun",
+      "main": "Raccoon",
+      "min": 5.0,
+      "object_photo": 15989759,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ræˈkun",
+      "main": "Raccoon",
+      "min": 2.0,
+      "object_photo": 15989759,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Raccoon."
+    },
+    {
+      "ipa": "ˈlɑbstər",
+      "main": "Lobster",
+      "min": 5.0,
+      "object_photo": 35066141,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈlɑbstər",
+      "main": "Lobster",
+      "min": 2.0,
+      "object_photo": 35066141,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Lobster."
+    },
+    {
+      "ipa": "ˈdɑlfɪn",
+      "main": "Dolphin",
+      "min": 5.0,
+      "object_photo": 34434037,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdɑlfɪn",
+      "main": "Dolphin",
+      "min": 2.0,
+      "object_photo": 34434037,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Dolphin."
+    },
+    {
+      "ipa": "ˈtʃitə",
+      "main": "Cheetah",
+      "min": 5.0,
+      "object_photo": 37125434,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtʃitə",
+      "main": "Cheetah",
+      "min": 2.0,
+      "object_photo": 37125434,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Cheetah."
+    },
+    {
+      "comment_question": true,
+      "ipa": "bɛr",
+      "main": "Bear",
+      "min": 5.0,
+      "object_photo": 10700933,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "bɛr",
+      "main": "Bear",
+      "min": 3.0,
+      "object_photo": 10700933,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "34bf185eaab4f0adf0dea6ee6f06cd553bb19fe334e60e879af5dc5c9ec3a3a1",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Animals",
+  "topic_key": "topic:animals",
+  "topic_reuse": true,
+  "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "words": [
+    "angelfish",
+    "bear",
+    "cheetah",
+    "dolphin",
+    "dragonfly",
+    "lobster",
+    "raccoon"
+  ]
+}
