@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 489 entries. Historical records without word metadata: 29
+# 496 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -19,6 +19,8 @@ balancing on a tightrope
 bananas
 barbell
 beach umbrella
+beaver
+betta
 bicycle
 blackberry
 blanket
@@ -52,6 +54,7 @@ carving wood
 cheesecake
 chewing
 chewing gum
+chicken
 chinchilla
 chopping
 chopping wood
@@ -70,6 +73,7 @@ closing
 closing a book
 clothes dryer
 clothespin
+clownfish
 collecting
 collecting strawberries
 comb
@@ -132,6 +136,7 @@ ferry
 fishing
 fishing in the ocean
 fishing net
+flamingo
 flowerpots
 flute
 fog
@@ -286,6 +291,7 @@ plugging in my charger
 polar bear
 polishing
 polishing a shoe
+porcupine
 pouring
 pouring coffee
 pouring the tea
@@ -344,6 +350,7 @@ sewing
 sewing fabric
 shaping
 shaping a clay pot
+shark
 sharpening
 sharpening a pencil
 sheep

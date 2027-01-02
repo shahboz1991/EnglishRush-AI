@@ -3,6 +3,7 @@
   "content_sha256": "bdffcb37ed19d09d07adf39eb6a442be6ecd329885322c08cf19345ab0374852",
   "created_at": "2027-01-02T03:44:02.755608+00:00",
   "day": "2027-01-03",
+  "generated_at": "2027-01-02T03:44:30.593377+00:00",
   "id": "92338a58ff1a4d6ca51c316cfcd3d141",
   "image_sequence": [
     "photo:27033498",
@@ -206,10 +207,11 @@
   ],
   "semantic_sha256": "43c860440b7fb0e3f850657b76051a7b61928c2a2bcb158620805d25c9583287",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Animals",
   "topic_key": "topic:animals",
   "topic_reuse": false,
+  "video_sha256": "2826e3ac33974194152647a58f37e0e75ecca62ba9551ee43ef7c401bc4879ae",
   "visual_fingerprints": {
     "photo:15790276": [
       "130f3672673d0e1c"
