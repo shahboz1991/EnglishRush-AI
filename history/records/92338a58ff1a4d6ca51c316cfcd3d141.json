@@ -210,6 +210,29 @@
   "theme": "Animals",
   "topic_key": "topic:animals",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:15790276": [
+      "130f3672673d0e1c"
+    ],
+    "photo:17821422": [
+      "0b0d4d6233bd874f"
+    ],
+    "photo:23511061": [
+      "21766084c46974f4"
+    ],
+    "photo:27033498": [
+      "c65a4a6d67380f05"
+    ],
+    "photo:29704985": [
+      "852f0e4d0d0d4c22"
+    ],
+    "photo:30548662": [
+      "d8c20f0f0d85018e"
+    ],
+    "photo:6920878": [
+      "567130b07460c606"
+    ]
+  },
   "words": [
     "beaver",
     "betta",
