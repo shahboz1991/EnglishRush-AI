@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 510 entries. Historical records without word metadata: 29
+# 517 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -19,6 +19,7 @@ balancing
 balancing on a tightrope
 bananas
 barbell
+baseball glove
 beach umbrella
 bear
 beaver
@@ -34,6 +35,7 @@ blowing bubbles
 blueberry
 bobcat
 bookshelf
+boxing glove
 broccoli
 broom
 brownie
@@ -46,6 +48,7 @@ bus
 butterfly
 buttoning
 buttoning my shirt
+camera lens
 canoe
 car
 carrot
@@ -53,6 +56,7 @@ carrying
 carrying a potted plant
 carving
 carving wood
+cello
 cheesecake
 cheetah
 chewing
@@ -102,6 +106,7 @@ daisy
 dancing
 dancing in a studio
 deer
+dice
 dingo
 dipping
 dipping ice cream in chocolate
@@ -160,6 +165,7 @@ giant panda
 giraffe
 goat
 goldfish
+gong
 gooseberry
 grater
 grating
@@ -372,6 +378,7 @@ singing
 singing into a microphone
 sipping
 sipping some milk
+skateboard
 skateboarding
 skateboarding on a ramp
 skating
