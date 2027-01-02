@@ -452,6 +452,8 @@ PHOTO_CROPS = {
     6193928:(0,.12,1,.88), 5931186:(.08,.15,.92,.91),
     7580909:(.22,.03,.80,.95), 3205479:(.44,.48,1,1),
     5905441:(.25,.01,.91,.72), 7792533:(.18,.00,.92,1),
+    20058557:(.24,.27,.77,.66), 17603682:(.03,.30,.98,.98),
+    18480545:(.02,.29,.98,.96),
 }
 
 # Broad beginner vocabulary: manually selected subject-specific stock photos.
@@ -1409,6 +1411,8 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
     if preview_theme and not approval_preview: raise ValueError("Theme override is for owner preview only")
     import history_store as history
     import theme_bank
+    from collections import Counter
+    rejected=Counter()
     record=None
     used_topics=history.used_topics() if not dry_run else set()
     commons_down=False
@@ -1439,8 +1443,11 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
             try:
                 scenes=lesson(kind,day,attempt,reuse,blocked)
             except theme_bank.PhotoUnavailable:
+                rejected['candidate_photo_unavailable']+=1
                 continue
-            if scenes is None: continue
+            if scenes is None:
+                rejected['no_candidate']+=1
+                continue
             if preview_theme and scenes[0].get("theme")!=preview_theme: continue
             replacement_theme=OWNER_TOPIC_REPLACEMENTS.get((day.isoformat(),kind))
             if replacement_theme and scenes[0].get("theme")!=replacement_theme: continue
@@ -1448,13 +1455,24 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
             if not reuse: checked.add(key)
             # No repeated themes during first pass. A second pass may reuse
             # topics only, never word/image/sentence/video fingerprints.
-            if not dry_run and ((not reuse and key in used_topics) or (reuse and key not in used_topics)): continue
+            if not dry_run and ((not reuse and key in used_topics) or (reuse and key not in used_topics)):
+                rejected['topic_phase']+=1
+                continue
             signature=content_signature(scenes)[1]
-            if not dry_run and signature in used_signatures: continue
+            if not dry_run and signature in used_signatures:
+                rejected['used_signature']+=1
+                continue
             if not dry_run:
                 candidate=dict(history.describe(scenes),day=day.isoformat(),category=kind,status="reserved",content_sha256=signature,topic_reuse=reuse)
-                if kind in NEW_SLOTS and (history.targets(candidate)&blocked or history.rotation_issue(candidate,recent_history)): continue
-                if any(history.matching(candidate,r) for r in recent_history): continue
+                if kind in NEW_SLOTS and history.targets(candidate)&blocked:
+                    rejected['used_learning_target']+=1
+                    continue
+                if kind in NEW_SLOTS and history.rotation_issue(candidate,recent_history):
+                    rejected['theme_rotation']+=1
+                    continue
+                if any(history.matching(candidate,r) for r in recent_history):
+                    rejected['history_match']+=1
+                    continue
             if commons_down and "query:" in json.dumps(scenes): continue
             try:
                 if kind in NEW_SLOTS:
@@ -1468,7 +1486,9 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
                 credit,details=theme_bank.attribution(scenes)
                 if len(credit)>1650: raise theme_bank.PhotoUnavailable("Image credits too long")
                 ids={x["stock_id"] for x in scenes if "stock_id" in x}
-                if failed_media & ids:continue
+                if failed_media & ids:
+                    rejected['known_unavailable_clip']+=1
+                    continue
                 for pid in ids:
                     if pid in reviewed_stock:continue
                     try: reviewed_stock[pid]=stock_path(pid,media_dir)
@@ -1483,10 +1503,13 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
                 found=True
                 break
             except history.Duplicate:
+                rejected['history_rejected']+=1
                 continue
             except StockUnavailable:
+                rejected['clip_unavailable']+=1
                 continue
             except theme_bank.PhotoUnavailable as exc:
+                rejected['photo_unavailable']+=1
                 if kind not in NEW_SLOTS and ("lookup unavailable" in str(exc) or "could not be downloaded" in str(exc)): commons_down=True
                 continue
         if found:break
@@ -1494,6 +1517,7 @@ def _generate(kind,day,mute,test_only,approval_preview,preview_theme,media_dir):
             # Every title was visited, including titles with no free seventh
             # target which return None. Keep the durable exhaustion proof.
             checked.update(history.fresh_topic_keys(kind))
+    print('Catalog candidate rejection counts:',kind,day.isoformat(),json.dumps(dict(rejected),sort_keys=True),flush=True)
     if not found and kind in NEW_SLOTS and not (dry_run or approval_preview or upgrade or preview_theme or replacement_theme):
         import adaptive_lessons, sys
         scenes,reviewed_stock,credit,details,record=adaptive_lessons.assemble(sys.modules[__name__],kind,day,media_dir,checked)

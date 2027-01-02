@@ -97,5 +97,46 @@ class ReserveTests(unittest.TestCase):
         for g in groups:
             for x in g["items"]:
                 self.assertRegex(x["download_suffix"],r"^(hd|uhd)_\d+_\d+_\d+(?:\.\d+)?fps$")
+    def test_archive_join_not_name_only(self):
+        import hashlib,io,json,zipfile
+        media=b"exact video bytes"
+        sha=hashlib.sha256(media).hexdigest()
+        record={"id":"r1","status":"generated","day":"2027-01-03","category":"action2","video_sha256":sha,
+                "content_sha256":"content","semantic_sha256":"semantic","words":[str(i) for i in range(6)],
+                "images":[f"stock:{i}" for i in range(6)],"visual_fingerprints":{f"stock:{i}":["hash"] for i in range(6)}}
+        manifest={"history_id":"r1","publish_day":"2027-01-03","category":"action2","video_sha256":sha,
+                  "content_sha256":"content","semantic_sha256":"semantic","test_only":False,"style_policy":"beige-v4",
+                  "uniqueness_policy":3,"lesson_format":"action-v2","duration":45.2,"stock_sources":[str(i) for i in range(6)]}
+        def archive(m=manifest,blob=media):
+            out=io.BytesIO()
+            with zipfile.ZipFile(out,"w") as z:
+                z.writestr("manifest.json",json.dumps(m));z.writestr("reel.mp4",blob)
+                z.writestr("caption.txt","Example lesson");z.writestr("contact-sheet.jpg",b"sheet")
+            return out.getvalue()
+        self.assertTrue(r.archive_matches(archive(),[record],"2027-01-03","action2"))
+        self.assertFalse(r.archive_matches(archive(blob=b"old video"),[record],"2027-01-03","action2"))
+        self.assertFalse(r.archive_matches(archive(dict(manifest,history_id="old")),[record],"2027-01-03","action2"))
+        self.assertFalse(r.archive_matches(archive(dict(manifest,test_only=True)),[record],"2027-01-03","action2"))
+        artifacts={"artifacts":[{"name":"reel-2027-01-03-action2","id":1,"expired":False,"workflow_run":{"id":2}}]}
+        run={"head_branch":"main","path":".github/workflows/daily-reels.yml","status":"completed"}
+        with patch.object(h,"content_records",return_value=[record]),patch.object(r,"get",side_effect=[artifacts,run]),patch.object(r,"download_archive",return_value=archive(blob=b"stale")):
+            self.assertEqual(r.inventory("2027-01-03","action2"),"missing")
+        with patch.object(h,"content_records",return_value=[record]),patch.object(r,"get",side_effect=[artifacts,run]),patch.object(r,"download_archive",return_value=archive()):
+            self.assertEqual(r.inventory("2027-01-03","action2"),"artifact_present")
+        with patch.object(h,"content_records",return_value=[record]),patch.object(r,"get",side_effect=[artifacts,run]),patch.object(r,"download_archive",side_effect=r.InventoryUnavailable("offline")):
+            with self.assertRaises(r.InventoryUnavailable):r.inventory("2027-01-03","action2")
+    def test_auth_stripped_on_artifact_redirect(self):
+        from urllib.request import Request
+        req=Request("https://api.github.com/repos/test/repo/actions/artifacts/1/zip",headers={"Authorization":"Bearer test-token"})
+        redirected=r.SafeRedirect().redirect_request(req,None,302,"Found",{},"https://artifact.example.net/archive")
+        self.assertFalse(redirected.has_header("Authorization"))
+    def test_new_overnight_packs(self):
+        group=next(g for g in d.EXTRA_ACTIONS if g["theme"]=="Everyday chores and errands")
+        self.assertEqual({a["verb"] for a in group["items"]},{"mopping","scooping","pushing","hanging","crumpling","dusting"})
+        items=dict(d.vocabulary_catalog())["Garden equipment + Park and garden"]
+        self.assertEqual(len(items),12)
+        self.assertEqual(len({p for _,_,p in items}),12)
+        import theme_bank as t
+        self.assertTrue(all(pid in t.REVIEWED_ASSETS for _,_,pid in items))
 if __name__=="__main__": unittest.main()
 

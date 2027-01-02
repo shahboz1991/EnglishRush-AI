@@ -1087,5 +1087,82 @@
         "download_suffix": "hd_1080_1920_30fps"
       }
     ]
+  },
+  {
+    "theme": "Everyday chores and errands",
+    "items": [
+      {
+        "id": 7551100,
+        "source": "https://www.pexels.com/video/woman-mopping-the-floor-7551100/",
+        "verb": "mopping",
+        "object": "the floor",
+        "ipa": "ˈmɑpɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25",
+        "description": "Woman mopping a floor.",
+        "download_suffix": "hd_1920_1080_25fps"
+      },
+      {
+        "id": 5659614,
+        "source": "https://www.pexels.com/video/a-person-scooping-an-ice-cream-5659614/",
+        "verb": "scooping",
+        "object": "ice cream",
+        "ipa": "ˈskupɪŋ",
+        "width": 4096,
+        "height": 2160,
+        "fps": "29.97",
+        "description": "Hand scooping ice cream.",
+        "download_suffix": "uhd_4096_2160_30fps"
+      },
+      {
+        "id": 4318387,
+        "source": "https://www.pexels.com/video/driving-shopping-mask-protection-4318387/",
+        "verb": "pushing",
+        "object": "a shopping cart",
+        "ipa": "ˈpʊʃɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "29.97",
+        "description": "Woman pushing a shopping cart along a supermarket aisle.",
+        "download_suffix": "hd_1920_1080_30fps"
+      },
+      {
+        "id": 6624079,
+        "source": "https://www.pexels.com/video/person-hanging-clothes-in-the-woods-6624079/",
+        "verb": "hanging",
+        "object": "clothes on a line",
+        "ipa": "ˈhæŋɪŋ",
+        "width": 2160,
+        "height": 4096,
+        "fps": "25",
+        "description": "Woman hanging laundry on a line.",
+        "download_suffix": "uhd_2160_4096_25fps"
+      },
+      {
+        "id": 7551207,
+        "source": "https://www.pexels.com/video/person-crumpling-paper-7551207/",
+        "verb": "crumpling",
+        "object": "a piece of paper",
+        "ipa": "ˈkrʌmplɪŋ",
+        "width": 1080,
+        "height": 1920,
+        "fps": "25",
+        "description": "Hands crumpling paper at a wooden table.",
+        "download_suffix": "hd_1080_1920_25fps"
+      },
+      {
+        "id": 5592556,
+        "source": "https://www.pexels.com/video/woman-cleaning-shelves-with-a-duster-5592556/",
+        "verb": "dusting",
+        "object": "a shelf",
+        "ipa": "ˈdʌstɪŋ",
+        "width": 1920,
+        "height": 1080,
+        "fps": "23.98",
+        "description": "Hand dusting a shelf with a feather duster.",
+        "download_suffix": "hd_1920_1080_24fps"
+      }
+    ]
   }
 ]

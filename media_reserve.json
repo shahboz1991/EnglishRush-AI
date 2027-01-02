@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2027-01-01",
+  "reviewed_on": "2027-01-02",
   "photos": [
     {
       "word": "Lion",
@@ -606,6 +606,102 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "title": "Lion",
       "primary": false
+    },
+    {
+      "word": "Wheelbarrow",
+      "id": 26827231,
+      "source": "https://www.pexels.com/photo/a-wheelbarrow-in-a-garden-26827231/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Garden hose",
+      "id": 13688386,
+      "source": "https://www.pexels.com/photo/garden-hose-lying-down-on-ground-13688386/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Sprinkler",
+      "id": 17326319,
+      "source": "https://www.pexels.com/photo/360-degree-automatic-garden-sprinkler-17326319/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Greenhouse",
+      "id": 34672231,
+      "source": "https://www.pexels.com/photo/elegant-botanical-garden-greenhouse-in-summer-34672231/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Birdhouse",
+      "id": 774283,
+      "source": "https://www.pexels.com/photo/wooden-bird-house-774283/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Birdbath",
+      "id": 33982658,
+      "source": "https://www.pexels.com/photo/cement-bird-bath-in-a-lush-green-park-setting-33982658/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Fence",
+      "id": 8677183,
+      "source": "https://www.pexels.com/photo/white-wooden-fence-on-green-grass-field-8677183/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Gate",
+      "id": 17603682,
+      "source": "https://www.pexels.com/photo/wooden-gate-in-a-stone-fence-17603682/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Bench",
+      "id": 20058557,
+      "source": "https://www.pexels.com/photo/bench-in-park-20058557/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Pond",
+      "id": 18480545,
+      "source": "https://www.pexels.com/photo/garden-with-a-pond-18480545/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Tree",
+      "id": 18943214,
+      "source": "https://www.pexels.com/photo/single-large-tree-growing-on-a-hayfield-18943214/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Swing",
+      "id": 20140927,
+      "source": "https://www.pexels.com/photo/close-up-of-an-empty-swing-on-a-playground-20140927/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
     }
   ],
   "sevenths": {

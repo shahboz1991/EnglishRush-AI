@@ -77,6 +77,12 @@ BANK += [
 ("coast","Beach day","Sandcastle|ˈsændkæsəl;Beach umbrella|bitʃ ʌmˈbrɛlə;Beach ball|bitʃ bɔl;Seashell|ˈsiʃɛl;Deck chair|dɛk tʃɛr;Beach towel|bitʃ ˈtaʊəl"),
 ]
 
+# New reviewed beginner garden and park subjects.
+BANK += [
+("outdoors","Garden equipment","Wheelbarrow|ˈwilˌbæroʊ;Garden hose|ˈɡɑrdən hoʊz;Sprinkler|ˈsprɪŋklər;Greenhouse|ˈɡrinˌhaʊs;Birdhouse|ˈbɜrdˌhaʊs;Birdbath|ˈbɜrdˌbæθ"),
+("outdoors","Park and garden","Fence|fɛns;Gate|ɡeɪt;Bench|bɛntʃ;Pond|pɑnd;Tree|tri;Swing|swɪŋ"),
+]
+
 # Individually checked stock catalogue pages; do not replace with fuzzy searches.
 CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225,
     # Furniture: verified subject-specific Pexels stock photo pages.

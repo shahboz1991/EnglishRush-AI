@@ -35,11 +35,14 @@ def available_photos(d):
 
 def choose_photos(d, kind, pool, blocked, used, rng, live, deadline, old_visual):
     count = 12 if kind=='vocabulary' else 7
+    from collections import Counter
+    rejected=Counter()
     picked = []
     seen = set(blocked)
     ids = set(used)
     visuals = list(old_visual)
     words = [w for w in pool if history.norm(w) not in seen]
+    rejected['used_words']=len(pool)-len(words)
     # Keep basic, frequent dictionary entries ahead of specialist vocabulary.
     rng.shuffle(words)
     if live:
@@ -49,6 +52,7 @@ def choose_photos(d, kind, pool, blocked, used, rng, live, deadline, old_visual)
         words.sort(key=lambda w:not bool(pool[w][1]))
     for word in words:
         if time.monotonic()>=deadline:
+            rejected['deadline']+=1
             break
         if history.norm(word) in seen:
             continue
@@ -56,6 +60,7 @@ def choose_photos(d, kind, pool, blocked, used, rng, live, deadline, old_visual)
         if not ipa:
             ipa = discovery.pronunciation(word)
         if not ipa:
+            rejected['missing_pronunciation']+=1
             continue
         # CC0/PD/stock only for the last question. A required credit could give it away.
         hidden = count==7 and not picked
@@ -70,12 +75,15 @@ def choose_photos(d, kind, pool, blocked, used, rng, live, deadline, old_visual)
                     yield pid
         for pid in candidates():
             if 'photo:'+str(pid) in ids or (hidden and not bank.hidden_safe(pid)):
+                rejected['used_or_ineligible_photo']+=1
                 continue
             try:
                 fp = photo_fingerprint(d.photo_asset(pid))
             except (ValueError,OSError):
+                rejected['photo_unavailable']+=1
                 continue
             if any(near(fp,other) for other in visuals):
+                rejected['visual_match']+=1
                 continue
             visuals.append(fp)
             seen.add(history.norm(word))
@@ -84,6 +92,7 @@ def choose_photos(d, kind, pool, blocked, used, rng, live, deadline, old_visual)
             break
         if len(picked)==count:
             return picked[1:]+picked[:1] if count==7 else picked
+    print('Photo pool incomplete:',kind,'picked',len(picked),'needed',count,'rejections',dict(rejected),flush=True)
 
 
 def photo_candidates(d,kind,day,rows,blocked,used,rng,deadline,visual):
@@ -137,18 +146,23 @@ def available_clips(d,folder,blocked,used,rng,deadline):
 
 
 def action_candidates(d,kind,day,rows,blocked,used,folder,rng,deadline,visual):
+    from collections import Counter
+    rejected=Counter()
     picked = []
     seen = set(blocked)
     fingerprints = list(visual)
     for clip in available_clips(d,folder,blocked,used,rng,deadline):
         verb,obj,ipa,pid,path,asset = clip
         if history.norm(verb) in seen:
+            rejected['used_verb']+=1
             continue
         try:
             fp = clip_fingerprint(path)
         except (ValueError,OSError,subprocess.SubprocessError):
+            rejected['clip_unavailable']+=1
             continue
         if any(near(fp,other) for other in fingerprints):
+            rejected['visual_match']+=1
             continue
         fingerprints.append(fp)
         seen.add(history.norm(verb))
@@ -169,6 +183,7 @@ def action_candidates(d,kind,day,rows,blocked,used,folder,rng,deadline,visual):
                                dict(base,answer=True,voice=f'I am {v} {o}'.rstrip()+'.',min=4.)])
             yield scenes, {c[3]:c[4] for c in picked}, [c[5] for c in picked if c[5]]
         picked=[]
+    print('Action scan ended:',kind,'partial pack',len(picked),'rejections',dict(rejected),'deadline reached',time.monotonic()>=deadline,flush=True)
 
 
 def assemble(d,kind,day,folder,checked):
