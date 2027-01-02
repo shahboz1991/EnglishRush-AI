@@ -1,0 +1,983 @@
+{
+  "category": "vocabulary",
+  "content_sha256": "be7041d0181c78dd762eea826b8d9219c32c919b3206a1d033dfa00612429059",
+  "created_at": "2027-01-02T05:36:49.195060+00:00",
+  "day": "2027-01-03",
+  "id": "8dff9e801f5a4291a300bf0d80ace81e",
+  "image_sequence": [
+    "photo:26827231",
+    "photo:13688386",
+    "photo:17326319",
+    "photo:34672231",
+    "photo:774283",
+    "photo:33982658",
+    "photo:8677183",
+    "photo:17603682",
+    "photo:20058557",
+    "photo:18480545",
+    "photo:18943214",
+    "photo:20140927"
+  ],
+  "images": [
+    "photo:13688386",
+    "photo:17326319",
+    "photo:17603682",
+    "photo:18480545",
+    "photo:18943214",
+    "photo:20058557",
+    "photo:20140927",
+    "photo:26827231",
+    "photo:33982658",
+    "photo:34672231",
+    "photo:774283",
+    "photo:8677183"
+  ],
+  "photo_attribution": [
+    {
+      "id": 26827231,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/a-wheelbarrow-in-a-garden-26827231/",
+      "word": "Wheelbarrow"
+    },
+    {
+      "id": 13688386,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/garden-hose-lying-down-on-ground-13688386/",
+      "word": "Garden hose"
+    },
+    {
+      "id": 17326319,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/360-degree-automatic-garden-sprinkler-17326319/",
+      "word": "Sprinkler"
+    },
+    {
+      "id": 34672231,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/elegant-botanical-garden-greenhouse-in-summer-34672231/",
+      "word": "Greenhouse"
+    },
+    {
+      "id": 774283,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/wooden-bird-house-774283/",
+      "word": "Birdhouse"
+    },
+    {
+      "id": 33982658,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/cement-bird-bath-in-a-lush-green-park-setting-33982658/",
+      "word": "Birdbath"
+    },
+    {
+      "id": 8677183,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/white-wooden-fence-on-green-grass-field-8677183/",
+      "word": "Fence"
+    },
+    {
+      "id": 17603682,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/wooden-gate-in-a-stone-fence-17603682/",
+      "word": "Gate"
+    },
+    {
+      "id": 20058557,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/bench-in-park-20058557/",
+      "word": "Bench"
+    },
+    {
+      "id": 18480545,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/garden-with-a-pond-18480545/",
+      "word": "Pond"
+    },
+    {
+      "id": 18943214,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/single-large-tree-growing-on-a-hayfield-18943214/",
+      "word": "Tree"
+    },
+    {
+      "id": 20140927,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-an-empty-swing-on-a-playground-20140927/",
+      "word": "Swing"
+    }
+  ],
+  "script": [
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 1,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Wheelbarrow.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 2,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Garden hose.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 3,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Sprinkler.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 4,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Greenhouse.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 5,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Birdhouse.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 6,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Birdbath.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 7,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Fence.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 8,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Gate.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 9,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Bench.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 10,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Pond.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 11,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Tree.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    },
+    {
+      "grid_v4": true,
+      "min": 2.25,
+      "reveal": 12,
+      "theme": "Garden equipment + Park and garden",
+      "voice": "Swing.",
+      "wordlist": [
+        [
+          "Wheelbarrow",
+          "ˈwilˌbæroʊ",
+          26827231
+        ],
+        [
+          "Garden hose",
+          "ˈɡɑrdən hoʊz",
+          13688386
+        ],
+        [
+          "Sprinkler",
+          "ˈsprɪŋklər",
+          17326319
+        ],
+        [
+          "Greenhouse",
+          "ˈɡrinˌhaʊs",
+          34672231
+        ],
+        [
+          "Birdhouse",
+          "ˈbɜrdˌhaʊs",
+          774283
+        ],
+        [
+          "Birdbath",
+          "ˈbɜrdˌbæθ",
+          33982658
+        ],
+        [
+          "Fence",
+          "fɛns",
+          8677183
+        ],
+        [
+          "Gate",
+          "ɡeɪt",
+          17603682
+        ],
+        [
+          "Bench",
+          "bɛntʃ",
+          20058557
+        ],
+        [
+          "Pond",
+          "pɑnd",
+          18480545
+        ],
+        [
+          "Tree",
+          "tri",
+          18943214
+        ],
+        [
+          "Swing",
+          "swɪŋ",
+          20140927
+        ]
+      ]
+    }
+  ],
+  "semantic_sha256": "48c28351388d4f0e7022ae592bf286a5715d3fd4c113a41a5be1725a97cedc2f",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Garden equipment + Park and garden",
+  "topic_key": "topic:garden equipment+park and garden",
+  "topic_reuse": false,
+  "words": [
+    "bench",
+    "birdbath",
+    "birdhouse",
+    "fence",
+    "garden hose",
+    "gate",
+    "greenhouse",
+    "pond",
+    "sprinkler",
+    "swing",
+    "tree",
+    "wheelbarrow"
+  ]
+}
