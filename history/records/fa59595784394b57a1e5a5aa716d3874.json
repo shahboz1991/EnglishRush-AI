@@ -271,6 +271,29 @@
   "theme": "Music and sports",
   "topic_key": "topic:music and sports",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:1154083ba435acdac37ea3546ba7a8635fe5a39d": [
+      "3f9b84e4fc3e0641"
+    ],
+    "photo:commons:298bab047d49a8e5147f5fd66a16dd132ba0bdcc": [
+      "26d631f3d1e5e74b"
+    ],
+    "photo:commons:316cf4517c8123ac4b238478f2b52dfb2295d9b3": [
+      "2e4e743426b6de56"
+    ],
+    "photo:commons:731c4300b6486b714640cff2b6476ea85a12a5ac": [
+      "21b8d6d0b0da647c"
+    ],
+    "photo:commons:794b7e2e61ed2b0b41eb2f9791c060f9b98f4582": [
+      "c9733e1baba38301"
+    ],
+    "photo:commons:d6d9566830a25f116f81b7748a6d434609b617e6": [
+      "c433ccccc1c336c8"
+    ],
+    "photo:commons:eaa9db81a98d6249f090c6b75412dedaeb489dd6": [
+      "0532b2b2b2b23333"
+    ]
+  },
   "words": [
     "baseball glove",
     "boxing glove",
