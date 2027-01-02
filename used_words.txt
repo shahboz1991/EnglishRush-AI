@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 477 entries. Historical records without word metadata: 29
+# 489 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -96,6 +96,8 @@ dancing
 dancing in a studio
 deer
 dingo
+dipping
+dipping ice cream in chocolate
 diving
 diving into a pool
 doing
@@ -170,6 +172,8 @@ highlighting a word
 hiking
 hiking with a backpack
 hippopotamus
+holding
+holding an ice cream cone
 horse
 hubcap
 hugging
@@ -204,6 +208,8 @@ laughing
 laughing out loud
 laundry basket
 lavender
+licking
+licking an ice pop
 life ring
 lighthouse
 lightning
@@ -309,6 +315,8 @@ ringing the doorbell
 rinsing
 rinsing the tomatoes
 rocking chair
+rolling
+rolling a piece of dough
 rolling pin
 rose
 rowing
@@ -329,6 +337,8 @@ scrub brush
 sculpting
 sculpting with clay
 seahorse
+serving
+serving food
 sesame
 sewing
 sewing fabric
@@ -407,6 +417,8 @@ throwing with my hand
 tiger
 tiramisu
 toast
+toasting
+toasting bread
 toothbrush
 tornado
 tossing
