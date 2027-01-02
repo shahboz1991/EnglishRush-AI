@@ -1,0 +1,262 @@
+{
+  "category": "naming1",
+  "content_sha256": "5012de8b2c0880d154feed0e2c779efb6ff9e26ae81f3f7cb1d4300ef68fbff4",
+  "created_at": "2027-01-02T03:39:17.569241+00:00",
+  "day": "2027-01-05",
+  "id": "4eb7f2af5e0a40e78af2e93e947a2a24",
+  "image_sequence": [
+    "photo:2043571",
+    "photo:36070155",
+    "photo:12266889",
+    "photo:7780313",
+    "photo:25182746",
+    "photo:8520105",
+    "photo:17837995"
+  ],
+  "images": [
+    "photo:12266889",
+    "photo:17837995",
+    "photo:2043571",
+    "photo:25182746",
+    "photo:36070155",
+    "photo:7780313",
+    "photo:8520105"
+  ],
+  "photo_attribution": [
+    {
+      "id": 2043571,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/brown-grand-piano-with-chair-2043571/",
+      "word": "Piano"
+    },
+    {
+      "id": 36070155,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/classical-violin-with-sheet-music-on-white-background-36070155/",
+      "word": "Violin"
+    },
+    {
+      "id": 12266889,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/brass-trumpet-on-white-surface-12266889/",
+      "word": "Trumpet"
+    },
+    {
+      "id": 7780313,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/silver-flutes-on-top-of-a-sheet-music-7780313/",
+      "word": "Flute"
+    },
+    {
+      "id": 25182746,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/a-person-playing-harp-25182746/",
+      "word": "Harp"
+    },
+    {
+      "id": 8520105,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-an-accordion-8520105/",
+      "word": "Accordion"
+    },
+    {
+      "id": 17837995,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/guitar-standing-by-the-street-17837995/",
+      "word": "Guitar"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "piˈænoʊ",
+      "main": "Piano",
+      "min": 5.0,
+      "object_photo": 2043571,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "piˈænoʊ",
+      "main": "Piano",
+      "min": 2.0,
+      "object_photo": 2043571,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "Piano."
+    },
+    {
+      "ipa": "ˌvaɪəˈlɪn",
+      "main": "Violin",
+      "min": 5.0,
+      "object_photo": 36070155,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˌvaɪəˈlɪn",
+      "main": "Violin",
+      "min": 2.0,
+      "object_photo": 36070155,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "Violin."
+    },
+    {
+      "ipa": "ˈtrʌmpɪt",
+      "main": "Trumpet",
+      "min": 5.0,
+      "object_photo": 12266889,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtrʌmpɪt",
+      "main": "Trumpet",
+      "min": 2.0,
+      "object_photo": 12266889,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "Trumpet."
+    },
+    {
+      "ipa": "flut",
+      "main": "Flute",
+      "min": 5.0,
+      "object_photo": 7780313,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "flut",
+      "main": "Flute",
+      "min": 2.0,
+      "object_photo": 7780313,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "Flute."
+    },
+    {
+      "ipa": "hɑrp",
+      "main": "Harp",
+      "min": 5.0,
+      "object_photo": 25182746,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "hɑrp",
+      "main": "Harp",
+      "min": 2.0,
+      "object_photo": 25182746,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "Harp."
+    },
+    {
+      "ipa": "əˈkɔrdiən",
+      "main": "Accordion",
+      "min": 5.0,
+      "object_photo": 8520105,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "əˈkɔrdiən",
+      "main": "Accordion",
+      "min": 2.0,
+      "object_photo": 8520105,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "Accordion."
+    },
+    {
+      "comment_question": true,
+      "ipa": "ɡɪˈtɑr",
+      "main": "Guitar",
+      "min": 5.0,
+      "object_photo": 17837995,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "ɡɪˈtɑr",
+      "main": "Guitar",
+      "min": 3.0,
+      "object_photo": 17837995,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Musical instruments",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "1727ef59733a38574001b23cc04698aa864bc616fb7e87684505ac44bbd1ca6d",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Musical instruments",
+  "topic_key": "topic:musical instruments",
+  "topic_reuse": false,
+  "words": [
+    "accordion",
+    "flute",
+    "guitar",
+    "harp",
+    "piano",
+    "trumpet",
+    "violin"
+  ]
+}
