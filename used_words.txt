@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 531 entries. Historical records without word metadata: 29
+# 543 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -23,8 +23,11 @@ baseball glove
 beach umbrella
 bear
 beaver
+bench
 betta
 bicycle
+birdbath
+birdhouse
 bison
 blackberry
 blanket
@@ -147,6 +150,7 @@ exercise bike
 exercising
 exercising with weights
 exhaust pipe
+fence
 ferret
 ferry
 fishing
@@ -164,7 +168,9 @@ fox
 frost
 frying
 frying an egg
+garden hose
 gardening gloves
+gate
 gerbil
 giant panda
 giraffe
@@ -176,6 +182,7 @@ grasshopper
 grater
 grating
 grating cheese
+greenhouse
 growing
 growing a flower
 guava
@@ -321,6 +328,7 @@ plugging in my charger
 polar bear
 polishing
 polishing a shoe
+pond
 porcupine
 pouring
 pouring coffee
@@ -419,6 +427,7 @@ spraying
 spraying paint on a canvas
 spreading
 spreading butter on bread
+sprinkler
 squeezing
 squeezing a lemon
 squirrel
@@ -452,6 +461,7 @@ sweeping outside
 sweeping the floor
 swimming
 swimming in a pool
+swing
 tape measure
 throwing
 throwing with my hand
@@ -469,6 +479,7 @@ train
 training
 training with weights
 treadmill
+tree
 trimming
 trimming a bush
 trowel
@@ -506,6 +517,7 @@ watering can
 watering the plants
 weaving
 weaving on a loom
+wheelbarrow
 whisk
 whisking
 whisking eggs
