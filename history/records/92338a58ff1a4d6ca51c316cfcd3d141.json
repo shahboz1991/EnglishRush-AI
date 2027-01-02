@@ -1,0 +1,222 @@
+{
+  "category": "naming2",
+  "content_sha256": "bdffcb37ed19d09d07adf39eb6a442be6ecd329885322c08cf19345ab0374852",
+  "created_at": "2027-01-02T03:44:02.755608+00:00",
+  "day": "2027-01-03",
+  "id": "92338a58ff1a4d6ca51c316cfcd3d141",
+  "image_sequence": [
+    "photo:27033498",
+    "photo:6920878",
+    "photo:29704985",
+    "photo:23511061",
+    "photo:30548662",
+    "photo:17821422",
+    "photo:15790276"
+  ],
+  "images": [
+    "photo:15790276",
+    "photo:17821422",
+    "photo:23511061",
+    "photo:27033498",
+    "photo:29704985",
+    "photo:30548662",
+    "photo:6920878"
+  ],
+  "photo_attribution": [
+    {
+      "id": 30548662,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-a-shark-underwater-30548662/",
+      "word": "Shark"
+    },
+    {
+      "id": 17821422,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-of-flamingo-17821422/",
+      "word": "Flamingo"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈklaʊnfɪʃ",
+      "main": "Clownfish",
+      "min": 5.0,
+      "object_photo": 27033498,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈklaʊnfɪʃ",
+      "main": "Clownfish",
+      "min": 2.0,
+      "object_photo": 27033498,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Clownfish."
+    },
+    {
+      "ipa": "ˈbivər",
+      "main": "Beaver",
+      "min": 5.0,
+      "object_photo": 6920878,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbivər",
+      "main": "Beaver",
+      "min": 2.0,
+      "object_photo": 6920878,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Beaver."
+    },
+    {
+      "ipa": "ˈbɛtə",
+      "main": "Betta",
+      "min": 5.0,
+      "object_photo": 29704985,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbɛtə",
+      "main": "Betta",
+      "min": 2.0,
+      "object_photo": 29704985,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Betta."
+    },
+    {
+      "ipa": "ˈpɔrkjəpaɪn",
+      "main": "Porcupine",
+      "min": 5.0,
+      "object_photo": 23511061,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɔrkjəpaɪn",
+      "main": "Porcupine",
+      "min": 2.0,
+      "object_photo": 23511061,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Porcupine."
+    },
+    {
+      "ipa": "ʃɑrk",
+      "main": "Shark",
+      "min": 5.0,
+      "object_photo": 30548662,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ʃɑrk",
+      "main": "Shark",
+      "min": 2.0,
+      "object_photo": 30548662,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Shark."
+    },
+    {
+      "ipa": "fləˈmɪŋɡoʊ",
+      "main": "Flamingo",
+      "min": 5.0,
+      "object_photo": 17821422,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "fləˈmɪŋɡoʊ",
+      "main": "Flamingo",
+      "min": 2.0,
+      "object_photo": 17821422,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Flamingo."
+    },
+    {
+      "comment_question": true,
+      "ipa": "ˈtʃɪkən",
+      "main": "Chicken",
+      "min": 5.0,
+      "object_photo": 15790276,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "ˈtʃɪkən",
+      "main": "Chicken",
+      "min": 3.0,
+      "object_photo": 15790276,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "43c860440b7fb0e3f850657b76051a7b61928c2a2bcb158620805d25c9583287",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Animals",
+  "topic_key": "topic:animals",
+  "topic_reuse": false,
+  "words": [
+    "beaver",
+    "betta",
+    "chicken",
+    "clownfish",
+    "flamingo",
+    "porcupine",
+    "shark"
+  ]
+}
