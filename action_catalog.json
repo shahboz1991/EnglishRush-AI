@@ -1177,7 +1177,8 @@
         "width": 2160,
         "height": 3840,
         "fps": "30",
-        "description": "A man juggles balls on a beach."
+        "description": "A man juggles balls on a beach.",
+        "download_suffix": "uhd_2160_3840_30fps"
       },
       {
         "id": 6194051,
@@ -1188,7 +1189,8 @@
         "width": 3840,
         "height": 2160,
         "fps": "25",
-        "description": "An adult smiles while looking at the camera."
+        "description": "An adult smiles while looking at the camera.",
+        "download_suffix": "uhd_3840_2160_25fps"
       },
       {
         "id": 30037922,
@@ -1199,7 +1201,8 @@
         "width": 1080,
         "height": 1920,
         "fps": "30",
-        "description": "A man walks with his dog in a park."
+        "description": "A man walks with his dog in a park.",
+        "download_suffix": "hd_1080_1920_30fps"
       },
       {
         "id": 8865507,
@@ -1210,7 +1213,8 @@
         "width": 1920,
         "height": 1080,
         "fps": "29.97",
-        "description": "A woman rests asleep in bed."
+        "description": "A woman rests asleep in bed.",
+        "download_suffix": "hd_1920_1080_30fps"
       },
       {
         "id": 5614849,
@@ -1221,7 +1225,8 @@
         "width": 3840,
         "height": 2160,
         "fps": "25",
-        "description": "A woman feeds seagulls at the beach."
+        "description": "A woman feeds seagulls at the beach.",
+        "download_suffix": "uhd_3840_2160_25fps"
       },
       {
         "id": 7783281,
@@ -1232,7 +1237,8 @@
         "width": 1920,
         "height": 1080,
         "fps": "25",
-        "description": "A woman braids another person's hair."
+        "description": "A woman braids another person's hair.",
+        "download_suffix": "hd_1920_1080_25fps"
       }
     ]
   },
@@ -1248,7 +1254,8 @@
         "width": 2160,
         "height": 3840,
         "fps": "25",
-        "description": "A woman waves toward the camera."
+        "description": "A woman waves toward the camera.",
+        "download_suffix": "uhd_2160_3840_25fps"
       },
       {
         "id": 5418712,
@@ -1259,7 +1266,8 @@
         "width": 3840,
         "height": 2160,
         "fps": "50",
-        "description": "A man drives a car."
+        "description": "A man drives a car.",
+        "download_suffix": "uhd_3840_2160_50fps"
       },
       {
         "id": 5527323,
@@ -1270,7 +1278,8 @@
         "width": 2160,
         "height": 3840,
         "fps": "23.98",
-        "description": "A young woman picks apples from a tree."
+        "description": "A young woman picks apples from a tree.",
+        "download_suffix": "uhd_2160_3840_24fps"
       },
       {
         "id": 7714899,
@@ -1281,7 +1290,8 @@
         "width": 2160,
         "height": 3840,
         "fps": "23.98",
-        "description": "A gardener plants seedlings."
+        "description": "A gardener plants seedlings.",
+        "download_suffix": "uhd_2160_3840_24fps"
       },
       {
         "id": 8478035,
@@ -1292,7 +1302,8 @@
         "width": 1080,
         "height": 1920,
         "fps": "23.98",
-        "description": "Hands decorate a cake with icing."
+        "description": "Hands decorate a cake with icing.",
+        "download_suffix": "hd_1080_1920_24fps"
       },
       {
         "id": 6787445,
@@ -1303,7 +1314,8 @@
         "width": 2160,
         "height": 3840,
         "fps": "30",
-        "description": "Two people shake hands."
+        "description": "Two people shake hands.",
+        "download_suffix": "uhd_2160_3840_30fps"
       }
     ]
   }
