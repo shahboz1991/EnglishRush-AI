@@ -3,6 +3,7 @@
   "content_sha256": "97b21912cd14139467577effc02912de3441630834e0a7647f996a8bad6798fe",
   "created_at": "2027-01-02T03:40:28.702587+00:00",
   "day": "2027-01-04",
+  "generated_at": "2027-01-02T03:41:20.924626+00:00",
   "id": "e583776716a742b1b9925c5cd5214032",
   "image_sequence": [
     "stock:8488229",
@@ -218,10 +219,11 @@
     "i am dragging a suitcase",
     "i am opening a door"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Simple daily movements",
   "topic_key": "topic:simple daily movements",
   "topic_reuse": false,
+  "video_sha256": "167e898a99f64582401549d110ae2b1e03d3f4884393a1fe03c7daada729aec3",
   "visual_fingerprints": {
     "stock:4584885": [
       "17332b2b2b1b070b",

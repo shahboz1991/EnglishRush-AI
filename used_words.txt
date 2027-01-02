@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 453 entries. Historical records without word metadata: 29
+# 465 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -38,6 +38,8 @@ bumper
 buoy
 bus
 butterfly
+buttoning
+buttoning my shirt
 canoe
 car
 carrot
@@ -46,6 +48,8 @@ carrying a potted plant
 carving
 carving wood
 cheesecake
+chewing
+chewing gum
 chinchilla
 chopping
 chopping wood
@@ -60,6 +64,8 @@ climbing
 climbing a ladder
 clipboard
 clock
+closing
+closing a book
 clothes dryer
 clothespin
 collecting
@@ -68,6 +74,8 @@ comb
 combing
 combing my hair
 computer mouse
+coughing
+coughing into my hand
 cow
 cracking
 cracking an egg
@@ -92,6 +100,8 @@ doing
 doing push ups
 donkey
 door
+dragging
+dragging a suitcase
 drawing
 drawing in a sketchbook
 dress
@@ -220,6 +230,8 @@ notebook
 oatmeal
 octopus
 omelet
+opening
+opening a door
 orangutan
 orchid
 packing
