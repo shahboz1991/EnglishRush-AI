@@ -253,6 +253,29 @@
   "theme": "Ocean creatures + Birds",
   "topic_key": "topic:birds+ocean creatures",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:10438006": [
+      "1b83c6f1bc3c7858"
+    ],
+    "photo:1774879": [
+      "29337a6969fdb119"
+    ],
+    "photo:21533353": [
+      "c72c3353d3d9d667"
+    ],
+    "photo:2622208": [
+      "0b23320f8e1e9e0c"
+    ],
+    "photo:32212186": [
+      "60c040848619bc7c"
+    ],
+    "photo:6364357": [
+      "474c4c684859f3e3"
+    ],
+    "photo:commons:7fee15dba728436495260e95e46131adee10875e": [
+      "991a6d6973f3549c"
+    ]
+  },
   "words": [
     "butterfly",
     "jellyfish",
