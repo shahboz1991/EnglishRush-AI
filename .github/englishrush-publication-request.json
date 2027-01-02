@@ -1,6 +1,13 @@
 {
-  "day": "2026-12-31",
-  "category": "naming2",
-  "reason": "Previous fallback failed before POST; expanded verified unused photo catalog; recheck uniqueness and regenerate",
-  "requested_at": "2026-12-31T13:24:29.668Z"
+  "day": "2027-01-02",
+  "category": "action1",
+  "mode": "exact_prepared",
+  "reason": "Owner-authorized autonomous recovery of missing slot; 6 newly validated actions and visually reviewed artifact",
+  "requested_at": "2027-01-02T11:52:52.690Z",
+  "prepared_run_id": "53293183152",
+  "prepared_job_id": "165042135005",
+  "prepared_artifact_id": "18463552847",
+  "prepared_head_sha": "10eb277e7777c7d739feae87b8bc90e772091774",
+  "prepared_history_id": "b5afc526936641e8b95cd48e7eebca5a",
+  "prepared_video_sha256": "ad6ea6be9bc971a2ec1cefe6e0365069e664c0a923c9fe6f8ad49a023fd70f66"
 }
