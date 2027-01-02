@@ -222,6 +222,38 @@
   "theme": "Simple daily movements",
   "topic_key": "topic:simple daily movements",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:4584885": [
+      "17332b2b2b1b070b",
+      "17272b232b170f0b",
+      "17372b232b170f0b"
+    ],
+    "stock:5798770": [
+      "1f676966e667340c",
+      "1f6f6a66e7631c0c",
+      "1f676066ef671c1d"
+    ],
+    "stock:6787101": [
+      "03030746c64e9e06",
+      "13a32746c6de9e06",
+      "13b3a76646dc9e86"
+    ],
+    "stock:7423657": [
+      "ccd9c949c8c8c8c8",
+      "e9e969e9e96968f9",
+      "c9c9696969697979"
+    ],
+    "stock:8488229": [
+      "e1e969f8b1f36031",
+      "f9e9e9f8d8d3e020",
+      "e16d79f8f0d3d330"
+    ],
+    "stock:9161794": [
+      "cece0e2e2c2c0c0d",
+      "cececac2ca9a989d",
+      "72727171737373d3"
+    ]
+  },
   "words": [
     "buttoning my shirt",
     "chewing gum",
