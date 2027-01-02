@@ -239,6 +239,29 @@
   "topic_key": "topic:animals",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "visual_fingerprints": {
+    "photo:10700933": [
+      "39797361e1e28c5d"
+    ],
+    "photo:15989759": [
+      "0e1f3717347e4686"
+    ],
+    "photo:1739809": [
+      "051b8d0d0b1b7b6b"
+    ],
+    "photo:34434037": [
+      "09b1707260333333"
+    ],
+    "photo:35066141": [
+      "9429292d25a1b591"
+    ],
+    "photo:37125434": [
+      "9686ce0ea727e162"
+    ],
+    "photo:commons:06dd308e710ea925aace8809fb6bef425e10f5d8": [
+      "0006bcbc8c03ff00"
+    ]
+  },
   "words": [
     "angelfish",
     "bear",
