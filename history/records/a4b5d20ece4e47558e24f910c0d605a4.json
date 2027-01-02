@@ -3,6 +3,7 @@
   "content_sha256": "6406bca93ad328d0c5501683a4c36a1dac96ddbf1512c0d542b953a561304f37",
   "created_at": "2027-01-02T03:40:34.897280+00:00",
   "day": "2027-01-03",
+  "generated_at": "2027-01-02T03:41:35.027285+00:00",
   "id": "a4b5d20ece4e47558e24f910c0d605a4",
   "image_sequence": [
     "stock:6216461",
@@ -218,10 +219,11 @@
     "i am spreading butter on bread",
     "i am whisking eggs"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Preparing a meal",
   "topic_key": "topic:preparing a meal",
   "topic_reuse": false,
+  "video_sha256": "cb3746e225179df08003df146798719625c8322749b03e372696c3d4535a1385",
   "visual_fingerprints": {
     "stock:6216461": [
       "151226a626216021",

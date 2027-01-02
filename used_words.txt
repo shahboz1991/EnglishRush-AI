@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 465 entries. Historical records without word metadata: 29
+# 477 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -23,6 +23,8 @@ bicycle
 blackberry
 blanket
 blazer
+blending
+blending a smoothie
 blowing
 blowing bubbles
 blueberry
@@ -137,6 +139,8 @@ folding a paper plane
 folding the clothes
 fox
 frost
+frying
+frying an egg
 gardening gloves
 gerbil
 giant panda
@@ -144,6 +148,8 @@ giraffe
 goat
 gooseberry
 grater
+grating
+grating cheese
 growing
 growing a flower
 guava
@@ -346,6 +352,8 @@ skiing down a slope
 skirt
 sledding
 sledding down a hill
+slicing
+slicing bread
 smartwatch
 snorkeling
 snorkeling underwater
@@ -360,6 +368,8 @@ sponge
 spoon
 spraying
 spraying paint on a canvas
+spreading
+spreading butter on bread
 squeezing
 squeezing a lemon
 squirrel
@@ -443,6 +453,8 @@ watering the plants
 weaving
 weaving on a loom
 whisk
+whisking
+whisking eggs
 whistling
 whistling a tune
 whiteboard
