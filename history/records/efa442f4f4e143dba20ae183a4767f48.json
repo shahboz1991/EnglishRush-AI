@@ -251,6 +251,29 @@
   "topic_key": "topic:animals",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "visual_fingerprints": {
+    "photo:27824482": [
+      "0a2a3d2d31133b1e"
+    ],
+    "photo:31705363": [
+      "0b0b0f173b4f0f0f"
+    ],
+    "photo:commons:1746f5899566bff052c4b9315a7c5f9f81c9943a": [
+      "1959e2cd980116e7"
+    ],
+    "photo:commons:21ca78594d3d931da3dbec2f38e433a804289dd3": [
+      "90e894d44c39c2d2"
+    ],
+    "photo:commons:2f87f224ace42ce7136db278a197e8a21ee628fc": [
+      "cc55b168e78e8c19"
+    ],
+    "photo:commons:b5b7a7d8cd1bd2edd0b6a676c1d1c91a300521ff": [
+      "02110312162a6435"
+    ],
+    "photo:commons:f1ca1da16b0e781f84173555a2f710f56d5b20a9": [
+      "9c9c32e5ccdaf179"
+    ]
+  },
   "words": [
     "bison",
     "grasshopper",
