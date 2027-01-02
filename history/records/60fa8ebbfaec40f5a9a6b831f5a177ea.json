@@ -1,0 +1,283 @@
+{
+  "category": "naming2",
+  "content_sha256": "12e44e85f667fc5015f07482b76426386d24c1f8b8746d7b6cd32301514c7e6b",
+  "created_at": "2027-01-02T03:53:06.338241+00:00",
+  "day": "2027-01-05",
+  "id": "60fa8ebbfaec40f5a9a6b831f5a177ea",
+  "image_sequence": [
+    "photo:commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170",
+    "photo:commons:d425da46e1782e22044b8180818f9445d38dba08",
+    "photo:commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7",
+    "photo:commons:c9288890ab662c3a1029d31a09dfc3dbc6ab77ed",
+    "photo:commons:e62a9ecd53333daeac3abd2e5d11a11d50cad7e4",
+    "photo:commons:e03030c6ba12a7484d74af9418875da23d962509",
+    "photo:commons:c7f3afc391181de306c7c66dce5315a49f679b38"
+  ],
+  "images": [
+    "photo:commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7",
+    "photo:commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170",
+    "photo:commons:c7f3afc391181de306c7c66dce5315a49f679b38",
+    "photo:commons:c9288890ab662c3a1029d31a09dfc3dbc6ab77ed",
+    "photo:commons:d425da46e1782e22044b8180818f9445d38dba08",
+    "photo:commons:e03030c6ba12a7484d74af9418875da23d962509",
+    "photo:commons:e62a9ecd53333daeac3abd2e5d11a11d50cad7e4"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "",
+      "id": "commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170",
+      "license": "CC0",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=151638815",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_dragon_fruit.jpg",
+      "title": "File:Red dragon fruit.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Red_dragon_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Dragon fruit"
+    },
+    {
+      "artist": "Anoopan at Malayalam Wikipedia",
+      "id": "commons:d425da46e1782e22044b8180818f9445d38dba08",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "short": "https://commons.wikimedia.org/?curid=12577212",
+      "source": "https://commons.wikimedia.org/wiki/File:Coconut_Tree.JPG",
+      "title": "File:Coconut Tree.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Coconut_Tree.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Coconut"
+    },
+    {
+      "artist": "RuinDig/Yuki Uchida",
+      "id": "commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "short": "https://commons.wikimedia.org/?curid=149854276",
+      "source": "https://commons.wikimedia.org/wiki/File:Parsley---2024-05-11_03.jpg",
+      "title": "File:Parsley---2024-05-11 03.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Parsley---2024-05-11_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Parsley"
+    },
+    {
+      "artist": "Jeremy Keith from Brighton & Hove, United Kingdom",
+      "id": "commons:c9288890ab662c3a1029d31a09dfc3dbc6ab77ed",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "short": "https://commons.wikimedia.org/?curid=23076253",
+      "source": "https://commons.wikimedia.org/wiki/File:Cauliflower_(4701349936).jpg",
+      "title": "File:Cauliflower (4701349936).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Cauliflower_%284701349936%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Cauliflower"
+    },
+    {
+      "artist": "",
+      "id": "commons:e62a9ecd53333daeac3abd2e5d11a11d50cad7e4",
+      "license": "CC0",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=150189288",
+      "source": "https://commons.wikimedia.org/wiki/File:Lemonade_fruit,_cut.jpg",
+      "title": "File:Lemonade fruit, cut.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Lemonade_fruit%2C_cut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Lemonade"
+    },
+    {
+      "artist": "Colleen Taugher from Lewiston Idaho, USA",
+      "id": "commons:e03030c6ba12a7484d74af9418875da23d962509",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "short": "https://commons.wikimedia.org/?curid=29234540",
+      "source": "https://commons.wikimedia.org/wiki/File:Ripe_cashew_fruit_(483016375).jpg",
+      "title": "File:Ripe cashew fruit (483016375).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Ripe_cashew_fruit_%28483016375%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Cashew"
+    },
+    {
+      "artist": "",
+      "id": "commons:c7f3afc391181de306c7c66dce5315a49f679b38",
+      "license": "Public domain",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=123107271",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Liquor_(cropped).jpg",
+      "title": "File:Black Liquor (cropped).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Black_Liquor_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Liquor"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈdræɡən frut",
+      "main": "Dragon fruit",
+      "min": 5.0,
+      "object_photo": "commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈdræɡən frut",
+      "main": "Dragon fruit",
+      "min": 2.0,
+      "object_photo": "commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170",
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "Dragon fruit."
+    },
+    {
+      "ipa": "ˈkoʊkəˌnət",
+      "main": "Coconut",
+      "min": 5.0,
+      "object_photo": "commons:d425da46e1782e22044b8180818f9445d38dba08",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkoʊkəˌnət",
+      "main": "Coconut",
+      "min": 2.0,
+      "object_photo": "commons:d425da46e1782e22044b8180818f9445d38dba08",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "Coconut."
+    },
+    {
+      "ipa": "ˈpɑrsli",
+      "main": "Parsley",
+      "min": 5.0,
+      "object_photo": "commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈpɑrsli",
+      "main": "Parsley",
+      "min": 2.0,
+      "object_photo": "commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "Parsley."
+    },
+    {
+      "ipa": "ˈkɑləˌflaʊər",
+      "main": "Cauliflower",
+      "min": 5.0,
+      "object_photo": "commons:c9288890ab662c3a1029d31a09dfc3dbc6ab77ed",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɑləˌflaʊər",
+      "main": "Cauliflower",
+      "min": 2.0,
+      "object_photo": "commons:c9288890ab662c3a1029d31a09dfc3dbc6ab77ed",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "Cauliflower."
+    },
+    {
+      "ipa": "ˈlɛməˈneɪd",
+      "main": "Lemonade",
+      "min": 5.0,
+      "object_photo": "commons:e62a9ecd53333daeac3abd2e5d11a11d50cad7e4",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈlɛməˈneɪd",
+      "main": "Lemonade",
+      "min": 2.0,
+      "object_photo": "commons:e62a9ecd53333daeac3abd2e5d11a11d50cad7e4",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "Lemonade."
+    },
+    {
+      "ipa": "ˈkæʃu",
+      "main": "Cashew",
+      "min": 5.0,
+      "object_photo": "commons:e03030c6ba12a7484d74af9418875da23d962509",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkæʃu",
+      "main": "Cashew",
+      "min": 2.0,
+      "object_photo": "commons:e03030c6ba12a7484d74af9418875da23d962509",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "Cashew."
+    },
+    {
+      "comment_question": true,
+      "ipa": "ˈlɪkər",
+      "main": "Liquor",
+      "min": 5.0,
+      "object_photo": "commons:c7f3afc391181de306c7c66dce5315a49f679b38",
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "ˈlɪkər",
+      "main": "Liquor",
+      "min": 3.0,
+      "object_photo": "commons:c7f3afc391181de306c7c66dce5315a49f679b38",
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Food and drinks",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "ad27f98d8bba96c93829fa970bcd260fce95385b0563041f501eb4a64f84d332",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Food and drinks",
+  "topic_key": "topic:food and drinks",
+  "topic_reuse": false,
+  "words": [
+    "cashew",
+    "cauliflower",
+    "coconut",
+    "dragon fruit",
+    "lemonade",
+    "liquor",
+    "parsley"
+  ]
+}
