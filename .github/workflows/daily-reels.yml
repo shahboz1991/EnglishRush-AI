@@ -1,6 +1,7 @@
 name: EnglishRush - Daily Reel Generation
 # Prepare four evening slots and the next day's 01:00 and 03:00 at 08:00 Asia/Dushanbe (03:00 UTC).
 # Generation is separate from publication and never uses Instagram credentials.
+# Targeted action1 recovery uses the current date, offset zero.
 # Targeted recovery push: current batch's two overnight slots only, or existing four-slot recovery; normal schedules unchanged.
 # 2027-01-01: regenerate the two unclaimed previews with seven questions and six reveals; schedules unchanged.
 on:
