@@ -1,5 +1,7 @@
 {
   "category": "naming3",
+  "claimed_at": "2027-01-02T16:01:41.047321+00:00",
+  "container_id": "17933828313224192",
   "content_sha256": "dd7aea2de99244a1d9ebe2db906a79c0cc35ac3e092b469cce0b0b2fa7caec2d",
   "created_at": "2027-01-01T12:51:11.899652+00:00",
   "day": "2027-01-02",
@@ -247,10 +249,11 @@
   ],
   "semantic_sha256": "78a01b833d6284cda4e6498089c73b7ad6e455e34287a5450e9efd6fd97bc5b6",
   "sentences": [],
-  "status": "generated",
+  "status": "publishing",
   "theme": "Cleaning supplies",
   "topic_key": "topic:cleaning supplies",
   "topic_reuse": false,
+  "upload_sha256": "5c1f0bb8aa50f6e56b2e928bb5e6a6d20d008813b5173d33ecacc6ebde5b890d",
   "video_sha256": "9e251199169ed05cfcba3c4316b9b428abfbde702dd21c7584f168d7169c71b2",
   "visual_fingerprints": {
     "photo:12167653": [
