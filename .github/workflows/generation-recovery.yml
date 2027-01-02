@@ -1,0 +1,59 @@
+name: EnglishRush - Exact generation recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/englishrush-generation-recovery.json']
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: englishrush-exact-generation-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: ${{ vars.ENABLE_AUTO_PUBLISH != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify request and exact inventory; dispatch generation only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, os, subprocess
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          import reserve_plan
+          p=Path(".github/englishrush-generation-recovery.json")
+          r=json.loads(p.read_text(encoding="utf-8"))
+          required={"day","category","requested_at","reason"}
+          if set(r)!=required or not isinstance(r["reason"],str) or not r["reason"].strip():
+              raise SystemExit("Invalid recovery request")
+          tz=ZoneInfo("Asia/Dushanbe")
+          now=dt.datetime.now(dt.timezone.utc)
+          day=dt.date.fromisoformat(r["day"])
+          category=r["category"]
+          if category not in reserve_plan.CATEGORIES:
+              raise SystemExit("Invalid category")
+          # A fresh owner-delegated request is exact in slot and date.
+          ts=dt.datetime.fromisoformat(r["requested_at"].replace("Z","+00:00"))
+          if ts.tzinfo is None or not -60 <= (now-ts).total_seconds() <= 1800:
+              raise SystemExit("Stale or invalid timestamp")
+          today=now.astimezone(tz).date()
+          if not today <= day <= today+dt.timedelta(days=7):
+              raise SystemExit("Recovery date outside rolling inventory")
+          # The existing generator checks the durable history and archives again.
+          state=reserve_plan.inventory(day.isoformat(),category)
+          print("Exact recovery inventory",day,category,state,flush=True)
+          if state!="missing":
+              raise SystemExit(0)
+          # Never publish or alter scheduling. The caller checks live jobs before
+          # creating this request; the ledger remains the authority across races.
+          subprocess.run(["gh","workflow","run","daily-reels.yml","--ref","main",
+                          "-f",f"day={day}","-f",f"category={category}"],check=True,timeout=60)
+          print("Exact generation dispatched; verify the generation run and artifact before publishing",flush=True)
+          PY
