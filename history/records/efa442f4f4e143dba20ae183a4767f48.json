@@ -1,0 +1,263 @@
+{
+  "category": "naming3",
+  "content_sha256": "74c145d5294869493f4f3c87907c53839f7dc0e2940273ace170adbdcbb5fb16",
+  "created_at": "2027-01-02T04:10:32.621374+00:00",
+  "day": "2027-01-05",
+  "fresh_topics_checked": 435,
+  "id": "efa442f4f4e143dba20ae183a4767f48",
+  "image_sequence": [
+    "photo:27824482",
+    "photo:commons:21ca78594d3d931da3dbec2f38e433a804289dd3",
+    "photo:commons:2f87f224ace42ce7136db278a197e8a21ee628fc",
+    "photo:commons:f1ca1da16b0e781f84173555a2f710f56d5b20a9",
+    "photo:commons:1746f5899566bff052c4b9315a7c5f9f81c9943a",
+    "photo:commons:b5b7a7d8cd1bd2edd0b6a676c1d1c91a300521ff",
+    "photo:31705363"
+  ],
+  "images": [
+    "photo:27824482",
+    "photo:31705363",
+    "photo:commons:1746f5899566bff052c4b9315a7c5f9f81c9943a",
+    "photo:commons:21ca78594d3d931da3dbec2f38e433a804289dd3",
+    "photo:commons:2f87f224ace42ce7136db278a197e8a21ee628fc",
+    "photo:commons:b5b7a7d8cd1bd2edd0b6a676c1d1c91a300521ff",
+    "photo:commons:f1ca1da16b0e781f84173555a2f710f56d5b20a9"
+  ],
+  "photo_attribution": [
+    {
+      "artist": "Dicentra",
+      "id": "commons:21ca78594d3d931da3dbec2f38e433a804289dd3",
+      "license": "Public domain",
+      "license_url": "",
+      "primary": true,
+      "source": "https://commons.wikimedia.org/wiki/File:Bluebell_honeybee_pollination.jpg",
+      "title": "File:Bluebell honeybee pollination.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bluebell_honeybee_pollination.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "word": "Honeybee"
+    },
+    {
+      "artist": "Åsa Berndtsson",
+      "id": "commons:2f87f224ace42ce7136db278a197e8a21ee628fc",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "short": "https://commons.wikimedia.org/?curid=86511316",
+      "source": "https://commons.wikimedia.org/wiki/File:Hare_Hare_(20268751866).jpg",
+      "title": "File:Hare Hare (20268751866).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hare_Hare_%2820268751866%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Hare"
+    },
+    {
+      "artist": "Moise Nicu",
+      "id": "commons:f1ca1da16b0e781f84173555a2f710f56d5b20a9",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "short": "https://commons.wikimedia.org/?curid=7820644",
+      "source": "https://commons.wikimedia.org/wiki/File:Tortoise_portrait.JPG",
+      "title": "File:Tortoise portrait.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Tortoise_portrait.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Tortoise"
+    },
+    {
+      "artist": "",
+      "id": "commons:1746f5899566bff052c4b9315a7c5f9f81c9943a",
+      "license": "Public domain",
+      "license_url": "",
+      "short": "https://commons.wikimedia.org/?curid=2215719",
+      "source": "https://commons.wikimedia.org/wiki/File:Grasshopper_2.JPG",
+      "title": "File:Grasshopper 2.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Grasshopper_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Grasshopper"
+    },
+    {
+      "artist": "Alexis Lours",
+      "id": "commons:b5b7a7d8cd1bd2edd0b6a676c1d1c91a300521ff",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "short": "https://commons.wikimedia.org/?curid=176737380",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_2025_09_28_03.jpg",
+      "title": "File:Common Kingfisher 2025 09 28 03.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Common_Kingfisher_2025_09_28_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "word": "Kingfisher"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈbaɪsən",
+      "main": "Bison",
+      "min": 5.0,
+      "object_photo": 27824482,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbaɪsən",
+      "main": "Bison",
+      "min": 2.0,
+      "object_photo": 27824482,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Bison."
+    },
+    {
+      "ipa": "ˈhʌnibi",
+      "main": "Honeybee",
+      "min": 5.0,
+      "object_photo": "commons:21ca78594d3d931da3dbec2f38e433a804289dd3",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈhʌnibi",
+      "main": "Honeybee",
+      "min": 2.0,
+      "object_photo": "commons:21ca78594d3d931da3dbec2f38e433a804289dd3",
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Honeybee."
+    },
+    {
+      "ipa": "hɛr",
+      "main": "Hare",
+      "min": 5.0,
+      "object_photo": "commons:2f87f224ace42ce7136db278a197e8a21ee628fc",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "hɛr",
+      "main": "Hare",
+      "min": 2.0,
+      "object_photo": "commons:2f87f224ace42ce7136db278a197e8a21ee628fc",
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Hare."
+    },
+    {
+      "ipa": "ˈtɔrtəs",
+      "main": "Tortoise",
+      "min": 5.0,
+      "object_photo": "commons:f1ca1da16b0e781f84173555a2f710f56d5b20a9",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtɔrtəs",
+      "main": "Tortoise",
+      "min": 2.0,
+      "object_photo": "commons:f1ca1da16b0e781f84173555a2f710f56d5b20a9",
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Tortoise."
+    },
+    {
+      "ipa": "ˈɡræsˌhɑpər",
+      "main": "Grasshopper",
+      "min": 5.0,
+      "object_photo": "commons:1746f5899566bff052c4b9315a7c5f9f81c9943a",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈɡræsˌhɑpər",
+      "main": "Grasshopper",
+      "min": 2.0,
+      "object_photo": "commons:1746f5899566bff052c4b9315a7c5f9f81c9943a",
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Grasshopper."
+    },
+    {
+      "ipa": "ˈkɪŋˌfɪʃər",
+      "main": "Kingfisher",
+      "min": 5.0,
+      "object_photo": "commons:b5b7a7d8cd1bd2edd0b6a676c1d1c91a300521ff",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈkɪŋˌfɪʃər",
+      "main": "Kingfisher",
+      "min": 2.0,
+      "object_photo": "commons:b5b7a7d8cd1bd2edd0b6a676c1d1c91a300521ff",
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "Kingfisher."
+    },
+    {
+      "comment_question": true,
+      "ipa": "mus",
+      "main": "Moose",
+      "min": 5.0,
+      "object_photo": 31705363,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "mus",
+      "main": "Moose",
+      "min": 3.0,
+      "object_photo": 31705363,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Animals",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "de724e2ee20a5dc4d95ad77ece9171c25cad9034357b19a32175713fca55bee6",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Animals",
+  "topic_key": "topic:animals",
+  "topic_reuse": true,
+  "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "words": [
+    "bison",
+    "grasshopper",
+    "hare",
+    "honeybee",
+    "kingfisher",
+    "moose",
+    "tortoise"
+  ]
+}
