@@ -25,6 +25,8 @@
     "photo:36548678",
     "photo:3972703"
   ],
+  "instagram_media_id": "18045365789891663",
+  "permalink": null,
   "photo_attribution": [
     {
       "id": 15213501,
@@ -83,6 +85,7 @@
       "word": "Sponge"
     }
   ],
+  "published_at": "2027-01-02T16:01:49.784765+00:00",
   "script": [
     {
       "ipa": "brum",
@@ -249,7 +252,7 @@
   ],
   "semantic_sha256": "78a01b833d6284cda4e6498089c73b7ad6e455e34287a5450e9efd6fd97bc5b6",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Cleaning supplies",
   "topic_key": "topic:cleaning supplies",
   "topic_reuse": false,
