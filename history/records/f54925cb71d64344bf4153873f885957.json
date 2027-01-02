@@ -3,6 +3,7 @@
   "content_sha256": "ab1b3eeec899db39f380a82f03510ac54117cb29f6a8a1bab29db6bbc451ee18",
   "created_at": "2027-01-02T05:45:47.209434+00:00",
   "day": "2027-01-03",
+  "generated_at": "2027-01-02T05:46:22.176396+00:00",
   "id": "f54925cb71d64344bf4153873f885957",
   "image_sequence": [
     "photo:30982093",
@@ -246,10 +247,11 @@
   ],
   "semantic_sha256": "2791a39af36e5823776ba459b91917780da21ae281b89b2e58b8179eb413c92d",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Bathroom objects",
   "topic_key": "topic:bathroom objects",
   "topic_reuse": false,
+  "video_sha256": "307534a1b708bdad84254303f5605de9050341319591191fc0f8d221e6e575d1",
   "visual_fingerprints": {
     "photo:12329141": [
       "090909001c0c1918"

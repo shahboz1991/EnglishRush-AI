@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 555 entries. Historical records without word metadata: 29
+# 562 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -20,6 +20,8 @@ balancing on a tightrope
 bananas
 barbell
 baseball glove
+bathrobe
+bathtub
 beach umbrella
 bear
 beaver
@@ -193,6 +195,7 @@ guava
 guinea pig
 guitar
 hailstones
+hair dryer
 hammer
 hammering
 hammering a nail
@@ -407,8 +410,10 @@ sharpening a pencil
 sheep
 shoveling
 shoveling snow
+showerhead
 singing
 singing into a microphone
+sink
 sipping
 sipping some milk
 skateboard
@@ -482,11 +487,13 @@ tiramisu
 toast
 toasting
 toasting bread
+toilet
 toothbrush
 tornado
 tortoise
 tossing
 tossing a ball
+towel
 train
 training
 training with weights
