@@ -222,6 +222,38 @@
   "theme": "Everyday activities and leisure + Home outdoors and on the move",
   "topic_key": "topic:everyday activities and leisure+home outdoors and on the move",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:13881564": [
+      "8190f0f3e870e1ec",
+      "81e8f2f0e87868f8",
+      "81eaf2f8e470f0f8"
+    ],
+    "stock:5527323": [
+      "0a9b072761495b96",
+      "0b9b0727705a1634",
+      "0f9b27235999919c"
+    ],
+    "stock:6194051": [
+      "b8b0b0202a22e274",
+      "bca8a0a62333e364",
+      "9ceceaa64353e764"
+    ],
+    "stock:7557098": [
+      "dfdbefe7d4e5ccc9",
+      "d7cbefef96f4c4cc",
+      "dbede5e5d2d6c4ce"
+    ],
+    "stock:7783281": [
+      "2e2e2626363273d3",
+      "2aac343434b6d6e6",
+      "ab343434f6f6e6e6"
+    ],
+    "stock:8478035": [
+      "a98bd0786e1ef83f",
+      "6a64dc5c2e1ef83f",
+      "1e9adfdc3e1ef03e"
+    ]
+  },
   "words": [
     "braiding hair",
     "decorating a cake",
