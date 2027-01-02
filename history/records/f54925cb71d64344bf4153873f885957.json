@@ -1,0 +1,262 @@
+{
+  "category": "naming3",
+  "content_sha256": "ab1b3eeec899db39f380a82f03510ac54117cb29f6a8a1bab29db6bbc451ee18",
+  "created_at": "2027-01-02T05:45:47.209434+00:00",
+  "day": "2027-01-03",
+  "id": "f54925cb71d64344bf4153873f885957",
+  "image_sequence": [
+    "photo:30982093",
+    "photo:19984615",
+    "photo:8135115",
+    "photo:12329141",
+    "photo:13444800",
+    "photo:14434303",
+    "photo:7518702"
+  ],
+  "images": [
+    "photo:12329141",
+    "photo:13444800",
+    "photo:14434303",
+    "photo:19984615",
+    "photo:30982093",
+    "photo:7518702",
+    "photo:8135115"
+  ],
+  "photo_attribution": [
+    {
+      "id": 30982093,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/folded-blue-striped-towel-with-minimalist-design-30982093/",
+      "word": "Towel"
+    },
+    {
+      "id": 19984615,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/bathtub-in-room-in-house-19984615/",
+      "word": "Bathtub"
+    },
+    {
+      "id": 8135115,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/a-close-up-shot-of-a-bathroom-lavatory-8135115/",
+      "word": "Sink"
+    },
+    {
+      "id": 12329141,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/toilet-bowl-with-tank-12329141/",
+      "word": "Toilet"
+    },
+    {
+      "id": 13444800,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/photo-of-a-shower-head-13444800/",
+      "word": "Showerhead"
+    },
+    {
+      "id": 14434303,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/white-robe-hanging-on-coat-hanger-14434303/",
+      "word": "Bathrobe"
+    },
+    {
+      "id": 7518702,
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true,
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-hair-dryer-7518702/",
+      "word": "Hair dryer"
+    }
+  ],
+  "script": [
+    {
+      "ipa": "ˈtaʊəl",
+      "main": "Towel",
+      "min": 5.0,
+      "object_photo": 30982093,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtaʊəl",
+      "main": "Towel",
+      "min": 2.0,
+      "object_photo": 30982093,
+      "question": "What is this called?",
+      "round": 1,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "Towel."
+    },
+    {
+      "ipa": "ˈbæθˌtʌb",
+      "main": "Bathtub",
+      "min": 5.0,
+      "object_photo": 19984615,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbæθˌtʌb",
+      "main": "Bathtub",
+      "min": 2.0,
+      "object_photo": 19984615,
+      "question": "What is this called?",
+      "round": 2,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "Bathtub."
+    },
+    {
+      "ipa": "sɪŋk",
+      "main": "Sink",
+      "min": 5.0,
+      "object_photo": 8135115,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "sɪŋk",
+      "main": "Sink",
+      "min": 2.0,
+      "object_photo": 8135115,
+      "question": "What is this called?",
+      "round": 3,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "Sink."
+    },
+    {
+      "ipa": "ˈtɔɪlət",
+      "main": "Toilet",
+      "min": 5.0,
+      "object_photo": 12329141,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈtɔɪlət",
+      "main": "Toilet",
+      "min": 2.0,
+      "object_photo": 12329141,
+      "question": "What is this called?",
+      "round": 4,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "Toilet."
+    },
+    {
+      "ipa": "ˈʃaʊərˌhɛd",
+      "main": "Showerhead",
+      "min": 5.0,
+      "object_photo": 13444800,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈʃaʊərˌhɛd",
+      "main": "Showerhead",
+      "min": 2.0,
+      "object_photo": 13444800,
+      "question": "What is this called?",
+      "round": 5,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "Showerhead."
+    },
+    {
+      "ipa": "ˈbæθˌroʊb",
+      "main": "Bathrobe",
+      "min": 5.0,
+      "object_photo": 14434303,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "answer": true,
+      "ipa": "ˈbæθˌroʊb",
+      "main": "Bathrobe",
+      "min": 2.0,
+      "object_photo": 14434303,
+      "question": "What is this called?",
+      "round": 6,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "Bathrobe."
+    },
+    {
+      "comment_question": true,
+      "ipa": "ˈhɛr ˌdraɪər",
+      "main": "Hair dryer",
+      "min": 5.0,
+      "object_photo": 7518702,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is this called?"
+    },
+    {
+      "comment_cta": true,
+      "ipa": "ˈhɛr ˌdraɪər",
+      "main": "Hair dryer",
+      "min": 3.0,
+      "object_photo": 7518702,
+      "question": "What is this called?",
+      "round": 7,
+      "rounds": 7,
+      "theme": "Bathroom objects",
+      "voice": "What is the last item called? Write your answer in the comments."
+    }
+  ],
+  "semantic_sha256": "2791a39af36e5823776ba459b91917780da21ae281b89b2e58b8179eb413c92d",
+  "sentences": [],
+  "status": "reserved",
+  "theme": "Bathroom objects",
+  "topic_key": "topic:bathroom objects",
+  "topic_reuse": false,
+  "words": [
+    "bathrobe",
+    "bathtub",
+    "hair dryer",
+    "showerhead",
+    "sink",
+    "toilet",
+    "towel"
+  ]
+}
