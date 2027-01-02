@@ -271,6 +271,29 @@
   "theme": "Food and drinks",
   "topic_key": "topic:food and drinks",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7": [
+      "f4f8fbb9d9daf4e9"
+    ],
+    "photo:commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170": [
+      "c8dad2849293321b"
+    ],
+    "photo:commons:c7f3afc391181de306c7c66dce5315a49f679b38": [
+      "c5c7a6d2c1ec6c33"
+    ],
+    "photo:commons:c9288890ab662c3a1029d31a09dfc3dbc6ab77ed": [
+      "331b974ccc46d646"
+    ],
+    "photo:commons:d425da46e1782e22044b8180818f9445d38dba08": [
+      "3999f0f098b065f4"
+    ],
+    "photo:commons:e03030c6ba12a7484d74af9418875da23d962509": [
+      "a64c4e8e2f33c262"
+    ],
+    "photo:commons:e62a9ecd53333daeac3abd2e5d11a11d50cad7e4": [
+      "d9cf7e6677133a99"
+    ]
+  },
   "words": [
     "cashew",
     "cauliflower",
