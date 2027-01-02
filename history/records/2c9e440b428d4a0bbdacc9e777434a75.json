@@ -193,6 +193,29 @@
   "theme": "Things at school",
   "topic_key": "topic:things at school",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:16665563": [
+      "0810b4b4b4b43408"
+    ],
+    "photo:3205479": [
+      "370d32d94c4c6e63"
+    ],
+    "photo:5905441": [
+      "3f3f3f3f3f3f37d3"
+    ],
+    "photo:6991328": [
+      "0209383819181213"
+    ],
+    "photo:7580909": [
+      "063b3b0b0b2fa7a6"
+    ],
+    "photo:7792533": [
+      "1927372727271783"
+    ],
+    "photo:8250997": [
+      "ec899b8bc9c98880"
+    ]
+  },
   "words": [
     "clipboard",
     "folder",
