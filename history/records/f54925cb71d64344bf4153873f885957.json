@@ -250,6 +250,29 @@
   "theme": "Bathroom objects",
   "topic_key": "topic:bathroom objects",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:12329141": [
+      "090909001c0c1918"
+    ],
+    "photo:13444800": [
+      "e0c4c0e03cccc080"
+    ],
+    "photo:14434303": [
+      "369c2c262f553444"
+    ],
+    "photo:19984615": [
+      "3cdd9f89e9f8e0f8"
+    ],
+    "photo:30982093": [
+      "f047bc99f367381e"
+    ],
+    "photo:7518702": [
+      "41c0606c6279999a"
+    ],
+    "photo:8135115": [
+      "8ece2e461c0f0e1c"
+    ]
+  },
   "words": [
     "bathrobe",
     "bathtub",
