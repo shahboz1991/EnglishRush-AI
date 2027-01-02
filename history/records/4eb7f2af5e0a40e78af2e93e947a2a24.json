@@ -250,6 +250,29 @@
   "theme": "Musical instruments",
   "topic_key": "topic:musical instruments",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:12266889": [
+      "01060c3831f2c30d"
+    ],
+    "photo:17837995": [
+      "5e3fa51cfd6bf1b0"
+    ],
+    "photo:2043571": [
+      "142c38be8e0e0cca"
+    ],
+    "photo:25182746": [
+      "4d4c5fc3c9c5c171"
+    ],
+    "photo:36070155": [
+      "0a246efef4f09184"
+    ],
+    "photo:7780313": [
+      "3332226ecada9694"
+    ],
+    "photo:8520105": [
+      "336365331bcbd3f3"
+    ]
+  },
   "words": [
     "accordion",
     "flute",
