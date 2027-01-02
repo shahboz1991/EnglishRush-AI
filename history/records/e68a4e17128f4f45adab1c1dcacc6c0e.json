@@ -222,6 +222,38 @@
   "theme": "Snacks and food preparation",
   "topic_key": "topic:snacks and food preparation",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:5318763": [
+      "044c2c8e8c813330",
+      "06860604546c3c3c",
+      "2606060172202c30"
+    ],
+    "stock:7931712": [
+      "0000c0c42032d3e1",
+      "000000043272d3e1",
+      "000000043032f3e1"
+    ],
+    "stock:7965220": [
+      "0727333fbf070313",
+      "0787236767e7c303",
+      "7307337f6f070313"
+    ],
+    "stock:8093935": [
+      "6d0f268e8d0e981c",
+      "0f07268c840e881c",
+      "690f268e8c0e880c"
+    ],
+    "stock:8152298": [
+      "3d7de9d959cc2949",
+      "3d7dd191dd9d6949",
+      "7df5d15dcc4959b9"
+    ],
+    "stock:9096931": [
+      "0c0bcd477d0ff6b3",
+      "0c10dc5e7d17eeb3",
+      "0c1de4af791be6b3"
+    ]
+  },
   "words": [
     "dipping ice cream in chocolate",
     "holding an ice cream cone",
