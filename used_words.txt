@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 439 entries. Historical records without word metadata: 29
+# 446 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -57,6 +57,7 @@ cleaning the patio
 cleaning the window
 climbing
 climbing a ladder
+clipboard
 clock
 clothes dryer
 clothespin
@@ -119,6 +120,7 @@ fishing net
 flowerpots
 flute
 fog
+folder
 folding
 folding a paper plane
 folding the clothes
@@ -194,6 +196,7 @@ lychee
 making
 making a painting
 making the bed
+marker
 marking
 marking a word
 measuring
@@ -211,6 +214,7 @@ nail file
 nightstand
 nodding
 nodding my head
+notebook
 oatmeal
 omelet
 orangutan
@@ -231,6 +235,7 @@ pedaling
 pedaling a bicycle
 peeling
 peeling a sweet potato
+pen
 pencil
 pencil sharpener
 petting
@@ -341,6 +346,7 @@ squeezing a lemon
 squirrel
 stacking
 stacking paper cups
+stapler
 star trails
 steering wheel
 stirring
@@ -420,6 +426,7 @@ weaving on a loom
 whisk
 whistling
 whistling a tune
+whiteboard
 window
 windshield
 winking
