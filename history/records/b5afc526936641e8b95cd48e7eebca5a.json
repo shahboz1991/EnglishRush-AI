@@ -3,6 +3,7 @@
   "content_sha256": "179fb7ccba04a16f86c7f36938e3532118360140d32c52dcc99d2ee12bf073be",
   "created_at": "2027-01-02T11:50:47.507822+00:00",
   "day": "2027-01-02",
+  "generated_at": "2027-01-02T11:51:44.452639+00:00",
   "id": "b5afc526936641e8b95cd48e7eebca5a",
   "image_sequence": [
     "stock:13881564",
@@ -218,10 +219,11 @@
     "i am smiling at the camera",
     "i am waving at the camera"
   ],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Everyday activities and leisure + Home outdoors and on the move",
   "topic_key": "topic:everyday activities and leisure+home outdoors and on the move",
   "topic_reuse": false,
+  "video_sha256": "ad6ea6be9bc971a2ec1cefe6e0365069e664c0a923c9fe6f8ad49a023fd70f66",
   "visual_fingerprints": {
     "stock:13881564": [
       "8190f0f3e870e1ec",
