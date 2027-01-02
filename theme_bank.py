@@ -83,6 +83,8 @@ BANK += [
 ("outdoors","Park and garden","Fence|fɛns;Gate|ɡeɪt;Bench|bɛntʃ;Pond|pɑnd;Tree|tri;Swing|swɪŋ"),
 ]
 
+BANK += [("home","Bathroom objects","Towel|ˈtaʊəl;Bathtub|ˈbæθˌtʌb;Sink|sɪŋk;Toilet|ˈtɔɪlət;Showerhead|ˈʃaʊərˌhɛd;Bathrobe|ˈbæθˌroʊb")]
+
 # Individually checked stock catalogue pages; do not replace with fuzzy searches.
 CURATED_PHOTOS={"Cow":5633476,"Horse":14242981,"Sheep":23627141,"Goat":10030263,"Pig":5418627,"Donkey":9542225,
     # Furniture: verified subject-specific Pexels stock photo pages.

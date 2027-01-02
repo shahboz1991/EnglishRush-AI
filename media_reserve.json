@@ -702,6 +702,62 @@
       "license": "Pexels",
       "license_url": "https://www.pexels.com/license/",
       "primary": true
+    },
+    {
+      "word": "Towel",
+      "id": 30982093,
+      "source": "https://www.pexels.com/photo/folded-blue-striped-towel-with-minimalist-design-30982093/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Bathtub",
+      "id": 19984615,
+      "source": "https://www.pexels.com/photo/bathtub-in-room-in-house-19984615/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Sink",
+      "id": 8135115,
+      "source": "https://www.pexels.com/photo/a-close-up-shot-of-a-bathroom-lavatory-8135115/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Toilet",
+      "id": 12329141,
+      "source": "https://www.pexels.com/photo/toilet-bowl-with-tank-12329141/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Showerhead",
+      "id": 13444800,
+      "source": "https://www.pexels.com/photo/photo-of-a-shower-head-13444800/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Bathrobe",
+      "id": 14434303,
+      "source": "https://www.pexels.com/photo/white-robe-hanging-on-coat-hanger-14434303/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
+    },
+    {
+      "word": "Hair dryer",
+      "id": 7518702,
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-hair-dryer-7518702/",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "primary": true
     }
   ],
   "sevenths": {
@@ -744,6 +800,11 @@
       "Guitar",
       "ɡɪˈtɑr",
       17837995
+    ],
+    "Bathroom objects": [
+      "Hair dryer",
+      "ˈhɛr ˌdraɪər",
+      7518702
     ]
   }
 }
