@@ -966,6 +966,44 @@
   "theme": "Garden equipment + Park and garden",
   "topic_key": "topic:garden equipment+park and garden",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "photo:13688386": [
+      "16178c1b393382c6"
+    ],
+    "photo:17326319": [
+      "7d1f67773257571b"
+    ],
+    "photo:17603682": [
+      "1e1e96a8a4acac3c"
+    ],
+    "photo:18480545": [
+      "638c73d461c38e1c"
+    ],
+    "photo:18943214": [
+      "2b69ecf4f4f0d207"
+    ],
+    "photo:20058557": [
+      "58732f0d2fcfcc0d"
+    ],
+    "photo:20140927": [
+      "0484266313920903"
+    ],
+    "photo:26827231": [
+      "293e0584c4821349"
+    ],
+    "photo:33982658": [
+      "1616733733333525"
+    ],
+    "photo:34672231": [
+      "00041a3b1f9d8d09"
+    ],
+    "photo:774283": [
+      "93e71cebe763f5b6"
+    ],
+    "photo:8677183": [
+      "07cf9420673607a1"
+    ]
+  },
   "words": [
     "bench",
     "birdbath",
