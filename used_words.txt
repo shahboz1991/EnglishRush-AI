@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 503 entries. Historical records without word metadata: 29
+# 510 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -125,6 +125,7 @@ drinking
 drinking a glass of milk
 dumbbell
 dustpan
+eagle
 eating
 eating breakfast
 eating in the morning
@@ -158,6 +159,7 @@ gerbil
 giant panda
 giraffe
 goat
+goldfish
 gooseberry
 grater
 grating
@@ -213,6 +215,7 @@ kneading dough
 knitting
 knitting with yarn
 koala
+koi
 lamp
 laughing
 laughing out loud
@@ -246,6 +249,7 @@ moving a chess piece
 muffin
 musk ox
 nail file
+neon tetra
 nightstand
 nodding
 nodding my head
@@ -257,6 +261,7 @@ opening
 opening a door
 orangutan
 orchid
+owl
 packing
 packing a suitcase
 paddling
@@ -401,6 +406,7 @@ stacking
 stacking paper cups
 stapler
 star trails
+starfish
 steering wheel
 stirring
 stirring the soup
@@ -419,6 +425,7 @@ sunflower
 sunglasses
 surfing
 surfing a wave
+swan
 sweater
 sweeping
 sweeping outside
