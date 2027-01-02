@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 543 entries. Historical records without word metadata: 29
+# 555 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -99,6 +99,8 @@ coughing into my hand
 cow
 cracking
 cracking an egg
+crumpling
+crumpling a piece of paper
 cupcake
 currant
 cutting
@@ -137,6 +139,8 @@ drink
 drinking
 drinking a glass of milk
 dumbbell
+dusting
+dusting a shelf
 dustpan
 eagle
 eating
@@ -193,6 +197,8 @@ hammer
 hammering
 hammering a nail
 hamster
+hanging
+hanging clothes on a line
 hare
 harp
 hazelnut
@@ -268,6 +274,8 @@ milking a cow
 mirror
 moose
 mop
+mopping
+mopping the floor
 motorcycle
 moving
 moving a chess piece
@@ -335,6 +343,8 @@ pouring coffee
 pouring the tea
 pouring water on flowers
 pruning shears
+pushing
+pushing a shopping cart
 rabbit
 raccoon
 rainbow
@@ -377,6 +387,8 @@ sanding a piece of wood
 sawing
 sawing wood
 scissors
+scooping
+scooping ice cream
 screwdriver
 scrub brush
 sculpting
