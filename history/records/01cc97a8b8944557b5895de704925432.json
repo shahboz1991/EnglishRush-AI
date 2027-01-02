@@ -22,6 +22,7 @@
     "stock:9787018"
   ],
   "photo_attribution": [],
+  "reason": "previously used learning target",
   "script": [
     {
       "action": "wash",
@@ -219,7 +220,7 @@
     "i am growing a flower",
     "i am sipping some milk"
   ],
-  "status": "generated",
+  "status": "duplicate_rejected",
   "theme": "Morning routine + In the garden",
   "topic_key": "topic:in the garden+morning routine",
   "topic_reuse": false,
