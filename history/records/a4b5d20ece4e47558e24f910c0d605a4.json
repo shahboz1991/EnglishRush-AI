@@ -222,6 +222,38 @@
   "theme": "Preparing a meal",
   "topic_key": "topic:preparing a meal",
   "topic_reuse": false,
+  "visual_fingerprints": {
+    "stock:6216461": [
+      "151226a626216021",
+      "3322a6c601694903",
+      "0d12e24616242901"
+    ],
+    "stock:7929035": [
+      "f8c2097ec70b12a4",
+      "0cdffe78232f32a6",
+      "f8c209767f3b33a6"
+    ],
+    "stock:7964615": [
+      "7c54c31f6776790f",
+      "7c54431f7a653d0f",
+      "7f5a420d7a693e1d"
+    ],
+    "stock:7964861": [
+      "f73f0e8c8dc9332d",
+      "ec9b0d8c8d493325",
+      "3c1f8d8c0dc97329"
+    ],
+    "stock:8492293": [
+      "07a6e6662627d670",
+      "676544e4656624a1",
+      "46c6c6e6a6e46561"
+    ],
+    "stock:9020722": [
+      "6e2e2a2c8da52650",
+      "4e6e1a1a0e523378",
+      "27bb24250985d4d8"
+    ]
+  },
   "words": [
     "blending a smoothie",
     "frying an egg",
