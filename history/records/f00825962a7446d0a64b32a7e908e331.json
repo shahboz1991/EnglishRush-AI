@@ -4,6 +4,7 @@
   "created_at": "2027-01-02T03:45:41.656180+00:00",
   "day": "2027-01-07",
   "fresh_topics_checked": 435,
+  "generated_at": "2027-01-02T03:46:16.165987+00:00",
   "id": "f00825962a7446d0a64b32a7e908e331",
   "image_sequence": [
     "photo:commons:06dd308e710ea925aace8809fb6bef425e10f5d8",
@@ -234,11 +235,12 @@
   ],
   "semantic_sha256": "34bf185eaab4f0adf0dea6ee6f06cd553bb19fe334e60e879af5dc5c9ec3a3a1",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Animals",
   "topic_key": "topic:animals",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "video_sha256": "efec07276a40e130f506f1b38749ff3dfaaf55af0c7ed36007339c60a1010297",
   "visual_fingerprints": {
     "photo:10700933": [
       "39797361e1e28c5d"

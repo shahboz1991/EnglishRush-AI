@@ -1,10 +1,11 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 496 entries. Historical records without word metadata: 29
+# 503 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
 airplane
 anchor
+angelfish
 apple
 arctic fox
 armchair
@@ -19,6 +20,7 @@ balancing on a tightrope
 bananas
 barbell
 beach umbrella
+bear
 beaver
 betta
 bicycle
@@ -52,6 +54,7 @@ carrying a potted plant
 carving
 carving wood
 cheesecake
+cheetah
 chewing
 chewing gum
 chicken
@@ -106,10 +109,12 @@ diving
 diving into a pool
 doing
 doing push ups
+dolphin
 donkey
 door
 dragging
 dragging a suitcase
+dragonfly
 drawing
 drawing in a sketchbook
 dress
@@ -219,6 +224,7 @@ life ring
 lighthouse
 lightning
 lion
+lobster
 looking
 looking at a book
 lychee
@@ -298,6 +304,7 @@ pouring the tea
 pouring water on flowers
 pruning shears
 rabbit
+raccoon
 rainbow
 raincoat
 rake
