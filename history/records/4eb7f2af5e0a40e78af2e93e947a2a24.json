@@ -3,6 +3,7 @@
   "content_sha256": "5012de8b2c0880d154feed0e2c779efb6ff9e26ae81f3f7cb1d4300ef68fbff4",
   "created_at": "2027-01-02T03:39:17.569241+00:00",
   "day": "2027-01-05",
+  "generated_at": "2027-01-02T03:39:44.586907+00:00",
   "id": "4eb7f2af5e0a40e78af2e93e947a2a24",
   "image_sequence": [
     "photo:2043571",
@@ -246,10 +247,11 @@
   ],
   "semantic_sha256": "1727ef59733a38574001b23cc04698aa864bc616fb7e87684505ac44bbd1ca6d",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Musical instruments",
   "topic_key": "topic:musical instruments",
   "topic_reuse": false,
+  "video_sha256": "00ddde8352d4bb9681f529297e4262e7ac0e12c4816759e74f97f875504227ad",
   "visual_fingerprints": {
     "photo:12266889": [
       "01060c3831f2c30d"

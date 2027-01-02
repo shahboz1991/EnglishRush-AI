@@ -1,5 +1,6 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 432 entries. Historical records without word metadata: 29
+# 439 entries. Historical records without word metadata: 29
+accordion
 adding
 adding salt
 airplane
@@ -116,6 +117,7 @@ fishing
 fishing in the ocean
 fishing net
 flowerpots
+flute
 fog
 folding
 folding a paper plane
@@ -133,11 +135,13 @@ growing
 growing a flower
 guava
 guinea pig
+guitar
 hailstones
 hammer
 hammering
 hammering a nail
 hamster
+harp
 hazelnut
 headlight
 headphones
@@ -233,6 +237,7 @@ petting
 petting a cat
 photographing
 photographing a landscape
+piano
 pier
 pig
 pillow
@@ -379,6 +384,7 @@ trimming
 trimming a bush
 trowel
 truck
+trumpet
 tugboat
 tulip
 tweezers
@@ -394,6 +400,7 @@ vacuum cleaner
 vacuuming
 vacuuming at home
 vacuuming the floor
+violin
 waffle
 wallet
 walrus
