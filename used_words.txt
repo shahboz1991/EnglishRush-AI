@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 524 entries. Historical records without word metadata: 29
+# 531 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -25,6 +25,7 @@ bear
 beaver
 betta
 bicycle
+bison
 blackberry
 blanket
 blazer
@@ -171,6 +172,7 @@ goat
 goldfish
 gong
 gooseberry
+grasshopper
 grater
 grating
 grating cheese
@@ -184,6 +186,7 @@ hammer
 hammering
 hammering a nail
 hamster
+hare
 harp
 hazelnut
 headlight
@@ -196,6 +199,7 @@ hiking with a backpack
 hippopotamus
 holding
 holding an ice cream cone
+honeybee
 horse
 hubcap
 hugging
@@ -220,6 +224,7 @@ keyboard
 keychain
 kicking
 kicking the ball
+kingfisher
 kneading
 kneading dough
 knitting
@@ -254,6 +259,7 @@ measuring with a ruler
 milking
 milking a cow
 mirror
+moose
 mop
 motorcycle
 moving
@@ -456,6 +462,7 @@ toasting
 toasting bread
 toothbrush
 tornado
+tortoise
 tossing
 tossing a ball
 train
