@@ -25,6 +25,8 @@
     "photo:26268377",
     "photo:7049408"
   ],
+  "instagram_media_id": "18041464268890141",
+  "permalink": null,
   "photo_attribution": [
     {
       "id": 13968815,
@@ -83,6 +85,7 @@
       "word": "Daisy"
     }
   ],
+  "published_at": "2027-01-02T13:01:36.744318+00:00",
   "script": [
     {
       "ipa": "roʊz",
@@ -249,7 +252,7 @@
   ],
   "semantic_sha256": "090a1b72589f61ef93654adc6049c3bd0fa3590922f319f4eaeb37c8b1d34d8a",
   "sentences": [],
-  "status": "publishing",
+  "status": "published",
   "theme": "Flowers",
   "topic_key": "topic:flowers",
   "topic_reuse": false,
