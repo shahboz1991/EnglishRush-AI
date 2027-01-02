@@ -3,6 +3,7 @@
   "content_sha256": "7ba06cad7d3db5ed05a68a3cf311a91e0f79019017f22537918eefa72b13fc89",
   "created_at": "2027-01-02T03:39:33.204135+00:00",
   "day": "2027-01-06",
+  "generated_at": "2027-01-02T03:40:18.100110+00:00",
   "id": "2237ec9691f14ebbbe9a65931e8d46d3",
   "image_sequence": [
     "photo:32212186",
@@ -249,10 +250,11 @@
   ],
   "semantic_sha256": "18cb143bd41e46a44c4dcde24cce20d1c390bf27462b54f5fd92cfaa5536a4b0",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Ocean creatures + Birds",
   "topic_key": "topic:birds+ocean creatures",
   "topic_reuse": false,
+  "video_sha256": "49ef0568054b6ad48598523b3aae8bd45bc97dbf9391c6f82f25fbf5576c2508",
   "visual_fingerprints": {
     "photo:10438006": [
       "1b83c6f1bc3c7858"
