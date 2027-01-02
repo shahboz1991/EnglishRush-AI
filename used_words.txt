@@ -1,5 +1,5 @@
 # EnglishRush — generated and published learning targets, including archived lessons
-# 517 entries. Historical records without word metadata: 29
+# 524 entries. Historical records without word metadata: 29
 accordion
 adding
 adding salt
@@ -56,6 +56,8 @@ carrying
 carrying a potted plant
 carving
 carving wood
+cashew
+cauliflower
 cello
 cheesecake
 cheetah
@@ -81,6 +83,7 @@ closing a book
 clothes dryer
 clothespin
 clownfish
+coconut
 collecting
 collecting strawberries
 comb
@@ -119,6 +122,7 @@ donkey
 door
 dragging
 dragging a suitcase
+dragon fruit
 dragonfly
 drawing
 drawing in a sketchbook
@@ -227,12 +231,14 @@ laughing
 laughing out loud
 laundry basket
 lavender
+lemonade
 licking
 licking an ice pop
 life ring
 lighthouse
 lightning
 lion
+liquor
 lobster
 looking
 looking at a book
@@ -278,6 +284,7 @@ painting a fence
 pancake
 paper clip
 parrot
+parsley
 passion fruit
 passport
 peacock

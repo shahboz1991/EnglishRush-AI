@@ -3,6 +3,7 @@
   "content_sha256": "12e44e85f667fc5015f07482b76426386d24c1f8b8746d7b6cd32301514c7e6b",
   "created_at": "2027-01-02T03:53:06.338241+00:00",
   "day": "2027-01-05",
+  "generated_at": "2027-01-02T03:53:34.375913+00:00",
   "id": "60fa8ebbfaec40f5a9a6b831f5a177ea",
   "image_sequence": [
     "photo:commons:674ca1ac38e1c8fa5b102f03eb976a3af41f4170",
@@ -267,10 +268,11 @@
   ],
   "semantic_sha256": "ad27f98d8bba96c93829fa970bcd260fce95385b0563041f501eb4a64f84d332",
   "sentences": [],
-  "status": "reserved",
+  "status": "generated",
   "theme": "Food and drinks",
   "topic_key": "topic:food and drinks",
   "topic_reuse": false,
+  "video_sha256": "81cbd97ac088cf4a6ed2249591efcde58632557e8c9fd7042f82f45ecaf301bf",
   "visual_fingerprints": {
     "photo:commons:2cfeec46ceb27bd0ad8e88072787ac2525256db7": [
       "f4f8fbb9d9daf4e9"
