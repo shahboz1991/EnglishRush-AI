@@ -228,6 +228,29 @@
   "topic_key": "topic:animals",
   "topic_reuse": true,
   "topic_reuse_reason": "No usable new topic after scanning the fresh candidate bank",
+  "visual_fingerprints": {
+    "photo:1131774": [
+      "13c7341a5a5b5b6b"
+    ],
+    "photo:12243570": [
+      "ededccca2626a5d4"
+    ],
+    "photo:15418519": [
+      "0004000e0e000400"
+    ],
+    "photo:20581251": [
+      "191919b5b32b33b3"
+    ],
+    "photo:30032075": [
+      "c6a627e36125343c"
+    ],
+    "photo:36851956": [
+      "a1a5d3576cdab299"
+    ],
+    "photo:41103": [
+      "0cb2bd0e1e093737"
+    ]
+  },
   "words": [
     "eagle",
     "goldfish",
