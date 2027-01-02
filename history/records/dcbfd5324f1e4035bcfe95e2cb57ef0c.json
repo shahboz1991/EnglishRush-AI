@@ -1,5 +1,7 @@
 {
   "category": "action2",
+  "claimed_at": "2027-01-02T19:01:17.136296+00:00",
+  "container_id": "17933868174224192",
   "content_sha256": "61ab29156f4391fdc2a500c32188f6ea489695c4f1d300adaf6643ebbdc51f98",
   "created_at": "2027-01-02T05:37:19.071582+00:00",
   "day": "2027-01-03",
@@ -219,10 +221,11 @@
     "i am pushing a shopping cart",
     "i am scooping ice cream"
   ],
-  "status": "generated",
+  "status": "publishing",
   "theme": "Everyday chores and errands",
   "topic_key": "topic:everyday chores and errands",
   "topic_reuse": false,
+  "upload_sha256": "483840425d9c5062ba5d9395bd0bdab19272d8f49d8a1c20dabdf1ff43c385f7",
   "video_sha256": "e6046a143283e8f9dbc3d16b27a5954093458cc2cd217d4ebe2ff67fb0483745",
   "visual_fingerprints": {
     "stock:4318387": [
